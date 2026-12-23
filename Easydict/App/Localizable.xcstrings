@@ -35548,85 +35548,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (lokal)"
+            "value" : "Lokale Übersetzung"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (on device)"
+            "value" : "On-device translation"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (local)"
+            "value" : "Traducción local"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (en local)"
+            "value" : "Traduction locale"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (locale)"
+            "value" : "Traduzione locale"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3（ローカル）"
+            "value" : "ローカル翻訳"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (로컬)"
+            "value" : "로컬 번역"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (local)"
+            "value" : "Tradução local"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (локально)"
+            "value" : "Локальный перевод"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (lokálne)"
+            "value" : "Lokálny preklad"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (yerel)"
+            "value" : "Yerel çeviri"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 (مقامی)"
+            "value" : "مقامی ترجمہ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 本地翻译"
+            "value" : "本地翻译"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 本機翻譯"
+            "value" : "本機翻譯"
           }
         }
       }
