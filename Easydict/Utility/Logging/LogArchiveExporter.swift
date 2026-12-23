@@ -15,6 +15,15 @@ import ZipArchive
 struct LogArchiveExporter {
     // MARK: Internal
 
+    /// Legacy diagnostic captures and their crops must stay out of shared reports.
+    static func excludesImage(_ relativePath: String) -> Bool {
+        let path = relativePath.lowercased()
+        let folders = path.split(separator: "/")
+        if folders.contains("image") { return true }
+        let ext = (path as NSString).pathExtension
+        return ["png", "jpg", "jpeg", "heic", "webp", "tif", "tiff", "gif"].contains(ext)
+    }
+
     /// Builds the dot-separated archive base name (and root folder name), e.g. `Easydict.log.2026-11-23.10-36-27-839`.
     func archiveBaseName(
         appName: String,
@@ -120,7 +129,7 @@ struct LogArchiveExporter {
             }
             let relativePath = String(path.dropFirst(prefix.count))
             // Reserve the diagnostic entry, even if a stale file or directory exists on disk.
-            if relativePath == "settings.json" {
+            if relativePath == "settings.json" || Self.excludesImage(relativePath) {
                 if values.isDirectory == true { entries?.skipDescendants() }
                 continue
             }

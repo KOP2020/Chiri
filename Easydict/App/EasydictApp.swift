@@ -10,7 +10,6 @@ import Combine
 import Darwin
 import Defaults
 import SettingsAccess
-import Sparkle
 import SwiftUI
 
 // MARK: - EasydictEntry
@@ -23,11 +22,8 @@ enum EasydictEntry {
         AppPathMigration.prepareForLaunch()
         LaunchArguments.handleLaunch()
 
-        // Ignore SIGPIPE before starting crash services so broken pipes/sockets return EPIPE
-        // instead of terminating the process, and Sentry preserves SIG_IGN.
+        // A local inference worker may exit while its client is still writing.
         signal(SIGPIPE, SIG_IGN)
-        AnalyticsService.setupCrashService()
-        AnalyticsService.logAppInfo()
 
         // Workaround for macOS 26 Tahoe WindowServer high GPU load: NSWindow subclasses
         // that directly override `_cornerMask` defeat AppKit's mask cache and force the
@@ -70,7 +66,7 @@ struct EasydictApp: App {
                 .appLanguage()
         } label: {
             Label {
-                Text("Easydict")
+                Text(verbatim: Bundle.main.applicationName)
                     .openSettingsAccess() // trick way for open setting
                     .onReceive(
                         NotificationCenter.default.publisher(
@@ -89,7 +85,7 @@ struct EasydictApp: App {
                     .renderingMode(BuildConfig.isDebug ? .original : .template)
                     .scaledToFit()
             }
-            .help("Easydict 🍃")
+            .help(Text(verbatim: Bundle.main.applicationName))
         }
         .menuBarExtraStyle(.menu)
         .commands {
@@ -142,25 +138,14 @@ struct EasydictApp: App {
 
     @MainActor
     private static func performPostLaunchTasks() {
-        ClaudeCodeService.catalogStore.startAutomaticRefresh()
-        GitHubCopilotService.catalogStore.startAutomaticRefresh()
-        CodexService.catalogStore.startAutomaticRefresh()
+        _ = GlobalContext.shared
         CLIService.updateRuntimes()
-        AntigravityCLIService.catalogStore.startAutomaticRefresh()
-        Task.detached(priority: .utility) {
-            CrashReportArchiver.shared.archiveSystemCrashReports()
-            try? await Task.sleep(for: .seconds(20))
-            CrashReportArchiver.shared.archiveSystemCrashReports()
-        }
     }
 
     /// Persist queued writes synchronously; an asynchronous task may not run before exit.
     @MainActor
     private static func performTerminationTasks() {
-        ClaudeCodeService.catalogStore.stopAutomaticRefresh()
-        GitHubCopilotService.catalogStore.stopAutomaticRefresh()
-        CodexService.catalogStore.stopAutomaticRefresh()
-        AntigravityCLIService.catalogStore.stopAutomaticRefresh()
+        LocalInference.shutdown()
         ClaudeCodeRunner.configure(enabled: false)
         CodexAppServer.shared.shutdownSync()
         GitHubCopilotACPClient.shared.shutdownSync()
@@ -179,6 +164,7 @@ extension Bool {
 // MARK: - MenuBarIconType
 
 enum MenuBarIconType: String, CaseIterable, Defaults.Serializable, Identifiable {
+    case chiri = "chiri_menu_bar_icon"
     case square = "square_menu_bar_icon"
     case rounded = "rounded_menu_bar_icon"
 

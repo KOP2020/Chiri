@@ -42,7 +42,7 @@ public final class DetectManager {
     /// The query model containing text and image data to be processed.
     public var queryModel: QueryModel
 
-    /// The OCR service used for text recognition (defaults to AppleService).
+    /// The local recognizer is available independently of the enabled translation rows.
     public var ocrService: QueryService {
         let identifier = Defaults[.ocrServiceID]
         if let service = Self.selectedOCRService(identifier) {
@@ -278,7 +278,7 @@ public final class DetectManager {
             let ocrLanguage = ocrResult.from
             if ocrLanguage != .auto {
                 queryModel.detectedLanguage = ocrLanguage
-                if service is StreamService {
+                if service is StreamService || service is LocalAIService {
                     queryModel.needDetectLanguage = false
                 }
             }
@@ -306,7 +306,8 @@ public final class DetectManager {
 
     private static var configuredServiceIDs: Set<String> {
         let storage = LocalStorage.shared()
-        return Set([QueryWindowType.fixed, .main, .mini].flatMap { storage.allServiceTypes($0) })
+        let services = [QueryWindowType.fixed, .main, .mini].flatMap { storage.enabledServiceTypeIDs($0) }
+        return Set(services).union([ServiceType.localAI.rawValue])
     }
 
     // MARK: - Private Properties

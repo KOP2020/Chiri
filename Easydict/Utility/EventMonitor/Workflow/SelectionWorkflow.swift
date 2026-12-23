@@ -28,7 +28,6 @@ final class SelectionWorkflow {
     ) {
         let frontmostApp = contextProvider?.frontmostApplication
         let frontmostBundleID = frontmostApp?.bundleIdentifier ?? ""
-        let urlRequestID = contextProvider?.beginSelectionURLRequest()
         logInfo("getSelectedText in App: \(String(describing: frontmostApp))")
 
         isSelectedTextEditable = false
@@ -56,9 +55,6 @@ final class SelectionWorkflow {
                         await startMonitoring?()
                     }
                     if !isBrowser || !preferAppleScript {
-                        if isBrowser {
-                            requestBrowserURL(bundleID: frontmostBundleID, requestID: urlRequestID)
-                        }
                         completion(
                             .init(
                                 text: text,
@@ -83,7 +79,6 @@ final class SelectionWorkflow {
                     await getSelectedTextFromBrowser(
                         bundleID: frontmostBundleID,
                         accessibilityFallback: text,
-                        urlRequestID: urlRequestID,
                         completion: completion
                     )
                     return
@@ -96,9 +91,6 @@ final class SelectionWorkflow {
 
                 completion(.init(text: text, selectTextType: .accessibility, isEditable: editable))
             } catch let error as NSError {
-                if AppleScriptTask.isBrowserSupportingAppleScript(frontmostBundleID) {
-                    requestBrowserURL(bundleID: frontmostBundleID, requestID: urlRequestID)
-                }
                 let axError = AXError(rawValue: Int32(error.code)) ?? .failure
                 handleForceGetSelectedTextOnAXError(axError: axError, completion: completion)
             }
@@ -121,19 +113,6 @@ final class SelectionWorkflow {
 
     // MARK: Private
 
-    private func requestBrowserURL(bundleID: String, requestID: UInt64?) {
-        guard let contextProvider, let requestID else { return }
-        Task {
-            guard contextProvider.currentSelectionURLRequestID == requestID else { return }
-            do {
-                let url = try await AppleScriptTask.getCurrentTabURLFromBrowser(bundleID)
-                contextProvider.recordSelectionURL(url, requestID: requestID)
-            } catch {
-                logError("Failed to get browser tab url: \(error)")
-            }
-        }
-    }
-
     private func updateEndPoint() {
         EventMonitor.shared.endPoint = NSEvent.mouseLocation
     }
@@ -141,14 +120,8 @@ final class SelectionWorkflow {
     private func getSelectedTextFromBrowser(
         bundleID: String,
         accessibilityFallback: String,
-        urlRequestID: UInt64?,
         completion: @escaping (SelectedTextSnapshot?) -> ()
     ) async {
-        // Defer browser tab URL analytics until after selection finishes so it cannot block
-        // the 200ms selection script on the shared serial AppleScript queue.
-        defer {
-            requestBrowserURL(bundleID: bundleID, requestID: urlRequestID)
-        }
         do {
             let selectedText = try await AppleScriptTask.getSelectedTextFromBrowser(bundleID)
             let trimmed = selectedText?.trim() ?? ""
@@ -161,9 +134,9 @@ final class SelectionWorkflow {
             logInfo("AppleScript get selected text is empty, try to use force get selected text for browser")
             tryForceGetSelectedText(completion)
         } catch {
-            logError("Failed to get selected text from browser: \(error)")
+            logError("Browser selection failed (\((error as NSError).code))")
             if !accessibilityFallback.isEmpty {
-                logInfo("Fallback to use Accessibility selected text: \(accessibilityFallback)")
+                logInfo("Using the Accessibility selection")
                 let isEditable = systemUtility?.isFocusedTextField() ?? false
                 isSelectedTextEditable = isEditable
                 completion(.init(
@@ -238,7 +211,7 @@ final class SelectionWorkflow {
         Task {
             do {
                 let selectedText = try await systemUtility?.getSelectedText(strategy: .shortcut)
-                logInfo("Get selected text by simulated key success: \(selectedText ?? "")")
+                logInfo("Read selection via simulated shortcut")
                 let isEditable = systemUtility?.isFocusedTextField() ?? false
                 isSelectedTextEditable = isEditable
                 completion(.init(
@@ -315,7 +288,7 @@ final class SelectionWorkflow {
             guard let self else { return }
             let trimmed = text?.trim() ?? ""
             if !trimmed.isEmpty {
-                logInfo("Get selected text by menu bar action copy success: \(trimmed)")
+                logInfo("Read selection via menu copy")
                 let isEditable = systemUtility?.isFocusedTextField() ?? false
                 isSelectedTextEditable = isEditable
                 completion(.init(

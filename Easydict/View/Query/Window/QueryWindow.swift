@@ -76,6 +76,7 @@ final class QueryWindow: NSPanel, NSWindowDelegate {
     func windowWillClose(_ notification: Notification) {
         resultGrowthAnchor = nil
         controller.cancelAutoQuery()
+        controller.session.dismissLocalQuery()
     }
 
     func windowDidResize(_ notification: Notification) {

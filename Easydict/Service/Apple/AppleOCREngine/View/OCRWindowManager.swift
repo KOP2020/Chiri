@@ -42,12 +42,73 @@ class OCRWindowManager {
         displayWindow()
     }
 
+    func recognizePasteboard() {
+        guard let image = NSPasteboard.general.image else {
+            AppToast.banner(I18nHelper.localizedString("service.local_ai.invalid_image"), kind: .warning)
+            return
+        }
+        recognize(image)
+    }
+
+    /// Preview uses the same recognizer as screenshot translation and copy-only OCR.
+    func recognize(_ image: NSImage) {
+        cancelRecognition()
+        let service = DetectManager().ocrService
+        let source = MyConfiguration.shared.fromLanguage
+        showWindow(image: image)
+        guard let model = currentViewModel else { return }
+        model.isRecognizing = true
+        model.provider = switch service.serviceType() {
+        case .apple: I18nHelper.localizedString("setting.advance.ocr_service.apple")
+        case .localAI: I18nHelper.localizedString("service.local_ai.ocr")
+        default: service.name()
+        }
+
+        recognitionTask = Task {
+            defer {
+                if !Task.isCancelled {
+                    model.isRecognizing = false
+                    recognitionTask = nil
+                }
+            }
+            do {
+                try Task.checkCancellation()
+                let result: OCRResult?
+                let bands: [OCRBand]
+                if service.serviceType() == .apple {
+                    let engine = AppleOCREngine()
+                    result = try await engine.recognizeText(image: image, language: source)
+                    bands = engine.previewBands
+                } else {
+                    result = try await service.ocr(image, from: source, to: .auto)
+                    bands = []
+                }
+                try Task.checkCancellation()
+                guard let result, !result.mergedText.isEmpty else {
+                    throw QueryError(type: .noResult, message: I18nHelper.localizedString("ocr_result_is_empty"))
+                }
+                model.updateData(image: image, bands: bands, mergedText: result.mergedText)
+            } catch {
+                guard !Task.isCancelled, !(error is CancellationError) else { return }
+                model.recognitionError = error.localizedDescription
+            }
+        }
+    }
+
     func hideWindow() {
+        cancelRecognition()
         ocrWindow?.orderOut(nil)
+    }
+
+    func cancelRecognition() {
+        recognitionTask?.cancel()
+        recognitionTask = nil
+        currentViewModel?.isRecognizing = false
     }
 
     // MARK: Private
 
+    private var recognitionTask: Task<(), Never>?
     private var ocrWindow: OCRWindow?
     private var currentViewModel: OCRDebugViewModel?
 

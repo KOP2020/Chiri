@@ -8,43 +8,17 @@
 
 import Defaults
 import Foundation
-import Sparkle
 
 class GlobalContext {
     // MARK: Lifecycle
 
     private init() {
-        self.updaterHelper = SPUUpdaterHelper()
-        self.userDriverHelper = SPUUserDriverHelper()
-        self.updaterController = SPUStandardUpdaterController(
-            startingUpdater: true,
-            updaterDelegate: updaterHelper,
-            userDriverDelegate: userDriverHelper
-        )
-
         reloadLLMServicesSubscribers()
     }
 
     // MARK: Internal
 
-    /// Sparkle Updater Helpers
-    /// https://sparkle-project.org/documentation/publishing/#publishing-an-update
-
-    class SPUUpdaterHelper: NSObject, SPUUpdaterDelegate {
-        func allowedChannels(for updater: SPUUpdater) -> Set<String> {
-            Defaults[.includeBetaUpdates] ? Set(["beta"]) : []
-        }
-    }
-
-    class SPUUserDriverHelper: NSObject, SPUStandardUserDriverDelegate {
-        var supportsGentleScheduledUpdateReminders: Bool {
-            true
-        }
-    }
-
     static let shared = GlobalContext()
-
-    let updaterController: SPUStandardUpdaterController
 
     /// Rebuilds configuration observers for stream services used by any window.
     ///
@@ -79,9 +53,6 @@ class GlobalContext {
     }
 
     // MARK: Private
-
-    private let updaterHelper: SPUUpdaterHelper
-    private let userDriverHelper: SPUUserDriverHelper
 
     // TODO: This code is not good, we should improve it later.
 

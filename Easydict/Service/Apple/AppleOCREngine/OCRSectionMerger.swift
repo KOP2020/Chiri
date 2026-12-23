@@ -44,16 +44,7 @@ class OCRSectionMerger {
         let mergeStrategies = analyzeMergeStrategies(observations: sortedObservations)
 
         // Apply merge strategies to generate the final text.
-        let mergedText = applyMergeStrategies(
-            observations: sortedObservations, strategies: mergeStrategies
-        )
-
-        for (index, mergeStrategy) in mergeStrategies.enumerated() {
-            let observationIndex = index + 1
-            log(" [\(observationIndex)]: strategy: \(mergeStrategy), \(sortedObservations[observationIndex].prefix20)")
-        }
-
-        return mergedText
+        return applyMergeStrategies(observations: sortedObservations, strategies: mergeStrategies)
     }
 
     // MARK: Private
@@ -90,8 +81,6 @@ class OCRSectionMerger {
             let pair = OCRObservationPair(current: current, previous: previous)
 
             log("\n📋 Analyzing pair [\(i - 1) → \(i)]:")
-            log("  Previous: \(previous.firstText.prefix20)")
-            log("  Current:  \(current.firstText.prefix20)")
 
             // Perform a comprehensive analysis to determine the merge strategy.
             let mergeStrategy = determineMergeStrategy(

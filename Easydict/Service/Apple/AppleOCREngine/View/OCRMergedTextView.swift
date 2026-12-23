@@ -19,9 +19,16 @@ struct OCRMergedTextView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(verbatim: "All Merged Text")
-                .font(.headline)
-                .padding(.horizontal)
+            HStack {
+                Text("service.local_ai.recognized_text")
+                    .font(.headline)
+                Spacer()
+                Button("copy_text") {
+                    mergedText.copyAndShowToast(true)
+                }
+                .disabled(mergedText.isEmpty)
+            }
+            .padding(.horizontal)
 
             ScrollView {
                 Text(createAttributedMergedText())

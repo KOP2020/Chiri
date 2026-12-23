@@ -84,17 +84,7 @@ struct FocusedElementInfo: CustomStringConvertible {
 
     var description: String {
         let rangeDesc = selectedRange.map { "(\($0.location), \($0.length))" } ?? ""
-        let selectedDesc = selectedText ?? "nil"
-        let roleDesc = roleValue ?? "nil"
-        let fullTextDesc = fullText?.prefix200 ?? "nil"
-
-        return """
-        FocusedElementInfo(
-            text: \"\(fullTextDesc)\",
-            selectedRange: \(rangeDesc),
-            selectedText: \(selectedDesc),
-            roleValue: \(roleDesc)
-        )
-        """
+        let role = roleValue ?? "nil"
+        return "FocusedElementInfo(role: \(role), selectedRange: \(rangeDesc))"
     }
 }

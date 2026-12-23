@@ -89,6 +89,10 @@ enum MarkdownMathRenderer {
             of: #"(?<!\\)((?:\\\\)*)\\[dt]frac(?![A-Za-z])"#,
             with: #"$1\\frac"#,
             options: .regularExpression
+        ).replacingOccurrences(
+            of: #"(?<!\\)((?:\\\\)*)\\lt(?![A-Za-z])"#,
+            with: "$1<",
+            options: .regularExpression
         )
         if display {
             // Keep a simple equation number visible when SwiftMath cannot parse \tag.

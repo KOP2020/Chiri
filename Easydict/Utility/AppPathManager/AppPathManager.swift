@@ -27,7 +27,7 @@ final class AppPathManager {
     // MARK: Internal
 
     static let current = AppPathManager(
-        bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.izual.Easydict",
+        bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.kop2020.EasydictLocal",
         applicationSupportBaseURL: FileManager.default.urls(
             for: .applicationSupportDirectory,
             in: .userDomainMask

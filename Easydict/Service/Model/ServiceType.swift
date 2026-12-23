@@ -21,6 +21,7 @@ public struct ServiceType: RawRepresentable, Hashable, Sendable {
     public static let volcano = Self(rawValue: "Volcano")
     public static let openAI = Self(rawValue: "OpenAI")
     public static let customOpenAI = Self(rawValue: "CustomOpenAI")
+    public static let localAI = Self(rawValue: "LocalAI")
     public static let builtInAI = Self(rawValue: "BuiltInAI")
     public static let bing = Self(rawValue: "Bing")
     public static let niuTrans = Self(rawValue: "NiuTrans")

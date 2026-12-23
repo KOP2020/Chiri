@@ -1,0 +1,51 @@
+{
+  "features" : [
+    "refractivity",
+    "specular-location"
+  ],
+  "fill-specializations" : [
+    {
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.51000,0.90000,0.95800,1.00000",
+          "srgb:0.07500,0.57800,0.81500,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.15200,0.34200,0.55500,1.00000",
+          "srgb:0.04100,0.09600,0.23300,1.00000"
+        ]
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "blur-material" : null,
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "Chiri.png",
+          "name" : "Chiri",
+          "position" : {
+            "scale" : 0.752,
+            "translation-in-points" : [ 0, -16 ]
+          }
+        }
+      ],
+      "name" : "Chiri",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.31
+      },
+      "specular" : false,
+      "translucency" : { "enabled" : false, "value" : 0.01 }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

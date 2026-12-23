@@ -24,6 +24,9 @@ import NaturalLanguage
 public class AppleOCREngine {
     // MARK: Internal
 
+    /// Vision supplies layout bands in addition to plain text for the interactive preview.
+    var previewBands: [OCRBand] { textProcessor.bands }
+
     /// Performs text recognition on a given image using async/await.
     ///
     /// This method orchestrates a one-pass or two-pass OCR process:
@@ -52,32 +55,6 @@ public class AppleOCREngine {
             requiresAccurateRecognition: requiresAccurateRecognition,
             detectsQRCodes: true
         )
-    }
-
-    func pasteboardOCR() {
-        logInfo("Pasteboard OCR")
-        if let image = NSPasteboard.general.image {
-            Task {
-                do {
-                    try await showOCRWindow(image: image)
-                } catch {
-                    logError("Pasteboard OCR failed: \(error.localizedDescription)")
-                }
-            }
-        }
-    }
-
-    func showOCRWindow(image: NSImage, language: TranslationLanguage = .auto) async throws {
-        let result = try await recognizeText(image: image, language: language)
-        let mergedText = result.mergedText
-
-        Task { @MainActor in
-            OCRWindowManager.shared.showWindow(
-                image: image,
-                bands: textProcessor.bands,
-                mergedText: mergedText
-            )
-        }
     }
 
     /// Callback-based text recognition api

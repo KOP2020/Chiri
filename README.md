@@ -1,3 +1,11 @@
+> **Chiri · Apple silicon, macOS 14 or later**
+>
+> Select text and press Control twice to translate with Hy-MT3. Read a PDF paragraph by paragraph in the original language and Chinese, then keep the Markdown and illustrations. Models load on demand and unload after inactivity.
+>
+> [Build and test this fork](docs/local-build.md) · [中文使用说明](docs/user-docs/zh/LOCAL.md) · [Upstream](https://github.com/tisfeng/Easydict)
+>
+> The overview and download links below describe the upstream application. Use this branch’s packaging script to build Chiri.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/icon_512x512@2x.png" height="256">
   <h1 align="center">Easydict</h1>

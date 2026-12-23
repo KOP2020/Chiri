@@ -28,7 +28,7 @@ final class PopButtonWindow: NSPanel {
         backgroundColor = .clear
 
         let button = NSButton(frame: frame)
-        button.image = NSImage(named: "blue-white-icon")
+        button.image = NSApp.applicationIconImage
         button.imagePosition = .imageOnly
         button.imageScaling = .scaleProportionallyDown
         button.isBordered = false

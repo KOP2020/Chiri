@@ -11,7 +11,51 @@ import AXSwift
 import Foundation
 import SelectedTextKit
 
+// MARK: - ReplacementTarget
+
+/// AXSwift compares the underlying accessibility objects with CFEqual, so a new
+/// wrapper for the same field is valid, while a matching selection elsewhere is not.
+struct ReplacementTarget: Equatable {
+    let processID: pid_t
+    let bundleID: String
+    let window: UIElement?
+    let element: UIElement
+
+    func matches(_ current: ReplacementTarget?, original: FocusedElementInfo, selection: FocusedElementInfo) -> Bool {
+        self == current && selection.focusedText == original.focusedText
+            && selection.fullText == original.fullText
+            && selection.selectedRange?.location == original.selectedRange?.location
+            && selection.selectedRange?.length == original.selectedRange?.length
+    }
+}
+
 extension SystemUtility {
+    var replacementTarget: ReplacementTarget? {
+        guard let app = NSWorkspace.shared.frontmostApplication, let application = Application(app),
+              let element = try? application.focusedUIElement() else { return nil }
+        return ReplacementTarget(
+            processID: app.processIdentifier, bundleID: app.bundleIdentifier ?? "",
+            window: try? application.attribute(.focusedWindow), element: element
+        )
+    }
+
+    /// Keep the user's browser and compatibility preferences. After a failed
+    /// asynchronous browser operation the original field must still be focused.
+    @MainActor
+    func insertReplacement(_ text: String, into target: ReplacementTarget, original: FocusedElementInfo) async throws {
+        guard !Task.isCancelled, replacementTarget == target else { return }
+        let strategies = textStrategies(for: original)
+        if strategies.contains(.appleScript) {
+            if try await AppleScriptTask.insertTextInBrowser(text, bundleID: target.bundleID) { return }
+            guard !Task.isCancelled, replacementTarget == target else { return }
+        }
+        if strategies.contains(.menuAction) {
+            await insertTextByMenuAction(text)
+        } else if strategies.contains(.accessibility), original.isTextInputField {
+            try target.element.setAttribute(.selectedText, value: text)
+        }
+    }
+
     /// Determine whether inserting/replacing text is likely supported in the current context.
     ///
     /// The primary signal is whether the focused UI element can be identified as a text input element.

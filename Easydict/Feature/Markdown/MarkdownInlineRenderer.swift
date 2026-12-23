@@ -209,7 +209,8 @@ struct MarkdownInlineRenderer {
                 if String(chars[end ..< end + close.count]) == close, end > contentStart {
                     // A price-like opener must not consume a later dollar-delimited formula.
                     if numericOpener, end + 1 < chars.count, !chars[end + 1].isWhitespace,
-                       chars[end - 1].isWhitespace || "([{".contains(chars[end - 1]) {
+                       chars[end - 1].isWhitespace ||
+                       chars[end - 1].unicodeScalars.first?.properties.generalCategory == .openPunctuation {
                         break
                     }
                     if close != "$" || (!chars[end - 1].isWhitespace &&

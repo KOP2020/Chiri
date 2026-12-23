@@ -20,7 +20,7 @@ struct OCRImageView: View {
 
     var body: some View {
         VStack {
-            Text(verbatim: "OCR Image with Bounding Boxes")
+            Text("service.local_ai.image")
                 .font(.headline)
                 .padding(.top)
 

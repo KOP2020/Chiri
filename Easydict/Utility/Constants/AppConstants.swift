@@ -16,13 +16,13 @@ import Foundation
 enum AppConstants {
     // MARK: - App
 
-    static let bundleID = "com.izual.Easydict"
-    static let debugBundleID = "com.izual.Easydict-debug"
+    static let bundleID = "com.kop2020.EasydictLocal"
+    static let debugBundleID = "com.kop2020.EasydictLocal-debug"
 
     // MARK: - Repository
 
     /// Repository full name, eg. tisfeng/Easydict
-    static let repoName = "tisfeng/Easydict"
+    static let repoName = "KOP2020/Easydict"
     static let repoURL = URL(string: "https://github.com/\(repoName)")!
     static let releasesURL = repoURL.appending(path: "releases")
     static let issuesURL = repoURL.appending(path: "issues")

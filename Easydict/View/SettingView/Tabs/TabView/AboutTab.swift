@@ -22,7 +22,7 @@ private enum AboutInfo {
     )
 
     static var appName: String {
-        Bundle.main.infoDictionary?["CFBundleName"] as? String ?? "Easydict"
+        Bundle.main.applicationName
     }
 
     static var version: String {
@@ -54,7 +54,7 @@ struct AboutTab: View {
         Form {
             Section {
                 VStack(spacing: 8) {
-                    Image(.logo)
+                    Image(nsImage: NSApp.applicationIconImage)
                         .resizable()
                         .renderingMode(.original)
                         .frame(width: 104, height: 104)
@@ -193,7 +193,7 @@ private struct AboutActionRow: View {
 struct AboutPanelView: View {
     var body: some View {
         HStack(alignment: .center, spacing: 30) {
-            Image(.logo)
+            Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
                 .renderingMode(.original)
                 .frame(width: 100, height: 100)

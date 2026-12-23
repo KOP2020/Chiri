@@ -349,9 +349,8 @@ final class LocalStorage {
     private let decoder = JSONDecoder()
 
     private let defaultServiceTypeIDs: [String] = [
-        ServiceType.youdao.rawValue,
-        ServiceType.deepL.rawValue,
-        ServiceType.builtInAI.rawValue,
+        ServiceType.localAI.rawValue,
+        ServiceType.appleDictionary.rawValue,
     ]
 
     /// Ensures all known services have stored defaults for each window type.

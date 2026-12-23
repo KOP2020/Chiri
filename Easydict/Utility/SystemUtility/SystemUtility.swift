@@ -93,7 +93,7 @@ class SystemUtility {
             do {
                 try await insertTextByAppleScript(text)
             } catch {
-                logError("Insert text by AppleScript failed: \(error), fallback to other methods")
+                logError("Insert text by AppleScript failed (\((error as NSError).code)), trying another method")
                 await insertTextInNonBrowser()
             }
         } else {

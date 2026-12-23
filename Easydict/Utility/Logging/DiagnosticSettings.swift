@@ -67,13 +67,9 @@ struct DiagnosticSettings: Encodable {
         let hideMenuBarIcon = Defaults[.hideMenuBarIcon]
         let hideMainWindow = Defaults[.hideMainWindow]
         let enableQueryRecords = Defaults[.enableQueryRecords]
-        let allowCrashLog = Defaults[.allowCrashLog]
-        let allowAnalytics = Defaults[.allowAnalytics]
-        let includeBetaUpdates = Defaults[.includeBetaUpdates]
         let enableBetaFeature = Defaults[.enableBetaFeature]
         let interfaceLanguage = AppLanguage.current.rawValue
         let launchAtLogin = LaunchAtLogin.isEnabled
-        let automaticallyChecksForUpdates = MyConfiguration.shared.automaticallyChecksForUpdates
     }
 
     struct Windows: Encodable {

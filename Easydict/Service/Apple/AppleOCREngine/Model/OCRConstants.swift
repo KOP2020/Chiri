@@ -34,25 +34,4 @@ enum OCRConstants {
 
     /// 5.5 for English text font, may be not precise, so use a larger threshold
     static let englishDifferenceFontThreshold: Double = 5.5
-
-    /// Root directory for app logs: ~/Library/Application Support/<bundle-id>/logs/app
-    static var rootLogDirectoryURL: URL = {
-        let pathManager = AppPathManager.current
-        let directory = pathManager.appLogDirectory
-        try? pathManager.ensureDirectoryExists(at: directory)
-        return directory
-    }()
-
-    /// Directory for diagnostic images: ~/Library/Application Support/<bundle-id>/logs/app/Image
-    static var imageDirectoryURL: URL {
-        let pathManager = AppPathManager.current
-        let directory = pathManager.ocrImageDirectory
-        try? pathManager.ensureDirectoryExists(at: directory)
-        return directory
-    }
-
-    /// File for the cropped image used during OCR diagnostics.
-    static var ocrCroppedImageFileURL: URL {
-        AppPathManager.current.ocrCroppedImageFileURL
-    }
 }

@@ -33,7 +33,7 @@ struct ServiceTests {
         let factory = QueryServiceFactory.shared
         let serviceTypes = factory.allServiceTypes.filter { serviceType in
             switch serviceType {
-            case .apple, .appleDictionary, .mDict, .ollama:
+            case .apple, .appleDictionary, .localAI, .mDict, .ollama:
                 return requiringLocalEnvironment
             default:
                 let apiKeyRequirement = factory.metadata(withTypeId: serviceType.rawValue)?.apiKeyRequirement

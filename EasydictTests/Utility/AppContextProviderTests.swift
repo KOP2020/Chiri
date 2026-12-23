@@ -8,29 +8,26 @@ import Testing
 
 // MARK: - AppContextProviderTests
 
-@Suite("Selection URL tracking", .tags(.utilities, .unit))
+@Suite("Per-app selection policy", .tags(.utilities, .unit))
 struct AppContextProviderTests {
-    @Test("A new selection clears the previous URL even when its lookup never completes")
-    func clearsPreviousURL() {
-        let provider = AppContextProvider()
-        let first = provider.beginSelectionURLRequest()
-        provider.recordSelectionURL("https://a.example", requestID: first)
-        #expect(provider.browserTabURLString == "https://a.example")
-
-        _ = provider.beginSelectionURLRequest()
-        #expect(provider.browserTabURLString == nil)
+    @Test("A disabled app never triggers automatic selection", arguments: ForceGetSelectedTextType.allCases)
+    func respectsDisabledApps(_ method: ForceGetSelectedTextType) {
+        let app = "com.apple.keychainaccess"
+        let override = AppTriggerConfig(appBundleID: app, triggerType: [])
+        let result = AppContextProvider().triggerType(for: app, copyMethod: method, overrides: [override])
+        #expect(result.isEmpty)
     }
 
-    @Test("Late URL results cannot populate or overwrite a newer selection")
-    func ignoresLateResults() {
+    @Test("Changing the copy method keeps app exceptions and explicit user preferences")
+    func copyMethod() {
         let provider = AppContextProvider()
-        let first = provider.beginSelectionURLRequest()
-        let second = provider.beginSelectionURLRequest()
-        provider.recordSelectionURL("https://a.example", requestID: first)
-        #expect(provider.browserTabURLString == nil)
-
-        provider.recordSelectionURL("https://b.example", requestID: second)
-        provider.recordSelectionURL("https://a.example", requestID: first)
-        #expect(provider.browserTabURLString == "https://b.example")
+        let app = AppBundleIDs.weChat
+        let menu = provider.triggerType(for: app, copyMethod: .menuBarActionCopy, overrides: [])
+        let keyboard = provider.triggerType(for: app, copyMethod: .simulatedShortcutCopy, overrides: [])
+        #expect(menu.contains(.dragged))
+        #expect(keyboard == [.doubleClick, .tripleClick])
+        let override = AppTriggerConfig(appBundleID: app, triggerType: [.shift])
+        let selected = provider.triggerType(for: app, copyMethod: .simulatedShortcutCopy, overrides: [override])
+        #expect(selected == [.shift])
     }
 }

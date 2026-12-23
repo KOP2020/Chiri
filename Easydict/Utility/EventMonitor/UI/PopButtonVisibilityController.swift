@@ -19,7 +19,10 @@ final class PopButtonVisibilityController {
     var dismissHandler: (() -> ())?
 
     var isPopButtonVisible: Bool = false
-    var lastEvent: NSEvent?
+
+    func trackCopyShortcut(_ event: NSEvent) {
+        copying = isCmdCEvent(event)
+    }
 
     func resetScrollState() {
         movedY = 0
@@ -41,8 +44,7 @@ final class PopButtonVisibilityController {
     }
 
     func shouldIgnoreDismiss() -> Bool {
-        guard let event = lastEvent else { return false }
-        return isCmdCEvent(event)
+        copying
     }
 
     // MARK: Private
@@ -51,6 +53,7 @@ final class PopButtonVisibilityController {
         static let maxScrollDelta: CGFloat = 80
     }
 
+    private var copying = false
     private var movedY: CGFloat = 0
 
     private func isCmdCEvent(_ event: NSEvent) -> Bool {

@@ -9,7 +9,6 @@
 import Defaults
 import SettingsAccess
 import SFSafeSymbols
-import Sparkle
 import SwiftUI
 
 // MARK: - MenuItemView
@@ -36,6 +35,9 @@ struct MenuItemView: View {
 
             Divider()
 
+            Button("paper.title") {
+                LocalWindows.shared.showPaper()
+            }
             screenshotItem.keyboardShortcut(.snipTranslate)
             silentScreenshotOCRItem.keyboardShortcut(.silentScreenshotOCR)
 
@@ -52,16 +54,15 @@ struct MenuItemView: View {
 
             Divider()
 
+            Button("local_models.title") {
+                LocalWindows.shared.showModels()
+            }
             settingItem.keyboardShortcut(.init(","))
-            checkUpdateItem
             helpItem
 
             Divider()
 
             quitItem.keyboardShortcut(.init("q"))
-        }
-        .task(id: includeBetaUpdates) {
-            latestVersion = await GitHubReleaseFetcher.latestVersion(includePrerelease: includeBetaUpdates)
         }
     }
 
@@ -73,27 +74,17 @@ struct MenuItemView: View {
 
     // MARK: Private
 
-    @ObservedObject private var store = MenuItemStore()
-
     @State private var currentVersion =
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-
-    @State private var latestVersion: String?
 
     @Environment(\.openURL) private var openURL
 
     @Default(.showOCRMenuItems) private var showOCRMenuItems
     @Default(.mouseSelectTranslateWindowType) private var mouseSelectTranslateWindowType
     @Default(.shortcutSelectTranslateWindowType) private var shortcutSelectTranslateWindowType
-    @Default(.includeBetaUpdates) private var includeBetaUpdates
 
     private var versionString: String {
-        let defaultLabel = "Easydict  \(currentVersion)"
-        if let latestVersion, GitHubReleaseFetcher.isNewer(latestVersion, than: currentVersion) {
-            return defaultLabel + "  (✨\(latestVersion) )"
-        } else {
-            return defaultLabel
-        }
+        "\(Bundle.main.applicationName)  \(currentVersion)"
     }
 
     @ViewBuilder private var screenshotItem: some View {
@@ -170,16 +161,6 @@ struct MenuItemView: View {
         }
     }
 
-    /// Check Updates item
-    @ViewBuilder private var checkUpdateItem: some View {
-        Button("check_updates") {
-            logInfo("Check Updates")
-            NSApp.activateApp()
-            MyConfiguration.shared.updater.checkForUpdates()
-        }
-        .disabled(!store.canCheckForUpdates)
-    }
-
     /// Quit item
     @ViewBuilder private var quitItem: some View {
         Button("quit") {
@@ -230,7 +211,7 @@ struct MenuItemView: View {
             let exportedURL = exporter.exportDirectory(
                 directoryURL,
                 to: downloadDirectory,
-                appName: "Easydict",
+                appName: Bundle.main.applicationName,
                 settings: settings
             )
             await MainActor.run {
@@ -298,22 +279,6 @@ private struct MenuItemBuilder: View {
             }
         }
     }
-}
-
-// MARK: - MenuItemStore
-
-final class MenuItemStore: ObservableObject {
-    // MARK: Lifecycle
-
-    init() {
-        MyConfiguration.shared.updater
-            .publisher(for: \.canCheckForUpdates)
-            .assign(to: &$canCheckForUpdates)
-    }
-
-    // MARK: Internal
-
-    @Published var canCheckForUpdates = false
 }
 
 #Preview {

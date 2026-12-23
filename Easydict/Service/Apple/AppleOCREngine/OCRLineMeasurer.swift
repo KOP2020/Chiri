@@ -71,15 +71,7 @@ class OCRLineMeasurer {
 
         if !isLongLine {
             let summary = "Short line detected (confidence: \(confidence)). Remaining: \(actualRemainingCharacters.string1f), threshold: \(finalThreshold.string1f)"
-            #if DEBUG
-            let lineText = observation.firstText.prefix20
-            let referenceText = comparedObservation?.firstText.prefix20 ?? "Default"
-            print(
-                "\(summary) (\(baseThreshold.string1f) / \(confidence.multiplier)). Line: '\(lineText)', Ref: '\(referenceText)'"
-            )
-            #else
-            print(summary)
-            #endif
+            log(summary)
         }
 
         return isLongLine

@@ -193,7 +193,7 @@ extension ShortcutAction {
                 title: "menu_pasteboard_OCR",
                 icon: .listClipboard,
                 defaultsKey: .pasteboardOCRShortcut,
-                action: { AppleOCREngine().pasteboardOCR() }
+                action: { OCRWindowManager.shared.recognizePasteboard() }
             ),
             .showOCRWindow: .init(
                 title: "menu_show_ocr_window",

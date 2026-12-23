@@ -210,7 +210,6 @@
 		03A3E1552BEBDB2000E7E210 /* Throttler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A3E1542BEBDB2000E7E210 /* Throttler.swift */; };
 		03A5B4BF2E0AB23900BA8F2E /* String+OCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A5B4BE2E0AB23900BA8F2E /* String+OCR.swift */; };
 		03A5E0922D3C020200FF7D95 /* StreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A5E0912D3C020200FF7D95 /* StreamService.swift */; };
-		03A8308D2B405F8E00112834 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 03A8308C2B405F8E00112834 /* Sparkle */; };
 		03A8846C2F12000100D5C0DE /* Task+Timeout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A8846B2F12000100D5C0DE /* Task+Timeout.swift */; };
 		03A8846E2F12000100D5C0DE /* TaskTimeoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A8846D2F12000100D5C0DE /* TaskTimeoutTests.swift */; };
 		03A884782F13000100D5C0DE /* AppleScriptExecutorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A884772F13000100D5C0DE /* AppleScriptExecutorTests.swift */; };
@@ -265,7 +264,6 @@
 		03D0F0112F00000100ABCDEF /* QueryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D0F0012F00000100ABCDEF /* QueryService.swift */; };
 		03D0F0122F00000100ABCDEF /* BaiduService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D0F0022F00000100ABCDEF /* BaiduService.swift */; };
 		03D0F0132F00000200ABCDEF /* QueryResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D0F0032F00000200ABCDEF /* QueryResult.swift */; };
-		03D1C8782952B1CD00F2C7BD /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 03D1C8772952B1CD00F2C7BD /* GoogleService-Info.plist */; };
 		03D486502E3F2021009313B3 /* Regex+List.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D4864F2E3F2021009313B3 /* Regex+List.swift */; };
 		03D486532E3F2190009313B3 /* ListRegexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D486522E3F2190009313B3 /* ListRegexTests.swift */; };
 		03D5C4C82D9D1EE70054D0D4 /* TextAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D5C4C72D9D1EE70054D0D4 /* TextAnalysis.swift */; };
@@ -386,7 +384,6 @@
 		5857FEB0FC1E46AC9FF277EE /* OCRTextSnapshots.json in Resources */ = {isa = PBXBuildFile; fileRef = 661F7F290E2F488A9AB3A399 /* OCRTextSnapshots.json */; };
 		5A1787ADE35AE823727E6229 /* SystemDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D046A347D67177F884568E05 /* SystemDictionary.swift */; };
 		5BDF3C57BE1E64234AC15ED3 /* QueryWindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86A7743BA1131DE86697180B /* QueryWindowManager.swift */; };
-		5C5B3D6F80CB486E9D615E07 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 8FA77A6C61B54C27803F5D7D /* Sentry */; };
 		5D5962A45F622E3E750E2C4C /* SelectionTrigger.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAD3311FC6324D51AF9C5CD0 /* SelectionTrigger.swift */; };
 		5DA8E7A2234D4AFDBC264218 /* MDictManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FFFD863EBF442CB4FCE765 /* MDictManager.swift */; };
 		5F8B9C012F1D4E5A9C730401 /* MDictSearchIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F8B9C002F1D4E5A9C730401 /* MDictSearchIndex.swift */; };
@@ -413,7 +410,6 @@
 		8049F3692F0376B000DD454F /* NSImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8049F3652F0376B000DD454F /* NSImage+Extension.swift */; };
 		8049F36A2F0376B000DD454F /* NSImage+ImageFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8049F3662F0376B000DD454F /* NSImage+ImageFormat.swift */; };
 		8049F36C2F0376B000DD454F /* NSImage+RoundedCorner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8049F3672F0376B000DD454F /* NSImage+RoundedCorner.swift */; };
-		860409132DDD5F090095781D /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 860409122DDD5F090095781D /* FirebaseAnalytics */; };
 		8690C51A141D8E9B5ADF4E72 /* OCRTranslationProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC5FCD7944400085F6DEA41 /* OCRTranslationProgress.swift */; };
 		894B8BB72D5D98A3004B36C1 /* PronunciationExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894B8BB62D5D989A004B36C1 /* PronunciationExtensions.swift */; };
 		8A70972CD8F583A8588580B4 /* QueryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05FAFCFD7224EB9B76327BE /* QueryViewController.swift */; };
@@ -538,7 +534,7 @@
 		E2026C120000000000000008 /* CodexCLI.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2026C120000000000000108 /* CodexCLI.swift */; };
 		E2026C120000000000000009 /* CLIServiceConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2026C120000000000000109 /* CLIServiceConfigurationView.swift */; };
 		E2026C12000000000000000A /* LLMCLICoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2026C12000000000000010A /* LLMCLICoreTests.swift */; };
-		E35441AA3032BEB2002DB5A6 /* Easydict-27.icon in Resources */ = {isa = PBXBuildFile; fileRef = E35441A93032BEB2002DB5A6 /* Easydict-27.icon */; };
+		E35441AA3032BEB2002DB5A6 /* Chiri.icon in Resources */ = {isa = PBXBuildFile; fileRef = E35441A93032BEB2002DB5A6 /* Chiri.icon */; };
 		E4CED5FC71B8F76D9A8C0D24 /* LaunchArguments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318A23C5D9C5C299EC8256D0 /* LaunchArguments.swift */; };
 		E4DB533B0AB343F2973A7D63 /* QueryModelCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60ECE5EBBB5940D5A7462B40 /* QueryModelCancellationTests.swift */; };
 		E538A63BD59F002B7011A890 /* OCRTranslationRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0166A3BEE8AAEEC2E92E47C3 /* OCRTranslationRoutingTests.swift */; };
@@ -564,6 +560,32 @@
 		FC9F1EC728AC9FA12463A913 /* WordTagStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5909CF21485043469298EAA /* WordTagStrip.swift */; };
 		FD109371C7E6761A789A2384 /* QueryInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFA24D44C8DBFB181FA07FC4 /* QueryInputView.swift */; };
 		FDA3E4A66E3F1D523C8C8903 /* YoudaoDictionaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0457DB06A079B82BFE7D345B /* YoudaoDictionaryTests.swift */; };
+		2996EB6335A6BD13E03CDDD0 /* LocalModelServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8136C04BAB9B529822978641 /* LocalModelServer.swift */; };
+		0F1B26AA181CE4C627F3FE34 /* LocalInferenceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9321FFB2E268854097A27470 /* LocalInferenceClient.swift */; };
+		190A20F3CAC828A67554F8F4 /* LocalInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFB38C13005B0E565FE75883 /* LocalInference.swift */; };
+		EB431AE2174B5255F1E2E7BD /* PaperTranslator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195EA578CA5C012DF0E5B739 /* PaperTranslator.swift */; };
+		DB144B57B26068F85A743575 /* PaperPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E9BAA359270F698AC95111 /* PaperPage.swift */; };
+		896BA3969E5AD647CF74EDC2 /* PaperOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 209D14527EFBAC1DE97727BB /* PaperOutput.swift */; };
+		658087D55417DC9F9E76388F /* PaperMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80A6818730250D5C95ED7560 /* PaperMarkdown.swift */; };
+		EC9267D18C661FA889630968 /* LocalModelFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F062A2FDE45BCB069057349 /* LocalModelFiles.swift */; };
+		F461289AEDA196BE08CE11B7 /* PaperLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08CE3F1E07AA938D365A665 /* PaperLayout.swift */; };
+		F8A76C36995FC7B4A4ADA822 /* LocalInferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A44A8BA67015ED67D22263D /* LocalInferenceTests.swift */; };
+		34EE7F4ED0AA97F276E475C7 /* LocalAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 532F5B1AF9C7410A522EC515 /* LocalAIService.swift */; };
+		9B103279DC8688BCCD36FAEF /* LocalAIServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C5343386F3860050CDC3300 /* LocalAIServiceTests.swift */; };
+		D9C2AA83334309299E95E049 /* PaperWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04450E4FF019749A758D59D2 /* PaperWindowView.swift */; };
+		89E04D39CECFAD3676A75DF3 /* PaperJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3EFF5A82DE10DA3DDB9BF0A /* PaperJob.swift */; };
+		85242EF6E2E3D9DD6616B3FD /* LocalWindows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1650D5D2E673C0F180CE367A /* LocalWindows.swift */; };
+		63CB2DEE83B6A94D562F0BE7 /* LocalModelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF903C4FDF2D1EC5706BBA1E /* LocalModelsView.swift */; };
+		4BA6F3DBE1B28BDE50833720 /* ModelInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5D658B3CED4AE9C38E3D77 /* ModelInstaller.swift */; };
+		32B6E7A4061A779BB000B6CD /* LocalModelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90260E75DDD78B59085FA436 /* LocalModelManager.swift */; };
+		BA976E78EC0913C598E69675 /* PaperTranslatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23084BCC588B1A59C4448CAA /* PaperTranslatorTests.swift */; };
+		F4EA2B1BA3344C2E4BB90329 /* LocalModelFilesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63704DB5FFD6EF76B30A3BC9 /* LocalModelFilesTests.swift */; };
+		8C1A45C4FCC2703686DF8DE0 /* PaperLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7389FEE55278A5AA66016EE6 /* PaperLayoutTests.swift */; };
+		B33C6E6E0438E71A7F279158 /* PaperPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D64D5FFF947A1A0D83114D89 /* PaperPreview.swift */; };
+		AC64CE9CEEB3DFB8AACCCC4E /* SelectionShortcutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7852FCDA45F3DC68A28CEA1B /* SelectionShortcutTests.swift */; };
+		45A0011F0C937DEB3FA953F0 /* PasteboardImageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881D6F92C441F926098EFC4F /* PasteboardImageTests.swift */; };
+		AF9AC3F28B67ED54D80BC42F /* PaperMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 771A54FF1CA4F10AF3176FE8 /* PaperMathTests.swift */; };
+		E08FB433583C87E89A8D3D61 /* ReplacementTargetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE7AF7433E0C61D4991A88BA /* ReplacementTargetTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -841,7 +863,6 @@
 		03D0F0012F00000100ABCDEF /* QueryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryService.swift; sourceTree = "<group>"; };
 		03D0F0022F00000100ABCDEF /* BaiduService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaiduService.swift; sourceTree = "<group>"; };
 		03D0F0032F00000200ABCDEF /* QueryResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryResult.swift; sourceTree = "<group>"; };
-		03D1C8772952B1CD00F2C7BD /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		03D4864F2E3F2021009313B3 /* Regex+List.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Regex+List.swift"; sourceTree = "<group>"; };
 		03D486522E3F2190009313B3 /* ListRegexTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListRegexTests.swift; sourceTree = "<group>"; };
 		03D5C4C72D9D1EE70054D0D4 /* TextAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnalysis.swift; sourceTree = "<group>"; };
@@ -1115,7 +1136,7 @@
 		E2026C120000000000000108 /* CodexCLI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexCLI.swift; sourceTree = "<group>"; };
 		E2026C120000000000000109 /* CLIServiceConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIServiceConfigurationView.swift; sourceTree = "<group>"; };
 		E2026C12000000000000010A /* LLMCLICoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMCLICoreTests.swift; sourceTree = "<group>"; };
-		E35441A93032BEB2002DB5A6 /* Easydict-27.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Easydict-27.icon"; sourceTree = "<group>"; };
+		E35441A93032BEB2002DB5A6 /* Chiri.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Chiri.icon"; sourceTree = "<group>"; };
 		E42C7E80B650424CB13CBF01 /* QueryUsageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryUsageStore.swift; sourceTree = "<group>"; };
 		E54300FF4F544CC2A180FE53 /* DeviceSystemInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSystemInfo.swift; sourceTree = "<group>"; };
 		E7D2F504B1DE13C0AFC215A2 /* ResultRowState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultRowState.swift; sourceTree = "<group>"; };
@@ -1134,6 +1155,32 @@
 		FDBE8EACD156158544D1F6D1 /* PronunciationPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationPlayer.swift; sourceTree = "<group>"; };
 		FDE7459A8E746C1CDC587BDF /* QueryWindowGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryWindowGeometry.swift; sourceTree = "<group>"; };
 		FED70C029AC2438A8EBE25F1 /* AppPathManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPathManager.swift; sourceTree = "<group>"; };
+		8136C04BAB9B529822978641 /* LocalModelServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelServer.swift; sourceTree = "<group>"; };
+		9321FFB2E268854097A27470 /* LocalInferenceClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInferenceClient.swift; sourceTree = "<group>"; };
+		BFB38C13005B0E565FE75883 /* LocalInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInference.swift; sourceTree = "<group>"; };
+		195EA578CA5C012DF0E5B739 /* PaperTranslator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperTranslator.swift; sourceTree = "<group>"; };
+		85E9BAA359270F698AC95111 /* PaperPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperPage.swift; sourceTree = "<group>"; };
+		209D14527EFBAC1DE97727BB /* PaperOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperOutput.swift; sourceTree = "<group>"; };
+		80A6818730250D5C95ED7560 /* PaperMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperMarkdown.swift; sourceTree = "<group>"; };
+		8F062A2FDE45BCB069057349 /* LocalModelFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelFiles.swift; sourceTree = "<group>"; };
+		D08CE3F1E07AA938D365A665 /* PaperLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperLayout.swift; sourceTree = "<group>"; };
+		1A44A8BA67015ED67D22263D /* LocalInferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInferenceTests.swift; sourceTree = "<group>"; };
+		532F5B1AF9C7410A522EC515 /* LocalAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalAIService.swift; sourceTree = "<group>"; };
+		0C5343386F3860050CDC3300 /* LocalAIServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalAIServiceTests.swift; sourceTree = "<group>"; };
+		04450E4FF019749A758D59D2 /* PaperWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperWindowView.swift; sourceTree = "<group>"; };
+		C3EFF5A82DE10DA3DDB9BF0A /* PaperJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperJob.swift; sourceTree = "<group>"; };
+		1650D5D2E673C0F180CE367A /* LocalWindows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWindows.swift; sourceTree = "<group>"; };
+		DF903C4FDF2D1EC5706BBA1E /* LocalModelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelsView.swift; sourceTree = "<group>"; };
+		FC5D658B3CED4AE9C38E3D77 /* ModelInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelInstaller.swift; sourceTree = "<group>"; };
+		90260E75DDD78B59085FA436 /* LocalModelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelManager.swift; sourceTree = "<group>"; };
+		23084BCC588B1A59C4448CAA /* PaperTranslatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperTranslatorTests.swift; sourceTree = "<group>"; };
+		63704DB5FFD6EF76B30A3BC9 /* LocalModelFilesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelFilesTests.swift; sourceTree = "<group>"; };
+		7389FEE55278A5AA66016EE6 /* PaperLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperLayoutTests.swift; sourceTree = "<group>"; };
+		D64D5FFF947A1A0D83114D89 /* PaperPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperPreview.swift; sourceTree = "<group>"; };
+		7852FCDA45F3DC68A28CEA1B /* SelectionShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionShortcutTests.swift; sourceTree = "<group>"; };
+		881D6F92C441F926098EFC4F /* PasteboardImageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardImageTests.swift; sourceTree = "<group>"; };
+		771A54FF1CA4F10AF3176FE8 /* PaperMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperMathTests.swift; sourceTree = "<group>"; };
+		CE7AF7433E0C61D4991A88BA /* ReplacementTargetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplacementTargetTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1159,7 +1206,6 @@
 				C4BE8E1C2C72E61B00F53204 /* LaunchAtLogin in Frameworks */,
 				03022F222B36D1A400B63209 /* SnapKit in Frameworks */,
 				0322D74C2EDC1C72005E67D8 /* OmenTextField in Frameworks */,
-				03A8308D2B405F8E00112834 /* Sparkle in Frameworks */,
 				0364EC8A2C208EB50036B61B /* KeySender in Frameworks */,
 				033E181F2C5A970A0099A7B0 /* Vapor in Frameworks */,
 				03779F1A2BB25797008D3C42 /* OpenAI in Frameworks */,
@@ -1173,8 +1219,6 @@
 				038030972B4106800009230C /* CocoaLumberjackSwift in Frameworks */,
 				038EA1AA2B41169C008A6DD1 /* ZipArchive in Frameworks */,
 				03E534BC2CE0D38C00B37264 /* AcknowList in Frameworks */,
-				860409132DDD5F090095781D /* FirebaseAnalytics in Frameworks */,
-				5C5B3D6F80CB486E9D615E07 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1206,6 +1250,7 @@
 		03022F2F2B370B7100B63209 /* EasydictTests */ = {
 			isa = PBXGroup;
 			children = (
+				DEE4E6F42C2C6F488AD2C966 /* LocalAI */,
 				2BE2ADD0486337D0E9AD646A /* App */,
 				F63A56B9DB2047C7ADFC2BED /* Default.xctestplan */,
 				85ECCA21C7C34A8F813B1338 /* LocalEnvironment.xctestplan */,
@@ -1591,7 +1636,6 @@
 			children = (
 				0606A7EF1C2AE9FC815D9882 /* AppDelegate.swift */,
 				27FE95262B3DC55F000AD654 /* EasydictApp.swift */,
-				03D1C8772952B1CD00F2C7BD /* GoogleService-Info.plist */,
 				C4DE3D6C2AC00EB500C2B85D /* Localizable.xcstrings */,
 				C477BF902C0E2C61006A3F27 /* InfoPlist.xcstrings */,
 				03BFBB5429235C9400C48725 /* Icons */,
@@ -1607,6 +1651,7 @@
 		03779F0A2BB25688008D3C42 /* Service */ = {
 			isa = PBXGroup;
 			children = (
+				F161E817758968675E5A103C /* LocalAI */,
 				397B077FD120EBADFA4D0499 /* AudioPlayer */,
 				E2026C1100000000000000CA /* LLMCLI */,
 				031C66E72EDB00200025D190 /* Dictionary */,
@@ -1822,6 +1867,7 @@
 		03B0221829231FA6001C7E63 /* Easydict */ = {
 			isa = PBXGroup;
 			children = (
+				7B3AE63D233F66480C4A19D7 /* LocalAI */,
 				0376AB59294F5EEC00E2E2A4 /* App */,
 				967712EB2B5B93E200105E0F /* Feature */,
 				EA9943E12B534C2900EE7B97 /* Model */,
@@ -1876,7 +1922,7 @@
 			children = (
 				03BFBB6B29239C4100C48725 /* blue-white-icon */,
 				03BFBB5529235CB900C48725 /* white-black-icon */,
-				E35441A93032BEB2002DB5A6 /* Easydict-27.icon */,
+				E35441A93032BEB2002DB5A6 /* Chiri.icon */,
 			);
 			path = Icons;
 			sourceTree = "<group>";
@@ -1981,6 +2027,7 @@
 		03C408F72EF5CAFB0025A1F0 /* Service */ = {
 			isa = PBXGroup;
 			children = (
+				0C5343386F3860050CDC3300 /* LocalAIServiceTests.swift */,
 				5D54AA1538DFD56676C7DB0E /* Youdao */,
 				70FA5F8A1B973B171130683C /* Model */,
 				F2B3C1DAFB754B5693AF5102 /* DeepSeek */,
@@ -3037,6 +3084,132 @@
 			path = Results;
 			sourceTree = "<group>";
 		};
+		7B3AE63D233F66480C4A19D7 /* LocalAI */ = {
+			isa = PBXGroup;
+			children = (
+				FFE839032A8434B21793F621 /* Runtime */,
+				B8B2C9753A35DD1AD9133709 /* View */,
+				9CA4532818A9C72FA64751F3 /* Layout */,
+				FA47C4F625A054DBE624235F /* Models */,
+				FFC58F569E19032507D3AA85 /* Paper */,
+			);
+			path = LocalAI;
+			sourceTree = "<group>";
+		};
+		FFE839032A8434B21793F621 /* Runtime */ = {
+			isa = PBXGroup;
+			children = (
+				BFB38C13005B0E565FE75883 /* LocalInference.swift */,
+				9321FFB2E268854097A27470 /* LocalInferenceClient.swift */,
+				8136C04BAB9B529822978641 /* LocalModelServer.swift */,
+			);
+			path = Runtime;
+			sourceTree = "<group>";
+		};
+		FFC58F569E19032507D3AA85 /* Paper */ = {
+			isa = PBXGroup;
+			children = (
+				80A6818730250D5C95ED7560 /* PaperMarkdown.swift */,
+				209D14527EFBAC1DE97727BB /* PaperOutput.swift */,
+				85E9BAA359270F698AC95111 /* PaperPage.swift */,
+				195EA578CA5C012DF0E5B739 /* PaperTranslator.swift */,
+			);
+			path = Paper;
+			sourceTree = "<group>";
+		};
+		FA47C4F625A054DBE624235F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				90260E75DDD78B59085FA436 /* LocalModelManager.swift */,
+				FC5D658B3CED4AE9C38E3D77 /* ModelInstaller.swift */,
+				8F062A2FDE45BCB069057349 /* LocalModelFiles.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9CA4532818A9C72FA64751F3 /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				D08CE3F1E07AA938D365A665 /* PaperLayout.swift */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
+		DEE4E6F42C2C6F488AD2C966 /* LocalAI */ = {
+			isa = PBXGroup;
+			children = (
+				35A0585CFFAC6CCC57CF8C8A /* Selection */,
+				CCC395C06F581E831E80E7DD /* Layout */,
+				69355DB3BA9868AEAE75D49A /* Models */,
+				90B1C2F548E5B84738AF09AF /* Runtime */,
+				738AFBD0598FC70D06387CD0 /* Paper */,
+			);
+			path = LocalAI;
+			sourceTree = "<group>";
+		};
+		90B1C2F548E5B84738AF09AF /* Runtime */ = {
+			isa = PBXGroup;
+			children = (
+				1A44A8BA67015ED67D22263D /* LocalInferenceTests.swift */,
+			);
+			path = Runtime;
+			sourceTree = "<group>";
+		};
+		F161E817758968675E5A103C /* LocalAI */ = {
+			isa = PBXGroup;
+			children = (
+				532F5B1AF9C7410A522EC515 /* LocalAIService.swift */,
+			);
+			path = LocalAI;
+			sourceTree = "<group>";
+		};
+		B8B2C9753A35DD1AD9133709 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				D64D5FFF947A1A0D83114D89 /* PaperPreview.swift */,
+				DF903C4FDF2D1EC5706BBA1E /* LocalModelsView.swift */,
+				1650D5D2E673C0F180CE367A /* LocalWindows.swift */,
+				C3EFF5A82DE10DA3DDB9BF0A /* PaperJob.swift */,
+				04450E4FF019749A758D59D2 /* PaperWindowView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		738AFBD0598FC70D06387CD0 /* Paper */ = {
+			isa = PBXGroup;
+			children = (
+				771A54FF1CA4F10AF3176FE8 /* PaperMathTests.swift */,
+				23084BCC588B1A59C4448CAA /* PaperTranslatorTests.swift */,
+			);
+			path = Paper;
+			sourceTree = "<group>";
+		};
+		69355DB3BA9868AEAE75D49A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				63704DB5FFD6EF76B30A3BC9 /* LocalModelFilesTests.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CCC395C06F581E831E80E7DD /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				7389FEE55278A5AA66016EE6 /* PaperLayoutTests.swift */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
+		35A0585CFFAC6CCC57CF8C8A /* Selection */ = {
+			isa = PBXGroup;
+			children = (
+				CE7AF7433E0C61D4991A88BA /* ReplacementTargetTests.swift */,
+				881D6F92C441F926098EFC4F /* PasteboardImageTests.swift */,
+				7852FCDA45F3DC68A28CEA1B /* SelectionShortcutTests.swift */,
+			);
+			path = Selection;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -3068,6 +3241,7 @@
 				C99EEB152385796700FEE666 /* Frameworks */,
 				C99EEB162385796700FEE666 /* Resources */,
 				C98CAE74239F45DA005F7DCA /* CopyFiles */,
+				CC83325EAF58C594E918DCDD /* Embed Local AI */,
 			);
 			buildRules = (
 			);
@@ -3080,7 +3254,6 @@
 				03FD68BA2B1DC59600FD388E /* CryptoSwift */,
 				03022F1B2B35DEBA00B63209 /* Hue */,
 				03022F212B36D1A400B63209 /* SnapKit */,
-				03A8308C2B405F8E00112834 /* Sparkle */,
 				038030962B4106800009230C /* CocoaLumberjackSwift */,
 				038EA1A92B41169C008A6DD1 /* ZipArchive */,
 				038EA1AC2B41282F008A6DD1 /* ArgumentParser */,
@@ -3096,8 +3269,6 @@
 				D10A57012026121000000011 /* MacToast */,
 				03E534BB2CE0D38C00B37264 /* AcknowList */,
 				0354E91F2D3601500050E5BE /* AsyncAlgorithms */,
-				8FA77A6C61B54C27803F5D7D /* Sentry */,
-				860409122DDD5F090095781D /* FirebaseAnalytics */,
 				0322D74B2EDC1C72005E67D8 /* OmenTextField */,
 			);
 			productName = Easydict;
@@ -3154,8 +3325,6 @@
 				03FD68B92B1DC59600FD388E /* XCRemoteSwiftPackageReference "CryptoSwift" */,
 				03022F1A2B35DEBA00B63209 /* XCRemoteSwiftPackageReference "Hue" */,
 				03022F202B36D1A300B63209 /* XCRemoteSwiftPackageReference "SnapKit" */,
-				03A8308B2B405F8E00112834 /* XCRemoteSwiftPackageReference "Sparkle" */,
-				03A830932B4076FC00112834 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				038030932B4106800009230C /* XCRemoteSwiftPackageReference "CocoaLumberjack" */,
 				038EA1A82B41169C008A6DD1 /* XCRemoteSwiftPackageReference "ZipArchive" */,
 				038EA1AB2B41282F008A6DD1 /* XCRemoteSwiftPackageReference "swift-argument-parser" */,
@@ -3174,7 +3343,6 @@
 				D10A57012026121000000010 /* XCRemoteSwiftPackageReference "MacToast" */,
 				03E534BA2CE0D38C00B37264 /* XCRemoteSwiftPackageReference "AcknowList" */,
 				0354E91E2D3601500050E5BE /* XCRemoteSwiftPackageReference "swift-async-algorithms" */,
-				61CCBB09A2214ECE9FB1ECFD /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 				03DD46182EDB38D1009E5D7B /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */,
 				0322D74A2EDC1C72005E67D8 /* XCRemoteSwiftPackageReference "OmenTextField" */,
 			);
@@ -3284,9 +3452,8 @@
 				43D9DD6610A34B56B85C8813 /* GitHubCopilot-LICENSE.txt in Resources */,
 				03779F142BB256B5008D3C42 /* EncryptedSecretKeys.plist in Resources */,
 				03BFBB7229239E9F00C48725 /* blue-white-icon@3x.png in Resources */,
-				E35441AA3032BEB2002DB5A6 /* Easydict-27.icon in Resources */,
+				E35441AA3032BEB2002DB5A6 /* Chiri.icon in Resources */,
 				03B022E629231FA6001C7E63 /* Assets.xcassets in Resources */,
-				03D1C8782952B1CD00F2C7BD /* GoogleService-Info.plist in Resources */,
 				C4DE3D6D2AC00EB500C2B85D /* Localizable.xcstrings in Resources */,
 				031C66D62ED9F9E40025D190 /* dictionary-result.html in Resources */,
 				03BFBB812923A2FA00C48725 /* white-black-icon@3x.png in Resources */,
@@ -3334,6 +3501,25 @@
 			shellPath = /bin/sh;
 			shellScript = "#!/bin/bash\n# Easydict SwiftLint Script\n\nset -e\n\nif [ \"${EASYDICT_RELEASE_PACKAGING}\" = \"YES\" ]; then\n  echo \"SwiftLint skipped for Easydict release packaging.\"\n  exit 0;\nfi\n\n# Docs https://github.com/realm/SwiftLint#xcode-run-script-build-phase\n\nSWIFT_PACKAGE_DIR=\"${BUILD_DIR%Build/*}SourcePackages/artifacts\"\nSWIFTLINT_CMD=\"$SWIFT_PACKAGE_DIR/swiftlintplugins/SwiftLintBinary/SwiftLintBinary.artifactbundle/macos/swiftlint\"\n\nif test -f \"$SWIFTLINT_CMD\" 2>&1\nthen\n    \"$SWIFTLINT_CMD\"\nelse\n    echo \"warning: `swiftlint` command not found - See https://github.com/realm/SwiftLint#xcode-run-script-build-phase for installation instructions.\"\nfi\n";
 		};
+		CC83325EAF58C594E918DCDD /* Embed Local AI */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/BuildTools/LocalAI/embed.sh",
+			);
+			name = "Embed Local AI";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/MacOS/llama-server",
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/MacOS/paper-layout",
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Frameworks/libonnxruntime.1.dylib",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"$SRCROOT/BuildTools/LocalAI/embed.sh\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -3341,6 +3527,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E08FB433583C87E89A8D3D61 /* ReplacementTargetTests.swift in Sources */,
+				AF9AC3F28B67ED54D80BC42F /* PaperMathTests.swift in Sources */,
+				45A0011F0C937DEB3FA953F0 /* PasteboardImageTests.swift in Sources */,
+				AC64CE9CEEB3DFB8AACCCC4E /* SelectionShortcutTests.swift in Sources */,
+				8C1A45C4FCC2703686DF8DE0 /* PaperLayoutTests.swift in Sources */,
+				F4EA2B1BA3344C2E4BB90329 /* LocalModelFilesTests.swift in Sources */,
+				BA976E78EC0913C598E69675 /* PaperTranslatorTests.swift in Sources */,
+				9B103279DC8688BCCD36FAEF /* LocalAIServiceTests.swift in Sources */,
+				F8A76C36995FC7B4A4ADA822 /* LocalInferenceTests.swift in Sources */,
 				FDA3E4A66E3F1D523C8C8903 /* YoudaoDictionaryTests.swift in Sources */,
 				2EB50E82ED481AD979D9D4A0 /* DictionaryEntryTests.swift in Sources */,
 				0C33896DF18100DB92AA7CB2 /* QueryPlanTests.swift in Sources */,
@@ -3408,6 +3603,23 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B33C6E6E0438E71A7F279158 /* PaperPreview.swift in Sources */,
+				32B6E7A4061A779BB000B6CD /* LocalModelManager.swift in Sources */,
+				4BA6F3DBE1B28BDE50833720 /* ModelInstaller.swift in Sources */,
+				63CB2DEE83B6A94D562F0BE7 /* LocalModelsView.swift in Sources */,
+				85242EF6E2E3D9DD6616B3FD /* LocalWindows.swift in Sources */,
+				89E04D39CECFAD3676A75DF3 /* PaperJob.swift in Sources */,
+				D9C2AA83334309299E95E049 /* PaperWindowView.swift in Sources */,
+				34EE7F4ED0AA97F276E475C7 /* LocalAIService.swift in Sources */,
+				F461289AEDA196BE08CE11B7 /* PaperLayout.swift in Sources */,
+				EC9267D18C661FA889630968 /* LocalModelFiles.swift in Sources */,
+				658087D55417DC9F9E76388F /* PaperMarkdown.swift in Sources */,
+				896BA3969E5AD647CF74EDC2 /* PaperOutput.swift in Sources */,
+				DB144B57B26068F85A743575 /* PaperPage.swift in Sources */,
+				EB431AE2174B5255F1E2E7BD /* PaperTranslator.swift in Sources */,
+				190A20F3CAC828A67554F8F4 /* LocalInference.swift in Sources */,
+				0F1B26AA181CE4C627F3FE34 /* LocalInferenceClient.swift in Sources */,
+				2996EB6335A6BD13E03CDDD0 /* LocalModelServer.swift in Sources */,
 				52F1E0CF72E24AFE800E5BF4 /* DictionaryEntry.swift in Sources */,
 				E8F52FD6DE5CB8BBFE4BB7AE /* QueryResult+Youdao.swift in Sources */,
 				106E33C5363F0B7F8A9B48E7 /* TranslationLanguage.swift in Sources */,
@@ -3818,7 +4030,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.1;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.izual.EasydictSwiftTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kop2020.EasydictLocalTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
@@ -3845,7 +4057,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.1;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.izual.EasydictSwiftTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kop2020.EasydictLocalTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -3988,7 +4200,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "";
-				ASSETCATALOG_COMPILER_APPICON_NAME = "Easydict-27";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "Chiri";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				AUTOMATION_APPLE_EVENTS = YES;
 				CLANG_ENABLE_MODULES = YES;
@@ -4016,7 +4228,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 2.30.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.izual.Easydict-debug";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.kop2020.EasydictLocal-debug";
 				PRODUCT_MODULE_NAME = Easydict;
 				PRODUCT_NAME = "Easydict-debug";
 				RUNTIME_EXCEPTION_ALLOW_JIT = YES;
@@ -4032,7 +4244,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "";
-				ASSETCATALOG_COMPILER_APPICON_NAME = "Easydict-27";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "Chiri";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				AUTOMATION_APPLE_EVENTS = YES;
 				CLANG_ENABLE_MODULES = YES;
@@ -4062,7 +4274,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 2.30.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.izual.Easydict;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kop2020.EasydictLocal;
 				PRODUCT_MODULE_NAME = Easydict;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -4203,22 +4415,6 @@
 				minimumVersion = 2.6.7;
 			};
 		};
-		03A8308B2B405F8E00112834 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sparkle-project/Sparkle";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.9.2;
-			};
-		};
-		03A830932B4076FC00112834 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 11.13.0;
-			};
-		};
 		03DD46182EDB38D1009E5D7B /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SimplyDanny/SwiftLintPlugins";
@@ -4257,14 +4453,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 5.12.0;
-			};
-		};
-		61CCBB09A2214ECE9FB1ECFD /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/getsentry/sentry-cocoa/";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 8.44.0;
 			};
 		};
 		967712E82B5B913600105E0F /* XCRemoteSwiftPackageReference "KeyHolder" */ = {
@@ -4394,11 +4582,6 @@
 			package = 03A173E52CD120E600791B51 /* XCRemoteSwiftPackageReference "SelectedTextKit" */;
 			productName = SelectedTextKit;
 		};
-		03A8308C2B405F8E00112834 /* Sparkle */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 03A8308B2B405F8E00112834 /* XCRemoteSwiftPackageReference "Sparkle" */;
-			productName = Sparkle;
-		};
 		03E534BB2CE0D38C00B37264 /* AcknowList */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 03E534BA2CE0D38C00B37264 /* XCRemoteSwiftPackageReference "AcknowList" */;
@@ -4418,16 +4601,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2721E4CE2AFE920700A059AC /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
-		};
-		860409122DDD5F090095781D /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 03A830932B4076FC00112834 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
-		};
-		8FA77A6C61B54C27803F5D7D /* Sentry */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 61CCBB09A2214ECE9FB1ECFD /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
-			productName = Sentry;
 		};
 		967712E92B5B913600105E0F /* KeyHolder */ = {
 			isa = XCSwiftPackageProductDependency;

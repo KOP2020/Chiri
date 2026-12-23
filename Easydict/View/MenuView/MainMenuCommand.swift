@@ -31,14 +31,14 @@ struct EasydictMainMenu: Commands {
             }
         }
 
-        // Check for updates
-        CommandGroup(after: .appInfo, addition: {
-            Button {
-                MyConfiguration.shared.updater.checkForUpdates()
-            } label: {
-                Text(verbatim: I18nHelper.localizedString("check_updates", language: language))
+        CommandGroup(after: .appInfo) {
+            Button(I18nHelper.localizedString("paper.title", language: language)) {
+                LocalWindows.shared.showPaper()
             }
-        })
+            Button(I18nHelper.localizedString("local_models.title", language: language)) {
+                LocalWindows.shared.showModels()
+            }
+        }
     }
 
     // MARK: Private

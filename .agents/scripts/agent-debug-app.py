@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse, fcntl, hashlib, json, os, plistlib, re, signal, subprocess, sys, time
 from pathlib import Path
 
-DEBUG_BUNDLE_ID = "com.izual.Easydict-debug"
+DEBUG_BUNDLE_ID = "com.kop2020.EasydictLocal-debug"
 DEBUG_EXEC_SUFFIX = "/Easydict-debug.app/Contents/MacOS/Easydict-debug"
 STATE_RELATIVE_PATH = Path(".tmp/agent-debug-session.json")
 DEFAULT_SCHEME = "Easydict"

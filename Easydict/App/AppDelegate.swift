@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             andEventID: AEEventID(kAEGetURL)
         )
         NSApp.appearance = MyConfiguration.shared.appearance.appKitAppearance
+        LocalWindows.shared.showSetupIfNeeded()
         NotificationCenter.default.publisher(for: .vocabularyNotebookWriteFailed)
             .receive(on: DispatchQueue.main)
             .sink { notification in
@@ -40,12 +41,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .store(in: &subscriptions)
     }
 
+    func application(_ application: NSApplication, open urls: [URL]) {
+        if let pdf = urls.first(where: { $0.isFileURL && $0.pathExtension.lowercased() == "pdf" }) {
+            LocalWindows.shared.showPaper(pdf)
+        }
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        let job = LocalWindows.shared.paper
+        guard job.busy else { return .terminateNow }
+        Task {
+            await job.pauseBeforeQuitting()
+            if job.phase == .failed, let error = job.error {
+                let alert = NSAlert()
+                alert.messageText = I18nHelper.localizedString("paper.failed")
+                alert.informativeText = error
+                alert.runModal()
+                sender.reply(toApplicationShouldTerminate: false)
+            } else {
+                sender.reply(toApplicationShouldTerminate: true)
+            }
+        }
+        return .terminateLater
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        QueryWindowManager.shared.showMainWindowIfNeeded()
+        if !MyConfiguration.shared.hideMainWindow {
+            QueryWindowManager.shared.showMainWindowIfNeeded()
+        } else if !flag {
+            if LocalWindows.shared.paper.busy {
+                LocalWindows.shared.showPaper()
+            } else if !LocalModelManager.shared.installed.contains(.translation) {
+                LocalWindows.shared.showModels()
+            } else {
+                QueryWindowManager.shared.inputTranslate()
+            }
+        }
         return true
     }
 
@@ -90,6 +125,6 @@ enum QueryURL {
     // MARK: Private
 
     private static func isAppScheme(_ scheme: String) -> Bool {
-        ["easydict", "easydictd"].contains(scheme.lowercased())
+        ["easydict", "easydictd", "easydict-local", "easydictd-local"].contains(scheme.lowercased())
     }
 }

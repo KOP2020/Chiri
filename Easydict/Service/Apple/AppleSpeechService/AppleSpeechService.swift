@@ -24,7 +24,6 @@ public class AppleSpeechService {
         -> NSSpeechSynthesizer? {
         let voiceIdentifier = voiceIdentifier(for: language) ?? "com.apple.voice.compact.en-US.Samantha"
         print("Language: \(language), Voice Identifier: \(voiceIdentifier)")
-        print("System speak: \(text)")
 
         let synthesizer = NSSpeechSynthesizer(voice: .init(rawValue: voiceIdentifier))
 

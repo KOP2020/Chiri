@@ -104,9 +104,9 @@ final class ResultHeaderView: NSView {
         loading.startLoading(busy)
         error.isHidden = busy || result.isCombinedOCRFailure || result.hasTranslatedResult || !warning
         error.image = NSImage(named: result.isWarningErrorType ? "disabled" : "error")
-        stop
-            .isHidden =
-            !(streaming && (result.isCombinedOCRInProgress || result.hasTranslatedResult && !result.isStreamFinished))
+        let preparingLocalModel = row.service is LocalAIService && result.isLoading
+        let receivingText = result.hasTranslatedResult && !result.isStreamFinished
+        stop.isHidden = !(streaming && (preparingLocalModel || result.isCombinedOCRInProgress || receivingText))
         retry.isHidden = !stop.isHidden || (!row.dictionaryFailed && (result.error == nil || result.isWarningErrorType))
         let expanded = row.showsContent
         arrow.toolTip = expanded ? NSLocalizedString("hide", comment: "") : NSLocalizedString(

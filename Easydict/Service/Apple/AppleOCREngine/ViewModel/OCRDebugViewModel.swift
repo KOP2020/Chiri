@@ -30,6 +30,9 @@ class OCRDebugViewModel: ObservableObject {
     @Published var bands: [OCRBand]
     @Published var selectedIndex: Int?
     @Published var mergedText: String
+    @Published var isRecognizing = false
+    @Published var recognitionError: String?
+    @Published var provider = ""
 
     /// Callback for pin state changes - allows external components to respond
     var onPinStateChanged: ((Bool) -> ())?
@@ -48,6 +51,8 @@ class OCRDebugViewModel: ObservableObject {
         self.image = image
         self.bands = bands
         self.mergedText = mergedText
+
+        recognitionError = nil
 
         // Reset to first section or stay within bounds
         let totalSections = bands.flatMap { $0.sections }.count

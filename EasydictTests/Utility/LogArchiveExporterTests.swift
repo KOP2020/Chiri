@@ -129,10 +129,9 @@ struct LogArchiveExporterTests {
             try Data(contentsOf: extractedRoot.appendingPathComponent("app/Crash/Crash.log"))
                 == Data("crash-log".utf8)
         )
-        #expect(
-            try Data(contentsOf: extractedRoot.appendingPathComponent("app/Image/snip_image.png"))
-                == Data([0x89, 0x50, 0x4E, 0x47])
-        )
+        #expect(!entries.contains { $0.contains("/app/Image/") })
+        #expect(!FileManager.default.fileExists(atPath: extractedRoot.appendingPathComponent("app/Image").path))
+        #expect(FileManager.default.fileExists(atPath: imageFile.path))
     }
 
     @Test("Preserves empty source and empty subdirectories under root folder", .tags(.utilities, .unit))

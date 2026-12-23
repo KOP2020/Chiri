@@ -44,7 +44,6 @@ extension QueryService {
                 to: to
             )
             if prehandled {
-                logInfo("prehandled query text: \(text.prefix200)")
                 return result
             }
         }

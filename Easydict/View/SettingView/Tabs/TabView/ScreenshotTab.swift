@@ -31,7 +31,9 @@ struct ScreenshotTab: View {
                 Picker("setting.advance.ocr_service", selection: $ocrServiceID) {
                     Text("setting.advance.ocr_service.apple").tag(ServiceType.apple.rawValue)
                     ForEach(DetectManager.ocrServiceIDs, id: \.self) { identifier in
-                        if let metadata = QueryServiceFactory.shared.metadata(withTypeId: identifier) {
+                        if identifier == ServiceType.localAI.rawValue {
+                            Text("service.local_ai.ocr").tag(identifier)
+                        } else if let metadata = QueryServiceFactory.shared.metadata(withTypeId: identifier) {
                             Text(metadata.title).tag(identifier)
                         }
                     }
@@ -87,20 +89,13 @@ private struct OCRShortcutsSheet: View {
 
 // MARK: - OCROptionsSheet
 
-/// Displays OCR fallback and screenshot UI options.
+/// Displays screenshot UI options.
 private struct OCROptionsSheet: View {
     // MARK: Internal
 
     var body: some View {
         Form {
             Section {
-                Toggle(isOn: $enableYoudaoOCR) {
-                    SettingRowLabel(
-                        titleKey: "setting.advance.enable_youdao_ocr",
-                        subtitleKey: "setting.advance.enable_youdao_ocr_desc"
-                    )
-                }
-
                 Toggle(isOn: $showOCRMenuItems) {
                     SettingRowLabel(
                         titleKey: "setting.advance.show_ocr_menu_items",
@@ -121,7 +116,6 @@ private struct OCROptionsSheet: View {
 
     // MARK: Private
 
-    @Default(.enableYoudaoOCR) private var enableYoudaoOCR
     @Default(.showOCRMenuItems) private var showOCRMenuItems
     @Default(.isScreenshotTipLayerHidden) private var isScreenshotTipLayerHidden
 }

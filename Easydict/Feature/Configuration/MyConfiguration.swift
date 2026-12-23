@@ -119,15 +119,11 @@ class MyConfiguration {
     // Max window height percentage, e.g., 80 means 80% of the screen height
     @DefaultsWrapper(.maxWindowHeightPercentage) var maxWindowHeightPercentage: Int
 
-    @DefaultsWrapper(.allowCrashLog) var allowCrashLog: Bool
-    @DefaultsWrapper(.allowAnalytics) var allowAnalytics: Bool
-
     @ShortcutWrapper(.pinShortcut) var pinShortcutString: String
     @ShortcutWrapper(.googleShortcut) var googleShortcutString: String
     @ShortcutWrapper(.appleDictionaryShortcut) var appleDictShortcutString: String
     @ShortcutWrapper(.eudicShortcut) var eudicDictShortcutString: String
 
-    let updater = GlobalContext.shared.updaterController.updater
     let fontSizes: [CGFloat] = [1, 1.1, 1.2, 1.3, 1.4]
     var disabledAutoSelect: Bool = false
     var isRecordingSelectTextShortcutKey: Bool = false
@@ -138,23 +134,13 @@ class MyConfiguration {
         return fontSizes[safeIndex]
     }
 
-    var automaticallyChecksForUpdates: Bool {
-        get {
-            updater.automaticallyChecksForUpdates
-        }
-        set {
-            updater.automaticallyChecksForUpdates = newValue
-            logSettings(["automatically_checks_for_updates": newValue])
-        }
-    }
-
     var defaultTTSServiceType: ServiceType {
         get {
             ServiceType(rawValue: Defaults[.defaultTTSServiceType].rawValue)
         }
         set {
             Defaults[.defaultTTSServiceType] =
-                TTSServiceType(rawValue: newValue.rawValue) ?? .youdao
+                TTSServiceType(rawValue: newValue.rawValue) ?? .apple
         }
     }
 
@@ -370,22 +356,6 @@ class MyConfiguration {
             }
             .store(in: &cancellables)
 
-        Defaults.publisher(.allowCrashLog, options: [.initial])
-            .removeDuplicates()
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in
-                self?.didSetAllowCrashLog()
-            }
-            .store(in: &cancellables)
-
-        Defaults.publisher(.allowAnalytics, options: [])
-            .removeDuplicates()
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in
-                self?.didSetAllowAnalytics()
-            }
-            .store(in: &cancellables)
-
         Defaults.publisher(.clearQueryWhenInputTranslate, options: [])
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
@@ -472,10 +442,6 @@ extension MyConfiguration {
         logSettings(["click_query": clickQuery])
     }
 
-    fileprivate func didSetAutomaticallyChecksForUpdates() {
-        logSettings(["automatically_checks_for_updates": automaticallyChecksForUpdates])
-    }
-
     fileprivate func didSetHideMainWindow() {
         if hideMainWindow {
             MainActor.assumeIsolated { QueryWindowManager.shared.destroyMainWindow() }
@@ -559,15 +525,6 @@ extension MyConfiguration {
 
     fileprivate func didSetShortcutSelectTranslateWindowType() {
         logSettings(["show_shortcut_window_type": shortcutSelectTranslateWindowType.rawValue])
-    }
-
-    fileprivate func didSetAllowCrashLog() {
-        AnalyticsService.setCrashEnabled(allowCrashLog)
-        logSettings(["allow_crash_log": allowCrashLog])
-    }
-
-    fileprivate func didSetAllowAnalytics() {
-        logSettings(["allow_analytics": allowAnalytics])
     }
 
     fileprivate func didSetClearInput() {

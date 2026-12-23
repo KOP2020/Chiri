@@ -59,6 +59,23 @@ final class QuerySession {
         }
     }
 
+    /// Dismissing an interactive query stops its GPU work. An explicitly requested
+    /// clipboard result can still finish while its window is hidden.
+    func dismissLocalQuery() {
+        guard !config.autoCopyFirstTranslatedText else { return }
+        if detector.isPerformingStandaloneOCR, detector.ocrService is LocalAIService {
+            guard !config.autoCopyOCRText else { return }
+            detector.cancelOCR()
+            onLoading?(false)
+        }
+        let localRows = results.rows.filter { $0.service is LocalAIService }
+        guard !localRows.isEmpty else { return }
+        cancelDetection()
+        for row in localRows where row.result.isLoading || !row.result.isStreamFinished {
+            row.stop()
+        }
+    }
+
     func clearInput() {
         cancelDetection()
         detector.cancelOCR()

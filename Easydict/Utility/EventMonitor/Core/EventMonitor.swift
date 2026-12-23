@@ -70,10 +70,6 @@ final class EventMonitor {
     weak var selectionWindow: NSPanel?
     var currentQueryWindow: (() -> NSWindow?)?
 
-    var browserTabURLString: String? {
-        appContextProvider.browserTabURLString
-    }
-
     // MARK: Public API
 
     /// Fetches selected text using the active strategy pipeline.
@@ -221,7 +217,6 @@ final class EventMonitor {
     private let systemUtility: SystemUtility
     private let languageDetector = AppleLanguageDetector()
 
-    private var lastEvent: NSEvent?
     private var currentModifierFlags: NSEvent.ModifierFlags = []
     private var mouseMovedThrottleGate: ThrottleGate
     private var escapeKeyMonitor: Any?
@@ -278,8 +273,7 @@ extension EventMonitor {
             }
         }
 
-        lastEvent = event
-        popButtonController.lastEvent = event
+        popButtonController.trackCopyShortcut(event)
 
         frontmostApplication = appContextProvider.frontmostApplication
         let mouseLocation = NSEvent.mouseLocation
@@ -425,8 +419,7 @@ extension EventMonitor {
 
     /// Handles temporary high-frequency input monitors while the pop button is visible.
     private func handleHighFrequencyMonitorEvent(_ event: NSEvent) {
-        lastEvent = event
-        popButtonController.lastEvent = event
+        popButtonController.trackCopyShortcut(event)
 
         switch event.type {
         case .mouseMoved:

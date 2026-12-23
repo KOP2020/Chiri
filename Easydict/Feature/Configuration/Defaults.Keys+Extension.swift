@@ -32,7 +32,7 @@ extension Defaults.Keys {
         default: LanguagePreferences.systemPair[1]
     )
 
-    static let autoShowQueryIcon = Key<Bool>("EZConfiguration_kAutoSelectTextKey", default: true)
+    static let autoShowQueryIcon = Key<Bool>("EZConfiguration_kAutoSelectTextKey", default: false)
     static let autoShowQueryIconExcludedLanguages = Key<Set<TranslationLanguage>>(
         "EZConfiguration_kAutoShowQueryIconExcludedLanguagesKey", default: []
     )
@@ -47,7 +47,7 @@ extension Defaults.Keys {
         default: EnglishPronunciation.us
     )
     static let hideMainWindow = Key<Bool>("EZConfiguration_kHideMainWindowKey", default: true)
-    static let ocrServiceID = Key<String>("EZConfiguration_kOCRServiceID", default: ServiceType.apple.rawValue)
+    static let ocrServiceID = Key<String>("EZConfiguration_kOCRServiceID", default: ServiceType.localAI.rawValue)
     static let enableQueryRecords = Key<Bool>("EZConfiguration_kEnableQueryRecords", default: false)
     static let settingsSelectedTab = Key<String>("EZConfiguration_kSettingsSelectedTab", default: "general")
     static let autoQueryOCRText = Key<Bool>("EZConfiguration_kAutoQueryOCTTextKey", default: true)
@@ -74,14 +74,12 @@ extension Defaults.Keys {
     )
     static let defaultTTSServiceType = Key<TTSServiceType>(
         "EZConfiguration_kDefaultTTSServiceTypeKey",
-        default: TTSServiceType.youdao
+        default: TTSServiceType.apple
     )
-    /// When enabled, English words are spoken via Youdao TTS regardless of the
-    /// configured default TTS service. Defaults to `true` to preserve the long
-    /// standing behavior of using Youdao's high quality dictionary recordings.
+    /// Opting in sends single English words to Youdao even when the default voice is local.
     static let preferYoudaoTTSForEnglishWord = Key<Bool>(
         "EZConfiguration_kPreferYoudaoTTSForEnglishWordKey",
-        default: true
+        default: false
     )
     static let showGoogleQuickLink = Key<Bool>("EZConfiguration_kShowGoogleLinkKey", default: true)
     static let showEudicQuickLink = Key<Bool>("EZConfiguration_kShowEudicLinkKey", default: false)
@@ -92,7 +90,6 @@ extension Defaults.Keys {
         "EZConfiguration_kShowSettingQuickLink", default: true
     )
     static let hideMenuBarIcon = Key<Bool>("EZConfiguration_kHideMenuBarIconKey", default: false)
-    static let includeBetaUpdates = Key<Bool>("EZConfiguration_kIncludeBetaUpdatesKey", default: false)
     static let fixedWindowPosition = Key<WindowPosition>(
         "EZConfiguration_kShowFixedWindowPositionKey",
         default: .right
@@ -113,9 +110,6 @@ extension Defaults.Keys {
         "EZConfiguration_kPinWindowWhenDisplayed", default: false
     )
 
-    static let allowCrashLog = Key<Bool>("EZConfiguration_kAllowCrashLogKey", default: true)
-    static let allowAnalytics = Key<Bool>("EZConfiguration_kAllowAnalyticsKey", default: true)
-
     static let clearQueryWhenInputTranslate = Key<Bool>(
         "EZConfiguration_kClearInputKey", default: false
     )
@@ -135,7 +129,7 @@ extension Defaults.Keys {
         "EZConfiguration_kTranslationControllerFontKey", default: 0
     )
     static let selectedMenuBarIcon = Key<MenuBarIconType>(
-        "EZConfiguration_kSelectedMenuBarIconKey", default: .square
+        "EZConfiguration_kSelectedMenuBarIconKey", default: .chiri
     )
 
     static let automaticWordSegmentation = Key<Bool>(

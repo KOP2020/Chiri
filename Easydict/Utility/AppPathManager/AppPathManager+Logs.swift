@@ -13,7 +13,7 @@ extension AppPathManager {
         appSupportDirectory.appendingPathComponent("logs", isDirectory: true)
     }
 
-    /// The root directory for app, crash, and OCR diagnostic logs.
+    /// The root directory for app and crash logs.
     var appLogDirectory: URL {
         logsDirectory.appendingPathComponent("app", isDirectory: true)
     }
@@ -26,14 +26,6 @@ extension AppPathManager {
     /// The directory for archived app crash and diagnostic reports.
     var crashLogDirectory: URL {
         appLogDirectory.appendingPathComponent("Crash", isDirectory: true)
-    }
-
-    var ocrImageDirectory: URL {
-        appLogDirectory.appendingPathComponent("Image", isDirectory: true)
-    }
-
-    var ocrCroppedImageFileURL: URL {
-        ocrImageDirectory.appendingPathComponent("ocr_cropped_image.png", isDirectory: false)
     }
 
     var codexCLILogDirectory: URL {

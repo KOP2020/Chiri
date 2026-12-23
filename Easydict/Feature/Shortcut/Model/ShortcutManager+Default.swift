@@ -12,7 +12,16 @@ import Magnet
 // MARK: - ShortcutManager + Defaults Settings
 
 extension ShortcutManager {
-    // Set defalut hotkeys for global and app
+    static var defaultSelectionShortcut: KeyCombo? {
+        KeyCombo(doubledCocoaModifiers: .control)
+    }
+
+    static func usesDoubleControl(_ combo: KeyCombo?) -> Bool {
+        guard let combo else { return false }
+        return combo.doubledModifiers && combo.keyEquivalentModifierMask == .control
+    }
+
+    /// Install the default global and app shortcuts.
     func setDefaultShortcutKeys() {
         setDefaultGlobalShortcutKeys()
         setDefaultAppShortcutKeys()
@@ -21,7 +30,7 @@ extension ShortcutManager {
     private func setDefaultGlobalShortcutKeys() {
         Defaults[.inputShortcut] = KeyCombo(key: .a, cocoaModifiers: .option)
         Defaults[.snipShortcut] = KeyCombo(key: .s, cocoaModifiers: .option)
-        Defaults[.selectionShortcut] = KeyCombo(key: .d, cocoaModifiers: .option)
+        Defaults[.selectionShortcut] = Self.defaultSelectionShortcut
         Defaults[.showMiniWindowShortcut] = KeyCombo(key: .f, cocoaModifiers: .option)
         Defaults[.silentScreenshotOCRShortcut] = KeyCombo(
             key: .s, cocoaModifiers: [.option, .shift]
@@ -63,6 +72,11 @@ extension ShortcutManager {
     /// Bind global shortcut action (registers as system-wide hotkey)
     func bindingGlobalShortcutAction(keyCombo: KeyCombo?, action: ShortcutAction) {
         HotKeyCenter.shared.unregisterHotKey(with: action.rawValue)
+        if action == .selectTranslate {
+            let doubleControl = Self.usesDoubleControl(keyCombo)
+            bindDoubleControl(doubleControl)
+            if doubleControl { return }
+        }
 
         // Ensure the action is a global action and keyCombo is valid
         guard let keyCombo, action.isGlobal else {

@@ -43,9 +43,15 @@ class QueryMenuTextView: NSTextView {
 
     @objc
     private func queryInApp(_ item: NSMenuItem) {
-        guard let text = item.representedObject as? String, let source = window as? QueryWindow else { return }
+        guard let text = item.representedObject as? String else { return }
         let manager = QueryWindowManager.shared
         let config = MyConfiguration.shared
+        guard let source = window as? QueryWindow else {
+            manager.showFloating(
+                config.shortcutSelectTranslateWindowType, queryText: text, autoQuery: true, actionType: .invokeQuery
+            )
+            return
+        }
         let current = source.windowType
         let other = current == config.mouseSelectTranslateWindowType
             ? config.shortcutSelectTranslateWindowType : config.mouseSelectTranslateWindowType

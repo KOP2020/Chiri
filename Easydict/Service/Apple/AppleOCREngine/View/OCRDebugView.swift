@@ -39,23 +39,34 @@ struct OCRDebugView: View {
                 )
                 .frame(minWidth: 420)
 
-                // Middle: Band analysis results
-                OCRBandView(
-                    bands: viewModel.bands,
-                    selectedIndex: $viewModel.selectedIndex
-                )
-                .frame(minWidth: 260)
+                if !viewModel.bands.isEmpty {
+                    OCRBandView(
+                        bands: viewModel.bands,
+                        selectedIndex: $viewModel.selectedIndex
+                    )
+                    .frame(minWidth: 260)
+                }
 
-                // Right side: All Merged Text
-                OCRMergedTextView(
-                    bands: viewModel.bands,
-                    mergedText: viewModel.mergedText
-                )
-                .frame(minWidth: 320)
+                Group {
+                    if viewModel.isRecognizing {
+                        ProgressView()
+                            .accessibilityLabel(Text("service.local_ai.recognized_text"))
+                    } else if let error = viewModel.recognitionError {
+                        Text(verbatim: error)
+                            .textSelection(.enabled)
+                            .padding()
+                    } else {
+                        OCRMergedTextView(
+                            bands: viewModel.bands,
+                            mergedText: viewModel.mergedText
+                        )
+                    }
+                }
+                .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .frame(
-            minWidth: 1000,
+            minWidth: viewModel.bands.isEmpty ? 740 : 1000,
             maxWidth: .infinity,
             minHeight: 600,
             maxHeight: .infinity
@@ -90,7 +101,8 @@ struct OCRDebugView: View {
             Spacer()
 
             // Title (centered)
-            Text(verbatim: "OCR Debug Preview")
+            Text(verbatim: viewModel.provider.isEmpty ? I18nHelper
+                .localizedString("service.local_ai.recognized_text") : viewModel.provider)
                 .font(.title3)
                 .fontWeight(.semibold)
                 .allowsHitTesting(false)

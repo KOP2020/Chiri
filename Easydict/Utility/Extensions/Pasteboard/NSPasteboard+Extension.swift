@@ -9,6 +9,7 @@
 import AppKit
 import CoreGraphics
 import Foundation
+import UniformTypeIdentifiers
 
 extension NSPasteboard {
     /// A convenience property to get and set string content on the pasteboard.
@@ -52,15 +53,11 @@ extension NSPasteboard {
 
         // 1. Check if there are file URLs in the pasteboard (highest priority)
         if let fileURLs = readObjects(forClasses: [NSURL.self], options: nil) as? [URL],
-           let firstFileURL = fileURLs.first {
-            print("Found file URL: \(firstFileURL)")
+           let firstFileURL = fileURLs.first, firstFileURL.isFileURL {
             if let image = NSImage(contentsOf: firstFileURL), image.isValid {
                 print("Successfully loaded image directly from the URL")
                 print("Image size: \(image.size)")
-                print("Image representations: \(image.representations)")
                 return image
-            } else {
-                print("Failed to load image from URL: \(firstFileURL)")
             }
         }
 
@@ -87,34 +84,22 @@ extension NSPasteboard {
             }
         }
 
-        // 4. Try TIFF data (often preserves better quality)
-        if availableTypes.contains(.tiff) {
-            if let tiffData = data(forType: .tiff),
-               let image = NSImage(data: tiffData), image.isValid {
-                print("Successfully loaded image from TIFF data")
-                print("Image size: \(image.size)")
+        // A browser can provide the image and its source URL together. Decode the
+        // supplied bytes directly, keeping TIFF and PNG first when available.
+        let preferred: [PasteboardType] = [.tiff, .png]
+        let otherImages = availableTypes.filter {
+            !preferred.contains($0) && UTType($0.rawValue)?.conforms(to: .image) == true
+        }
+        for type in preferred.filter(availableTypes.contains) + otherImages {
+            if let bytes = data(forType: type), let image = NSImage(data: bytes), image.isValid {
                 return image
             }
         }
 
-        // 5. Try PNG data
-        if availableTypes.contains(.png) {
-            if let pngData = data(forType: .png),
-               let image = NSImage(data: pngData), image.isValid {
-                print("Successfully loaded image from PNG data")
-                print("Image size: \(image.size)")
-                return image
-            }
-        }
-
-        // 6. Last resort: try generic NSImage(pasteboard:)
-        if let image = NSImage(pasteboard: self), image.isValid {
+        // Keep legacy pasteboard formats without asking AppKit to follow a URL.
+        if !availableTypes.contains(.URL), let image = NSImage(pasteboard: self), image.isValid {
             print("Successfully loaded image from pasteboard using generic method")
             print("Image size: \(image.size)")
-            print("Image representations: \(image.representations)")
-            for (index, rep) in image.representations.enumerated() {
-                print("  Rep \(index): \(type(of: rep)) - \(rep)")
-            }
             return image
         }
 

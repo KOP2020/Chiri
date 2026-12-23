@@ -1,3 +1,11 @@
+> **啾译 Chiri · Apple 芯片 Mac，macOS 14 及以上**
+>
+> 这个分支集成了 Hy-MT3 本地翻译、PaddleOCR-VL 和论文双语阅读。选中文字后连按两次 Control 即可翻译。模型会在空闲时自动卸载。
+>
+> [使用说明](docs/user-docs/zh/LOCAL.md) · [构建与测试](docs/local-build.md) · [上游项目](https://github.com/tisfeng/Easydict)
+>
+> 下方介绍的是原版 Easydict。请用本分支的打包脚本生成本地版，上游下载链接提供的是原版。
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/icon_512x512@2x.png" height="256">
   <h1 align="center">Easydict</h1>

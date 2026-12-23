@@ -131,6 +131,7 @@ final class QueryServiceFactory {
     // MARK: Private
 
     private let serviceRegistrations: [ServiceRegistration] = [
+        .init(.localAI, LocalAIService.self, "service.local_ai.name", apiKeyRequirement: .none),
         .init(.appleDictionary, AppleDictionary.self, "apple_dictionary", apiKeyRequirement: .none),
         .init(.mDict, MDictService.self, "service.mdict.name", apiKeyRequirement: .none),
         .init(.youdao, YoudaoService.self, "youdao_dict", apiKeyRequirement: .none),

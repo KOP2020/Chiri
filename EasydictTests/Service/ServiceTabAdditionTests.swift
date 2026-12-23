@@ -17,6 +17,19 @@ import Testing
 struct ServiceTabAdditionTests {
     // MARK: Internal
 
+    @Test("New windows use only on-device translation and the system dictionary")
+    func offlineServicesOnFirstLaunch() {
+        let snapshot = StorageSnapshot.captureAndReset()
+        defer { snapshot.restore() }
+
+        let storage = LocalStorage.shared()
+        let offline = [ServiceType.localAI.rawValue, ServiceType.appleDictionary.rawValue]
+        for window in [QueryWindowType.fixed, .mini, .main] {
+            #expect(storage.enabledServiceTypeIDs(window) == offline)
+            #expect(storage.availableServiceTypeIDs(windowType: window).contains(ServiceType.builtInAI.rawValue))
+        }
+    }
+
     @Test("Adding non-CLI services enables them by default")
     func addingNonCLIServicesEnablesByDefault() async {
         let snapshot = StorageSnapshot.captureAndReset()

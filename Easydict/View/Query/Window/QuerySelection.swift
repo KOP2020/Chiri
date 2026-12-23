@@ -8,7 +8,7 @@
 import AppKit
 
 /// Routes automatic selection through a nonactivating icon, and shortcut selection directly
-/// to a query. Both routes preserve the selection metadata used for replacement and analytics.
+/// to a query. Both routes preserve the selection metadata used for replacement.
 @MainActor
 final class QuerySelection {
     // MARK: Lifecycle
@@ -44,20 +44,6 @@ final class QuerySelection {
         monitor.getSelectedTextWithCompletion { [weak self] text in
             Task { @MainActor [weak self] in self?.onQuery?(type, text, .shortcutQuery) }
         }
-    }
-
-    func record(_ text: String, action: ActionType) {
-        let app = monitor.frontmostApplication
-        var event: [String: Any] = [
-            "actionType": action.rawValue, "selectTextType": monitor.selectTextType.rawValue,
-            "triggerType": monitor.triggerType.analyticsName,
-            "textLength": AnalyticsService.textLengthRange(text),
-            "appName": app?.localizedName ?? "", "bundleID": app?.bundleIdentifier ?? "",
-        ]
-        if let tab = monitor.browserTabURLString, !tab.isEmpty {
-            event["host"] = URL(string: tab)?.host ?? tab
-        }
-        AnalyticsService.logEvent(withName: "getSelectedText", parameters: event)
     }
 
     // MARK: Private

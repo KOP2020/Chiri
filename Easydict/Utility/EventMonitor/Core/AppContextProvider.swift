@@ -8,7 +8,6 @@
 
 import AppKit
 import Foundation
-import os
 
 // MARK: - AppContextProvider
 
@@ -20,19 +19,22 @@ final class AppContextProvider {
         NSWorkspace.shared.frontmostApplication ?? NSRunningApplication.current
     }
 
-    var browserTabURLString: String? {
-        selectionURL.withLock { $0.url }
-    }
-
-    var currentSelectionURLRequestID: UInt64 {
-        selectionURL.withLock { $0.id }
-    }
-
     func frontmostAppTriggerType(forceGetSelectedTextType: ForceGetSelectedTextType) -> SelectionTrigger {
-        let defaultAppModelList = defaultAppTriggerList(forceGetSelectedTextType: forceGetSelectedTextType)
-        let userAppModelList = LocalStorage.shared().selectTextTypeAppModelList
+        triggerType(
+            for: frontmostApplication?.bundleIdentifier ?? "",
+            copyMethod: forceGetSelectedTextType,
+            overrides: LocalStorage.shared().selectTextTypeAppModelList
+        )
+    }
 
-        let appBundleID = frontmostApplication?.bundleIdentifier ?? ""
+    /// User overrides take precedence over built-in exceptions for individual apps.
+    func triggerType(
+        for appBundleID: String,
+        copyMethod: ForceGetSelectedTextType,
+        overrides: [AppTriggerConfig]
+    )
+        -> SelectionTrigger {
+        let defaultAppModelList = defaultAppTriggerList(forceGetSelectedTextType: copyMethod)
         // Cmd+A follows the same default auto-selection policy as mouse and
         // Shift triggers, while per-app configs can still opt out.
         let defaultType: SelectionTrigger = [.doubleClick, .tripleClick, .dragged, .shift, .selectAllShortcut]
@@ -45,27 +47,11 @@ final class AppContextProvider {
 
         type = appSelectTextActionType(
             appBundleID: appBundleID,
-            appModelList: userAppModelList,
+            appModelList: overrides,
             defaultType: type
         )
 
         return type
-    }
-
-    /// Invalidate the previous URL before selection completion can trigger analytics.
-    func beginSelectionURLRequest() -> UInt64 {
-        selectionURL.withLock { state in
-            state.id &+= 1
-            state.url = nil
-            return state.id
-        }
-    }
-
-    func recordSelectionURL(_ url: String?, requestID: UInt64) {
-        selectionURL.withLock { state in
-            guard state.id == requestID else { return }
-            state.url = url
-        }
     }
 
     func useAccessibilityForFirstTime() -> Bool {
@@ -96,8 +82,6 @@ final class AppContextProvider {
             "com.electron.lark.helper",
         ]
     }
-
-    private let selectionURL = OSAllocatedUnfairLock(initialState: (id: UInt64(0), url: String?.none))
 
     private func appSelectTextActionType(
         appBundleID: String,

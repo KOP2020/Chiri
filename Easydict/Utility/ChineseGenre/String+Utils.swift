@@ -38,9 +38,6 @@ extension String {
         let totalChars = cleanText.count
         let featureCount = countOccurrences(of: features)
 
-        let matches = findMatchedPatterns(in: features)
-        logInfo("Found linguistic features: \(matches)")
-
         // Calculate ratio
         return Double(featureCount) / Double(totalChars)
     }
@@ -52,13 +49,6 @@ extension String {
         elements.reduce(0) { count, element in
             count + components(separatedBy: element).count - 1
         }
-    }
-
-    /// Find matched elements in the given pattern list
-    /// - Parameter patterns: Array of elements to check
-    /// - Returns: Array of matched elements. e.g. "这是一个的的的啊啊测试文本", ["的", "啊"] -> ["的", "啊"]
-    func findMatchedPatterns(in patterns: [String]) -> [String] {
-        patterns.filter { contains($0) }
     }
 
     /// Calculate the ratio of punctuation marks in text

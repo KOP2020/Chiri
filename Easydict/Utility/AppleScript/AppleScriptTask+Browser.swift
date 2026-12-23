@@ -25,10 +25,6 @@ extension AppleScriptTask {
         try await executeBrowserAction(.getSelectedText, bundleID: bundleID)
     }
 
-    static func getCurrentTabURLFromBrowser(_ bundleID: String) async throws -> String? {
-        try await executeBrowserAction(.getCurrentTabURL, bundleID: bundleID)
-    }
-
     static func insertTextInBrowser(_ text: String, bundleID: String) async throws -> Bool {
         await executeBrowserBooleanAction(
             .insertText(text),
@@ -65,7 +61,6 @@ extension AppleScriptTask {
     }
 
     private enum BrowserAction {
-        case getCurrentTabURL
         case getSelectedText
         case insertText(String)
         case selectAllText
@@ -76,8 +71,6 @@ extension AppleScriptTask {
             switch self {
             case .getSelectedText:
                 0.2
-            case .getCurrentTabURL:
-                1.0
             case .insertText, .selectAllText:
                 5.0
             }
@@ -85,7 +78,7 @@ extension AppleScriptTask {
 
         var cacheCompiled: Bool {
             switch self {
-            case .getCurrentTabURL, .getSelectedText, .selectAllText:
+            case .getSelectedText, .selectAllText:
                 true
             case .insertText:
                 false
@@ -94,8 +87,6 @@ extension AppleScriptTask {
 
         var logLabel: String {
             switch self {
-            case .getCurrentTabURL:
-                "current tab URL"
             case .getSelectedText:
                 "selected text"
             case .insertText:
@@ -139,7 +130,7 @@ extension AppleScriptTask {
             timeout: action.timeout,
             cacheCompiled: action.cacheCompiled
         )
-        logInfo("\(browser) \(action.logLabel): \(result ?? "")")
+        logInfo("\(browser) \(action.logLabel) completed")
         return result
     }
 
@@ -153,7 +144,7 @@ extension AppleScriptTask {
             let result = try await executeBrowserAction(action, bundleID: bundleID) ?? ""
             return result.boolValue
         } catch {
-            logInfo("\(failureMessage): \(error)")
+            logInfo("\(failureMessage) (\((error as NSError).code))")
             return false
         }
     }
@@ -168,10 +159,6 @@ extension AppleScriptTask {
         -> String {
         let appleEventTimeout = max(1, Int(ceil(action.timeout)))
         let body: String = switch (browser, action) {
-        case (.safari, .getCurrentTabURL):
-            "return URL of front document"
-        case (.chromium, .getCurrentTabURL):
-            "return URL of active tab of front window"
         case (.safari, .getSelectedText):
             """
             tell front window

@@ -1,0 +1,227 @@
+import AppKit
+import Defaults
+import Magnet
+import SFSafeSymbols
+import SwiftUI
+
+struct LocalModelsView: View {
+    // MARK: Internal
+
+    typealias Model = LocalModelFiles.File
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Form {
+                Section {
+                    HStack(spacing: 13) {
+                        Image(nsImage: NSApp.applicationIconImage)
+                            .resizable().frame(width: 52, height: 52)
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(verbatim: Bundle.main.applicationName).font(.title2.bold())
+                            Text("local_models.description")
+                                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(.vertical, 3)
+                    HStack {
+                        VStack(alignment: .leading, spacing: 4) {
+                            if shortcut == ShortcutManager.defaultSelectionShortcut {
+                                Text("local_models.shortcut")
+                            } else {
+                                HStack {
+                                    Text("menu_selectWord_Translate")
+                                    Text(verbatim: ShortcutWrapper(.selectionShortcut).wrappedValue)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            if !trusted {
+                                Text("local_models.permission_hint")
+                                    .font(.caption).foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        Spacer()
+                        if trusted {
+                            Image(systemSymbol: .checkmarkCircleFill).foregroundStyle(.green)
+                        } else {
+                            Button("local_models.grant") {
+                                _ = EventMonitor.shared.isAccessibilityEnabled()
+                                EventMonitor.shared.authorize()
+                            }
+                        }
+                    }
+                }
+                Section {
+                    row(
+                        "Hy-MT3 · 1.8B Q8",
+                        key: "local_models.translation",
+                        symbol: .characterBookClosed,
+                        files: [.translation],
+                        state: status.translation
+                    )
+                    row(
+                        "PaddleOCR-VL · 1.8",
+                        key: "local_models.ocr",
+                        symbol: .textViewfinder,
+                        files: [.ocr, .projector],
+                        state: status.ocr
+                    )
+                    row(
+                        "PP-DocLayoutV4",
+                        key: "local_models.layout",
+                        symbol: .docViewfinder,
+                        files: [.layout],
+                        state: layoutLoaded ? .ready : nil
+                    )
+                    if let operation = manager.operation {
+                        progress(operation)
+                    }
+                    if let error = manager.failure {
+                        Text(verbatim: error).foregroundStyle(.red).font(.callout).textSelection(.enabled)
+                    } else if manager.verified {
+                        Label("local_models.verified", systemSymbol: .checkmarkSealFill).foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("local_models.models")
+                } footer: {
+                    Text("local_models.idle_hint")
+                }
+                Section {
+                    DisclosureGroup("local_models.advanced", isExpanded: $advanced) {
+                        idlePicker("local_models.translation_idle", seconds: $textIdle)
+                        idlePicker("local_models.ocr_idle", seconds: $ocrIdle)
+                        HStack {
+                            Button("local_models.import") { manager.chooseFiles() }
+                            Button("local_models.verify") { manager.verify() }.disabled(!manager.ready)
+                            Button("local_models.folder") { manager.showFolder() }
+                            Spacer()
+                            if manager.failure != nil, manager.ready {
+                                Button("local_models.repair") { manager.download(replace: true) }
+                            }
+                        }
+                        .disabled(manager.operation != nil)
+                    }
+                }
+            }
+            .formStyle(.grouped)
+            Divider()
+            HStack {
+                Button("local_models.release") {
+                    Task {
+                        await LocalInference.releaseIdleModels()
+                        status = await LocalInference.shared.status()
+                        layoutLoaded = await PaperLayout.shared.isLoaded
+                    }
+                }
+                .disabled(status.ocr == .unloaded && status.translation == .unloaded && !layoutLoaded)
+                Spacer()
+                if manager.installed.contains(.translation) {
+                    Button("menu_input_translate") { QueryWindowManager.shared.inputTranslate() }
+                }
+                if !manager.ready {
+                    Button("local_models.download_all") { manager.download() }
+                        .disabled(manager.operation != nil)
+                        .buttonStyle(.borderedProminent)
+                } else {
+                    Button("paper.title") { LocalWindows.shared.showPaper() }
+                        .buttonStyle(.borderedProminent)
+                }
+            }
+            .padding(.horizontal, 20).padding(.vertical, 13)
+        }
+        .onChange(of: textIdle) { _ in Task { await LocalInference.shared.reschedule() } }
+        .onChange(of: ocrIdle) { _ in Task { await LocalInference.shared.reschedule() } }
+        .task {
+            while !Task.isCancelled {
+                manager.refresh()
+                let newStatus = await LocalInference.shared.status()
+                if newStatus != status { status = newStatus }
+                let layout = await PaperLayout.shared.isLoaded
+                if layoutLoaded != layout { layoutLoaded = layout }
+                let granted = AXIsProcessTrusted()
+                if trusted != granted {
+                    trusted = granted
+                    if granted { ShortcutManager.shared.setupGlobalShortcutActions() }
+                }
+                do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            }
+        }
+    }
+
+    // MARK: Private
+
+    @ObservedObject private var manager = LocalModelManager.shared
+    @State private var status = LocalInference.Status(translation: .unloaded, ocr: .unloaded)
+    @State private var layoutLoaded = false
+    @State private var trusted = AXIsProcessTrusted()
+    @State private var advanced = false
+    @AppStorage(LocalInference.translationIdleKey) private var textIdle = 300
+    @AppStorage(LocalInference.ocrIdleKey) private var ocrIdle = 60
+
+    @Default(.selectionShortcut) private var shortcut
+
+    private func progress(_ operation: LocalModelManager.Operation) -> some View {
+        VStack(alignment: .leading) {
+            HStack {
+                Text(operation.verifying ? "local_models.verifying" : "local_models.downloading")
+                Text(verbatim: operation.model.rawValue).lineLimit(1).truncationMode(.middle)
+                Spacer()
+                Button("local_models.cancel") { manager.cancel() }
+            }
+            .font(.callout)
+            ProgressView(value: operation.fraction)
+        }
+    }
+
+    private func row(
+        _ name: String, key: LocalizedStringKey, symbol: SFSymbol, files: [Model], state: LocalInference.State?
+    )
+        -> some View {
+        let size = ByteCountFormatter.string(fromByteCount: files.reduce(0) { $0 + $1.bytes }, countStyle: .file)
+        return HStack(spacing: 12) {
+            Image(systemSymbol: symbol)
+                .font(.system(size: 20, weight: .medium))
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 28)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: name).fontWeight(.medium)
+                HStack(spacing: 5) {
+                    Text(key)
+                    Text(verbatim: "· \(size)")
+                }
+                .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if files.allSatisfy(manager.installed.contains) {
+                switch state {
+                case .loading: Text("local_models.loading").foregroundStyle(.secondary)
+                case .ready: Text("local_models.loaded").foregroundStyle(.green)
+                case .busy: Text("local_models.busy").foregroundStyle(.green)
+                case .unloaded: Text("local_models.unloaded").foregroundStyle(.secondary)
+                case nil: Text("local_models.on_demand").foregroundStyle(.secondary)
+                }
+            } else {
+                Button("local_models.download") { manager.download(files) }.disabled(manager.operation != nil)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func idlePicker(_ key: LocalizedStringKey, seconds: Binding<Int>) -> some View {
+        Picker(key, selection: seconds) {
+            ForEach([15, 30, 60, 120, 300, 600, 1800], id: \.self) { value in
+                Text(verbatim: Self.timeLabel(value)).tag(value)
+            }
+        }
+    }
+
+    private static func timeLabel(_ seconds: Int) -> String {
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .full
+        formatter.allowedUnits = seconds < 60 ? .second : .minute
+        var calendar = Calendar.autoupdatingCurrent
+        calendar.locale = AppLanguage.current.locale
+        formatter.calendar = calendar
+        return formatter.string(from: TimeInterval(seconds)) ?? "\(seconds) s"
+    }
+}

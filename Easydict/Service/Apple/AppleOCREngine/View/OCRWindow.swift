@@ -78,7 +78,7 @@ extension OCRWindow: NSWindowDelegate {
         // Window lost focus - hide if not pinned
         if !isPinned {
             logInfo("OCRWindow: Hiding window because it's not pinned")
-            orderOut(nil)
+            OCRWindowManager.shared.hideWindow()
         } else {
             logInfo("OCRWindow: Keeping window visible because it's pinned")
         }
@@ -91,7 +91,7 @@ extension OCRWindow: NSWindowDelegate {
 
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         logInfo("OCRWindow: windowShouldClose called")
-        // Allow window to close
+        OCRWindowManager.shared.cancelRecognition()
         return true
     }
 }

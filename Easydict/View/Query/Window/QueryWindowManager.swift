@@ -121,7 +121,6 @@ final class QueryWindowManager {
             return
         }
 
-        selection.record(query, action: action)
         let controller = window.controller
         if window.isPinned {
             controller.updateQueryTextAndParagraphStyle(query, actionType: action)
@@ -173,13 +172,7 @@ final class QueryWindowManager {
             case .copy:
                 background.recognize(image, screen: screen, point: point)
             case .preview:
-                Task {
-                    do {
-                        try await AppleOCREngine().showOCRWindow(image: image)
-                    } catch {
-                        logError("Failed to preview OCR: \(error)")
-                    }
-                }
+                OCRWindowManager.shared.recognize(image)
             }
         }
     }
@@ -293,6 +286,7 @@ final class QueryWindowManager {
         window.level = .modalPanel
         if let main = windows[.main], main !== window {
             main.controller.cancelAutoQuery()
+            main.controller.session.dismissLocalQuery()
             main.orderOut(nil)
         }
         window.makeKeyAndOrderFront(nil)

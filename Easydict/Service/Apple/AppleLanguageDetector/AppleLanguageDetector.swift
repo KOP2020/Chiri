@@ -191,7 +191,6 @@ public class AppleLanguageDetector {
         )
 
         if isDebugLogEnabled {
-            print("Final detected text: \(text.prefix200)")
             print(
                 "Detected language: \(detectedLanguage) (\(String(format: "%.3f", topConfidence)))"
             )
