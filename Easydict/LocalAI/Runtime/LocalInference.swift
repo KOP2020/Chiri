@@ -19,21 +19,51 @@ actor LocalInference {
         let ocr: State
     }
 
-    enum Model: CaseIterable, Sendable {
+    enum ReleaseReason: String, Sendable {
+        case idleTimeout, memoryWarning, memoryCritical, manual, paperEnded
+        case filesChanged, cancelled, requestFailed, appExit, workerExited
+    }
+
+    enum Model: String, CaseIterable, Sendable {
         case translation, ocr
 
         // MARK: Internal
 
+        var defaultIdleSeconds: Int { self == .translation ? 600 : 60 }
+
         var idleSeconds: Int {
             let key = self == .translation ? translationIdleKey : ocrIdleKey
             let seconds = UserDefaults.standard.integer(forKey: key)
-            return seconds > 0 ? min(1800, seconds) : (self == .translation ? 300 : 60)
+            return seconds > 0 ? max(60, seconds) : defaultIdleSeconds
+        }
+
+        /// Pressure can shorten a user timeout, never extend it. Keep the original idle start on recovery.
+        func idleDeadline(
+            since: ContinuousClock.Instant,
+            seconds: Int,
+            pressure: DispatchSource.MemoryPressureEvent
+        )
+            -> (instant: ContinuousClock.Instant, reason: ReleaseReason) {
+            if pressure.contains(.critical) { return (since, .memoryCritical) }
+            if pressure.contains(.warning) {
+                let limit = self == .translation ? 120 : 0
+                if limit < seconds { return (since + .seconds(limit), .memoryWarning) }
+            }
+            return (since + .seconds(seconds), .idleTimeout)
         }
     }
 
     static let shared = LocalInference()
     static let translationIdleKey = "localAI.translationIdleSeconds"
     static let ocrIdleKey = "localAI.ocrIdleSeconds"
+
+    /// Retired sub-minute choices map to the shortest supported whole minute.
+    static func migrateIdleSettings(in defaults: UserDefaults = .standard) {
+        for key in [translationIdleKey, ocrIdleKey] {
+            let seconds = defaults.integer(forKey: key)
+            if seconds == 15 || seconds == 30 { defaults.set(60, forKey: key) }
+        }
+    }
 
     /// Final app termination only. Closes all control pipes and refuses new launches without blocking.
     static func shutdown() {
@@ -73,14 +103,26 @@ actor LocalInference {
     }
 
     /// Frees idle workers immediately. A running job can finish its current paragraph safely.
-    func release() {
+    func release(reason: ReleaseReason = .manual) {
         for model in Model.allCases {
             if model == active {
-                releaseAfterUse = true
+                releaseAfterUse = reason
             } else {
-                unload(model)
+                unload(model, reason: reason)
             }
         }
+    }
+
+    func memoryPressureChanged(_ event: DispatchSource.MemoryPressureEvent) {
+        pressure = event
+        if let active, releaseAfterUse == nil {
+            if event.contains(.critical) {
+                releaseAfterUse = .memoryCritical
+            } else if active == .ocr, event.contains(.warning) {
+                releaseAfterUse = .memoryWarning
+            }
+        }
+        reschedule()
     }
 
     /// Apply settings changes to already idle workers without resetting how long they have been idle.
@@ -105,9 +147,20 @@ actor LocalInference {
     }
 
     private static let pressureSource: DispatchSourceMemoryPressure = {
-        let source = DispatchSource.makeMemoryPressureSource(eventMask: [.warning, .critical], queue: .global())
-        source.setEventHandler {
-            Task { await LocalInference.releaseIdleModels() }
+        let source = DispatchSource.makeMemoryPressureSource(
+            eventMask: [.normal, .warning, .critical],
+            queue: .global()
+        )
+        // Consume transitions in order so a late warning cannot override a recovery.
+        let (events, continuation) = AsyncStream<DispatchSource.MemoryPressureEvent>.makeStream()
+        source.setEventHandler { [weak source] in
+            if let source { continuation.yield(source.data) }
+        }
+        Task {
+            for await event in events {
+                await shared.memoryPressureChanged(event)
+                if !event.isDisjoint(with: [.critical, .warning]) { await PaperLayout.shared.release() }
+            }
         }
         source.activate()
         return source
@@ -118,7 +171,8 @@ actor LocalInference {
     private var waiting: [Waiting] = []
     private var active: Model?
     private var loading = false
-    private var releaseAfterUse = false
+    private var pressure: DispatchSource.MemoryPressureEvent = .normal
+    private var releaseAfterUse: ReleaseReason?
 
     // MARK: - Worker lifecycle
 
@@ -144,7 +198,7 @@ actor LocalInference {
             try Task.checkCancellation()
             do {
                 if workers[model]?.canReuse != true {
-                    unload(model)
+                    unload(model, reason: .filesChanged)
                     loading = true
                     let worker = try await LocalModelServer(model: model)
                     workers[model] = worker
@@ -163,14 +217,14 @@ actor LocalInference {
                 let reusable = priority && model == .translation && !loading && workers[model]?.isRunning == true
                 loading = false
                 if Task.isCancelled || error is CancellationError {
-                    if !reusable { unload(model) }
+                    if !reusable { unload(model, reason: .cancelled) }
                     throw CancellationError()
                 }
                 if error is ModelInstaller.Failure { throw error }
                 if let failure = error as? Failure, [.contextLengthExceeded, .rejected].contains(failure) {
                     throw failure
                 }
-                unload(model)
+                unload(model, reason: .requestFailed)
                 if let failure = error as? Failure, [.missingServer, .missingModel, .timedOut].contains(failure) {
                     throw failure
                 }
@@ -181,22 +235,22 @@ actor LocalInference {
         throw Failure.interrupted
     }
 
-    private func unload(_ model: Model) {
+    private func unload(_ model: Model, reason: ReleaseReason) {
         idle.removeValue(forKey: model)?.timer.cancel()
-        workers.removeValue(forKey: model)?.stop()
+        workers.removeValue(forKey: model)?.stop(reason: reason)
     }
 
     private func schedule(_ model: Model, since: ContinuousClock.Instant) {
         idle.removeValue(forKey: model)?.timer.cancel()
-        let deadline = since + .seconds(model.idleSeconds)
+        let (deadline, reason) = model.idleDeadline(since: since, seconds: model.idleSeconds, pressure: pressure)
         guard deadline > .now else {
-            unload(model)
+            unload(model, reason: reason)
             return
         }
         let timer = Task {
             try? await Task.sleep(until: deadline, clock: .continuous)
             guard !Task.isCancelled, active != model else { return }
-            unload(model)
+            unload(model, reason: reason)
         }
         idle[model] = Idle(since: since, timer: timer)
     }
@@ -232,9 +286,9 @@ actor LocalInference {
 
     private func finish(_ model: Model) {
         active = nil
-        if releaseAfterUse {
-            unload(model)
-            releaseAfterUse = false
+        if let reason = releaseAfterUse {
+            unload(model, reason: reason)
+            releaseAfterUse = nil
         } else if workers[model] != nil {
             schedule(model, since: .now)
         }

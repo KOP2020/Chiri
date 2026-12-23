@@ -4,6 +4,8 @@ import Magnet
 import SFSafeSymbols
 import SwiftUI
 
+// MARK: - LocalModelsView
+
 struct LocalModelsView: View {
     // MARK: Internal
 
@@ -88,8 +90,8 @@ struct LocalModelsView: View {
                 }
                 Section {
                     DisclosureGroup("local_models.advanced", isExpanded: $advanced) {
-                        idlePicker("local_models.translation_idle", seconds: $textIdle)
-                        idlePicker("local_models.ocr_idle", seconds: $ocrIdle)
+                        IdlePicker(title: "local_models.translation_idle", seconds: $textIdle)
+                        IdlePicker(title: "local_models.ocr_idle", seconds: $ocrIdle)
                         HStack {
                             Button("local_models.import") { manager.chooseFiles() }
                             Button("local_models.verify") { manager.verify() }.disabled(!manager.ready)
@@ -155,8 +157,9 @@ struct LocalModelsView: View {
     @State private var layoutLoaded = false
     @State private var trusted = AXIsProcessTrusted()
     @State private var advanced = false
-    @AppStorage(LocalInference.translationIdleKey) private var textIdle = 300
-    @AppStorage(LocalInference.ocrIdleKey) private var ocrIdle = 60
+    @AppStorage(LocalInference.translationIdleKey) private var textIdle = LocalInference.Model.translation
+        .defaultIdleSeconds
+    @AppStorage(LocalInference.ocrIdleKey) private var ocrIdle = LocalInference.Model.ocr.defaultIdleSeconds
 
     @Default(.selectionShortcut) private var shortcut
 
@@ -206,22 +209,98 @@ struct LocalModelsView: View {
         }
         .padding(.vertical, 2)
     }
+}
 
-    private func idlePicker(_ key: LocalizedStringKey, seconds: Binding<Int>) -> some View {
-        Picker(key, selection: seconds) {
-            ForEach([15, 30, 60, 120, 300, 600, 1800], id: \.self) { value in
-                Text(verbatim: Self.timeLabel(value)).tag(value)
+// MARK: - IdlePicker
+
+private struct IdlePicker: View {
+    // MARK: Internal
+
+    let title: LocalizedStringKey
+
+    @Binding var seconds: Int
+
+    var body: some View {
+        LabeledContent(title) {
+            Menu {
+                ForEach(Self.presets, id: \.self) { minutes in
+                    Button {
+                        seconds = minutes * 60
+                    } label: {
+                        option(Text(verbatim: timeLabel(minutes)), checked: seconds == minutes * 60)
+                    }
+                }
+                Divider()
+                Button {
+                    draft = String(seconds / 60)
+                    editing = true
+                } label: {
+                    option(Text("local_models.custom_idle"), checked: !Self.presets.contains(seconds / 60))
+                }
+            } label: {
+                Text(verbatim: timeLabel(seconds / 60))
+            }
+            .fixedSize()
+            .popover(isPresented: $editing, arrowEdge: .bottom) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(title).font(.headline)
+                    TextField("local_models.minutes_hint", text: $draft)
+                        .textFieldStyle(.roundedBorder)
+                        .labelsHidden()
+                        .focused($focused)
+                    Text("local_models.minutes_hint")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    HStack {
+                        Spacer()
+                        Button("cancel", role: .cancel) { editing = false }
+                            .keyboardShortcut(.cancelAction)
+                        Button("ok") {
+                            guard let minutes else { return }
+                            seconds = minutes * 60
+                            editing = false
+                        }
+                        .keyboardShortcut(.defaultAction)
+                        .disabled(minutes == nil)
+                    }
+                }
+                .frame(width: 236)
+                .padding(16)
+                .onAppear { focused = true }
             }
         }
     }
 
-    private static func timeLabel(_ seconds: Int) -> String {
+    // MARK: Private
+
+    private static let presets = [5, 10, 15, 20, 30]
+
+    @State private var editing = false
+    @State private var draft = ""
+    @FocusState private var focused: Bool
+
+    private var minutes: Int? {
+        let value = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let count = UInt32(value), count > 0 else { return nil }
+        return Int(count)
+    }
+
+    @ViewBuilder
+    private func option(_ text: Text, checked: Bool) -> some View {
+        if checked {
+            Label { text } icon: { Image(systemSymbol: .checkmark) }
+        } else {
+            text
+        }
+    }
+
+    private func timeLabel(_ minutes: Int) -> String {
         let formatter = DateComponentsFormatter()
         formatter.unitsStyle = .full
-        formatter.allowedUnits = seconds < 60 ? .second : .minute
+        formatter.allowedUnits = .minute
         var calendar = Calendar.autoupdatingCurrent
         calendar.locale = AppLanguage.current.locale
         formatter.calendar = calendar
-        return formatter.string(from: TimeInterval(seconds)) ?? "\(seconds) s"
+        return formatter.string(from: TimeInterval(minutes * 60)) ?? "\(minutes) min"
     }
 }

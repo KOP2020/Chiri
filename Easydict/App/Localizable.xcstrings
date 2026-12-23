@@ -11611,6 +11611,95 @@
         }
       }
     },
+    "local_models.custom_idle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzerdefiniert …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizado…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnaliser…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizza…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カスタム…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 입력…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizar…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другое значение…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vlastný čas…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel…"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنی مرضی سے…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自訂…"
+          }
+        }
+      }
+    },
     "local_models.description" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12151,85 +12240,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inaktive Modelle werden automatisch aus dem Speicher entfernt. Bei knappem Speicher geschieht das sofort."
+            "value" : "Inaktive Modelle werden automatisch entladen. Bei knappem Speicher kann dies früher geschehen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Idle models unload automatically. When memory is low, idle models unload immediately."
+            "value" : "Idle models unload automatically. They may unload sooner when memory runs low."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los modelos inactivos se retiran automáticamente de la memoria. Si queda poca memoria, se liberan de inmediato."
+            "value" : "Los modelos inactivos se liberan automáticamente. Si queda poca memoria, se liberan antes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les modèles inactifs sont déchargés automatiquement. Si la mémoire vient à manquer, ils sont déchargés immédiatement."
+            "value" : "Les modèles inactifs sont déchargés automatiquement, plus tôt si la mémoire vient à manquer."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I modelli inattivi vengono rimossi automaticamente dalla memoria. Se la memoria scarseggia, vengono rimossi subito."
+            "value" : "I modelli inattivi vengono rimossi automaticamente dalla memoria, prima del previsto se la memoria è scarsa."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "しばらく使っていないモデルは自動的にメモリから解放します。メモリが不足すると、使用していないモデルをすぐに解放します。"
+            "value" : "使用していないモデルは自動的に解放されます。メモリが不足すると解放が早まることがあります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한동안 사용하지 않은 모델은 메모리에서 자동으로 해제됩니다. 메모리가 부족하면 사용하지 않는 모델을 즉시 해제합니다."
+            "value" : "사용하지 않는 모델은 자동으로 해제됩니다. 메모리가 부족하면 더 일찍 해제될 수 있습니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os modelos inativos saem da memória automaticamente. Se houver pouca memória, isso acontece de imediato."
+            "value" : "Os modelos inativos são descarregados automaticamente. Se houver pouca memória, isso pode acontecer antes."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Неактивные модели выгружаются из памяти автоматически, а при нехватке памяти — сразу."
+            "value" : "Неактивные модели выгружаются автоматически. При нехватке памяти это может произойти раньше."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nečinné modely sa z pamäte uvoľňujú automaticky. Pri nedostatku pamäte sa uvoľnia ihneď."
+            "value" : "Nečinné modely sa automaticky uvoľňujú z pamäte. Pri nedostatku pamäte sa môžu uvoľniť skôr."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Boştaki modeller bellekten otomatik olarak kaldırılır. Bellek azaldığında bu işlem hemen yapılır."
+            "value" : "Boştaki modeller bellekten otomatik olarak kaldırılır. Bellek azalırsa bu işlem daha erken gerçekleşebilir."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "غیر فعال ماڈل خود بخود میموری سے نکل جاتے ہیں۔ میموری کم ہو تو یہ فوراً ہٹ جاتے ہیں۔"
+            "value" : "غیر فعال ماڈل خود بخود میموری سے ہٹ جاتے ہیں۔ میموری کم ہونے پر ایسا پہلے بھی ہو سکتا ہے۔"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "空闲后自动卸载模型。系统内存紧张时会立即释放闲置模型。"
+            "value" : "模型空闲后会自动卸载。内存紧张时，啾译可能会提前释放模型。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "閒置後自動卸載模型。系統記憶體不足時會立即釋放閒置模型。"
+            "value" : "模型閒置後會自動卸載。記憶體不足時，啾譯可能會提早釋放模型。"
           }
         }
       }
@@ -12764,6 +12853,95 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "載入中⋯"
+          }
+        }
+      }
+    },
+    "local_models.minutes_hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Minuten als positive ganze Zahl ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a whole number of minutes greater than zero."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce los minutos como un número entero positivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez un nombre entier de minutes supérieur à zéro."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci un numero intero di minuti maggiore di zero."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分単位で 1 以上の整数を入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분 단위로 1 이상의 정수를 입력하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite um número inteiro de minutos maior que zero."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите целое число минут больше нуля."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadajte počet minút ako celé kladné číslo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dakikayı sıfırdan büyük bir tam sayı olarak girin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منٹوں کی تعداد صفر سے بڑا مکمل عدد درج کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以分钟为单位，输入大于 0 的整数。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請以分鐘為單位，輸入大於 0 的整數。"
           }
         }
       }

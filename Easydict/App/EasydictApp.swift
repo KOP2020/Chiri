@@ -55,6 +55,7 @@ struct EasydictApp: App {
 
     init() {
         QueryRecordManager.migrateQueryRecordsPreferenceIfNeeded()
+        LocalInference.migrateIdleSettings()
         _ = Self.applicationLifecycleSubscriptions
     }
 

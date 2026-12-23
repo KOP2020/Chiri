@@ -8,6 +8,51 @@ import Testing
 struct LocalInferenceTests {
     // MARK: Internal
 
+    @Test("A warning shortens idle time without starting a new two-minute countdown")
+    func translationDeadlines() {
+        let model = LocalInference.Model.translation
+        let start = ContinuousClock.now
+        let warning = model.idleDeadline(since: start, seconds: model.defaultIdleSeconds, pressure: .warning)
+        #expect(warning.instant == start + .seconds(120))
+        #expect(warning.reason == .memoryWarning)
+        let recovered = model.idleDeadline(since: start, seconds: model.defaultIdleSeconds, pressure: .normal)
+        #expect(recovered.instant == start + .seconds(600))
+        #expect(recovered.reason == .idleTimeout)
+        let shorter = model.idleDeadline(since: start, seconds: 60, pressure: .warning)
+        #expect(shorter.instant == start + .seconds(60))
+        #expect(shorter.reason == .idleTimeout)
+    }
+
+    @Test("OCR releases on a warning and critical pressure releases both models")
+    func immediateRelease() {
+        let start = ContinuousClock.now
+        let ocr = LocalInference.Model.ocr
+        #expect(ocr.defaultIdleSeconds == 60)
+        #expect(ocr.idleDeadline(since: start, seconds: 60, pressure: .warning).instant == start)
+        for model in LocalInference.Model.allCases {
+            let release = model.idleDeadline(since: start, seconds: 600, pressure: [.warning, .critical])
+            #expect(release.instant == start)
+            #expect(release.reason == .memoryCritical)
+        }
+    }
+
+    @Test("Only the retired sub-minute options migrate, including on a repeated launch")
+    func migrateSettings() throws {
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let text = LocalInference.translationIdleKey
+        let ocr = LocalInference.ocrIdleKey
+        for seconds in [15, 30, 60, 120, 300, 600, 900, 1200, 1800, 2700] {
+            defaults.set(seconds, forKey: text)
+            defaults.set(seconds, forKey: ocr)
+            LocalInference.migrateIdleSettings(in: defaults)
+            LocalInference.migrateIdleSettings(in: defaults)
+            #expect(defaults.integer(forKey: text) == max(60, seconds))
+            #expect(defaults.integer(forKey: ocr) == max(60, seconds))
+        }
+    }
+
     @Test("Each model request carries its own input without chat history or prompt reuse")
     func requestIsolation() throws {
         let inputs: [LocalInferenceClient.Input] = [
@@ -99,6 +144,28 @@ struct LocalInferenceTests {
         #expect(!result.contains("森林"))
         let text = updates.withLock { $0.last?.trimmingCharacters(in: .whitespacesAndNewlines) }
         #expect(text == result)
+    }
+
+    @MainActor
+    @Test(
+        "Memory pressure retains recent translations and releases OCR",
+        .tags(.integration, .requiresLocalEnvironment)
+    )
+    func pressureTransitions() async throws {
+        let engine = LocalInference.shared
+        let translation = try await engine.translate("The Moon orbits Earth.", target: "中文")
+        #expect(translation.contains("月"))
+        let text = try await engine.recognize(makeImage())
+        #expect(text.contains("2026"))
+        await engine.memoryPressureChanged(.warning)
+        let warning = await engine.status()
+        #expect(warning.translation == .ready)
+        #expect(warning.ocr == .unloaded)
+        await engine.memoryPressureChanged(.normal)
+        #expect(await engine.status().translation == .ready)
+        await engine.memoryPressureChanged(.critical)
+        #expect(await engine.status().translation == .unloaded)
+        await engine.memoryPressureChanged(.normal)
     }
 
     @MainActor

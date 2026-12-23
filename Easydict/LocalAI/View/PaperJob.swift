@@ -126,7 +126,7 @@ final class PaperJob: ObservableObject {
                 outcome = .failure(error)
             }
             await PaperLayout.shared.release()
-            await LocalInference.shared.release()
+            await LocalInference.shared.release(reason: .paperEnded)
             self.error = nil
             switch outcome {
             case let .success(file):

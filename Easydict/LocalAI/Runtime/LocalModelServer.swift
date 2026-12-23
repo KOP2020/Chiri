@@ -50,23 +50,23 @@ final class LocalModelServer: Sendable {
         process.standardInput = lifetime
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
-        process.terminationHandler = { [identifier] _ in Self.closeControl(identifier) }
+        process.terminationHandler = { [identifier] _ in Self.closeControl(identifier, reason: .workerExited) }
         let registered = Self.controls.withLock { controls in
             guard controls != nil else { return false }
-            controls?[identifier] = lifetime.fileHandleForWriting
+            controls?[identifier] = Control(pipe: lifetime.fileHandleForWriting, model: model)
             return true
         }
         guard registered else { throw CancellationError() }
         do {
             try process.run()
         } catch {
-            stop()
+            stop(reason: .requestFailed)
             throw LocalInference.Failure.launchFailed
         }
     }
 
     deinit {
-        stop()
+        stop(reason: .cancelled)
     }
 
     // MARK: Internal
@@ -85,7 +85,7 @@ final class LocalModelServer: Sendable {
             defer { registry = nil }
             return registry?.values
         }
-        handles?.forEach { try? $0.close() }
+        handles?.forEach { $0.close(reason: .appExit) }
     }
 
     /// A successful readiness check must identify the process that we launched on this port.
@@ -105,14 +105,29 @@ final class LocalModelServer: Sendable {
         throw LocalInference.Failure.launchFailed
     }
 
-    func stop() {
-        Self.closeControl(identifier)
+    func stop(reason: LocalInference.ReleaseReason) {
+        Self.closeControl(identifier, reason: reason)
         client.invalidate()
     }
 
     // MARK: Private
 
-    private static let controls = OSAllocatedUnfairLock<[UUID: FileHandle]?>(initialState: [:])
+    /// Only the path that removes this control from the registry records an unload.
+    private struct Control: Sendable {
+        let pipe: FileHandle
+        let model: LocalInference.Model
+
+        func close(reason: LocalInference.ReleaseReason) {
+            try? pipe.close()
+            logger
+                .notice(
+                    "Unloaded model=\(model.rawValue, privacy: .public) reason=\(reason.rawValue, privacy: .public)"
+                )
+        }
+    }
+
+    private static let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Chiri", category: "LocalInference")
+    private static let controls = OSAllocatedUnfairLock<[UUID: Control]?>(initialState: [:])
 
     private static let supervisor = """
     exec 3<&0
@@ -134,9 +149,9 @@ final class LocalModelServer: Sendable {
     private let process = Process()
     private let files: ModelInstaller.VerifiedFiles
 
-    private static func closeControl(_ identifier: UUID) {
+    private static func closeControl(_ identifier: UUID, reason: LocalInference.ReleaseReason) {
         let handle = controls.withLock { $0?.removeValue(forKey: identifier) }
-        try? handle?.close()
+        handle?.close(reason: reason)
     }
 
     private static func ephemeralPort() throws -> UInt16 {
