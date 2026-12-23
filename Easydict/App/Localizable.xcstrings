@@ -37398,85 +37398,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wörterbuch und Übersetzer für macOS – schlank, elegant und quelloffen."
+            "value" : "Markierten Text übersetzen und Fachartikel zweisprachig lesen. Lokal auf deinem Mac."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A concise and elegant open-source macOS dictionary & translation app."
+            "value" : "Translate selected text and read papers in two languages, all on your Mac."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una app de diccionario y traducción para macOS, concisa, elegante y de código abierto."
+            "value" : "Traduce texto seleccionado y lee artículos en dos idiomas en tu Mac."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un dictionnaire et traducteur open source pour macOS, simple et élégant."
+            "value" : "Traduisez le texte sélectionné et lisez des articles en deux langues sur votre Mac."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un dizionario e traduttore open source per macOS, semplice ed elegante."
+            "value" : "Traduci il testo selezionato e leggi articoli in due lingue direttamente sul Mac."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "シンプルで洗練されたオープンソースの macOS 辞書・翻訳アプリ"
+            "value" : "選択したテキストの翻訳も、原文と訳文を見比べながらの論文閲覧も、Mac 上で。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "간결하고 세련된 Mac용 오픈 소스 사전 및 번역 앱"
+            "value" : "Mac에서 선택한 텍스트를 번역하고 논문 원문과 번역문을 함께 읽으세요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dicionário e tradutor de código aberto para macOS com uma interface simples e elegante."
+            "value" : "Traduza o texto selecionado e leia artigos em dois idiomas no Mac."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Словарь и переводчик для macOS с открытым исходным кодом и лаконичным интерфейсом."
+            "value" : "Переводите выделенный текст и читайте статьи на двух языках прямо на Mac."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stručná a elegantná open-source slovníková a prekladová aplikácia pre macOS."
+            "value" : "Prekladajte označený text a čítajte články v dvoch jazykoch priamo na Macu."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sade ve şık, açık kaynaklı bir macOS sözlük ve çeviri uygulaması."
+            "value" : "Seçili metni çevirin ve makaleleri iki dilde doğrudan Mac’inizde okuyun."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS کے لیے ایک سادہ، نفیس اور اوپن سورس لغت اور ترجمہ ایپ۔"
+            "value" : "اپنے Mac پر منتخب متن کا ترجمہ کریں اور تحقیقی مقالے دو زبانوں میں پڑھیں۔"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一款简洁优雅的开源 macOS 词典翻译 App"
+            "value" : "在 Mac 上划词翻译，逐段对照读论文。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一款簡潔優雅的開源 macOS 詞典翻譯 App"
+            "value" : "在 Mac 上翻譯選取的文字，逐段對照閱讀論文。"
           }
         }
       }

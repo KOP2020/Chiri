@@ -53,7 +53,7 @@ class NiuTransService: QueryService {
     // MARK: - API Key
 
     override func apiKeyRequirement() -> ServiceAPIKeyRequirement {
-        .builtIn
+        .userProvided
     }
 
     override func totalFreeQueryCharacterCount() -> Int {
@@ -139,13 +139,7 @@ class NiuTransService: QueryService {
 
     // MARK: - Private Properties
 
-    private var apiKey: String {
-        let key = Defaults[.niuTransAPIKey]
-        if key.isEmpty {
-            return niutransAPIKey
-        }
-        return key
-    }
+    private var apiKey: String { Defaults[.niuTransAPIKey] }
 }
 
 // MARK: - NiuTransService + Translate

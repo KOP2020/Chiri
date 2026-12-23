@@ -26,7 +26,22 @@ struct ServiceTabAdditionTests {
         let offline = [ServiceType.localAI.rawValue, ServiceType.appleDictionary.rawValue]
         for window in [QueryWindowType.fixed, .mini, .main] {
             #expect(storage.enabledServiceTypeIDs(window) == offline)
-            #expect(storage.availableServiceTypeIDs(windowType: window).contains(ServiceType.builtInAI.rawValue))
+            let available = storage.availableServiceTypeIDs(windowType: window)
+            #expect(!available.contains(ServiceType.builtInAI.rawValue))
+            #expect(available.contains(ServiceType.zhipu.rawValue))
+        }
+    }
+
+    @Test("The app ships without provider credentials and routes feedback to Chiri")
+    func distributionConfiguration() throws {
+        #expect(Bundle.main.url(forResource: "EncryptedSecretKeys", withExtension: "plist") == nil)
+        #expect(Bundle.main.url(forResource: "GoogleService-Info", withExtension: "plist") == nil)
+        #expect(AppConstants.issuesURL.absoluteString == "https://github.com/KOP2020/Chiri/issues")
+        let factory = QueryServiceFactory.shared
+        for service in [ServiceType.caiyun, .niuTrans] {
+            let instance = try #require(factory.service(withTypeId: service.rawValue))
+            #expect(instance.apiKeyRequirement() == .userProvided)
+            #expect(factory.metadata(withTypeId: service.rawValue)?.apiKeyRequirement == .userProvided)
         }
     }
 

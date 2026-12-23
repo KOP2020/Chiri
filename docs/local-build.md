@@ -1,6 +1,6 @@
 # Building Chiri / 构建啾译
 
-Chiri is an Apple silicon fork of [Easydict](https://github.com/tisfeng/Easydict). The app runs on macOS 14 or later. These commands were tested on an M4 Mac with Xcode 27.3. Run them from the checkout root. Use a full Xcode installation with its first-launch components, plus CMake and Ninja or `uv`.
+Chiri runs local translation on Apple silicon. The desktop client builds on [Easydict](https://github.com/tisfeng/Easydict). The app runs on macOS 14 or later. These commands were tested on an M4 Mac with Xcode 27.3. Run them from the checkout root. Use a full Xcode installation with its first-launch components, plus CMake and Ninja or `uv`.
 
 在 Apple 芯片 Mac 上完成 Xcode 首次设置。安装 CMake 和 Ninja，或让构建脚本用 `uv` 准备这两个工具。在仓库根目录运行以下命令。
 

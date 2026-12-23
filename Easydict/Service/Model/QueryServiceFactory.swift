@@ -142,7 +142,6 @@ final class QueryServiceFactory {
         .init(.zhipu, ZhipuService.self, "zhipu_translate"),
         .init(.miniMax, MiniMaxService.self, "minimax_translate"),
         .init(.tokenHub, TokenHubService.self, "tokenhub_translate"),
-        .init(.builtInAI, BuiltInAIService.self, "built_in_ai", apiKeyRequirement: .builtIn),
         .init(.claudeCode, ClaudeCodeService.self, "service.claude_code.name", apiKeyRequirement: .agentCLI),
         .init(.codexCLI, CodexService.self, "service.codex_cli.name", apiKeyRequirement: .agentCLI),
         .init(.gitHubCopilot, GitHubCopilotService.self, "service.github_copilot.name", apiKeyRequirement: .agentCLI),
@@ -165,8 +164,8 @@ final class QueryServiceFactory {
         .init(.baidu, BaiduService.self, "baidu_translate"),
         .init(.bing, BingService.self, "bing_translate", apiKeyRequirement: .none),
         .init(.volcano, VolcanoService.self, "volcano_translate"),
-        .init(.niuTrans, NiuTransService.self, "niuTrans_translate", apiKeyRequirement: .builtIn),
-        .init(.caiyun, CaiyunService.self, "caiyun_translate", apiKeyRequirement: .builtIn),
+        .init(.niuTrans, NiuTransService.self, "niuTrans_translate"),
+        .init(.caiyun, CaiyunService.self, "caiyun_translate"),
         .init(.alibaba, AliService.self, "ali_translate"),
         .init(.doubao, DoubaoService.self, "doubao_translate"),
     ]

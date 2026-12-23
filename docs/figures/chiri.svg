@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="604" viewBox="0 0 1200 604" role="img" aria-labelledby="title desc">
+  <title id="title">Chiri — on-device translation on Apple silicon</title>
+  <desc id="desc">Selections go straight to the translator. Screenshots go through OCR. PDF layout determines reading order. In fast mode, usable text regions skip OCR. Figures bypass translation. A new request reuses the resident translator until it is unloaded.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#27374a" d="M0 0 8 4 0 8Z"/>
+    </marker>
+    <marker id="reuse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#185db1" d="M0 0 8 4 0 8Z"/>
+    </marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif; fill:#142336; font-size:21px}
+      .part {font-family:Georgia,'Times New Roman',serif; font-size:26px; font-weight:bold}
+      .letter {font-family:Georgia,'Times New Roman',serif; font-size:26px; font-style:italic}
+      .node {font-weight:600; font-size:21px}
+      .small {font-size:17px;fill:#45596e}
+      .note {font-size:17px;fill:#185db1}
+      .rule {stroke:#b5c1cd;stroke-width:1.25}
+      .edge {stroke:#27374a;stroke-width:1.8;fill:none;marker-end:url(#arrow)}
+      .blue {stroke:#185db1;stroke-width:2.1;fill:none;marker-end:url(#reuse)}
+      .box {stroke:#566a7f;stroke-width:1.5;fill:#f7f9fb}
+      .accent {stroke:#185db1;stroke-width:1.8;fill:#edf5ff}
+      .glyph {stroke:#27374a;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="604" fill="#fff"/>
+  <text class="letter" x="28" y="42">(a)</text>
+  <text class="part" x="72" y="42">Translation paths</text>
+  <text class="small" x="1170" y="42" text-anchor="end">Chiri   /   Apple silicon</text>
+  <path class="rule" d="M28 59H1172"/>
+  <!-- Input -->
+  <g class="glyph" transform="translate(29 88)">
+    <path fill="#e1edff" stroke="none" d="M2 4H32V27H2Z"/>
+    <path d="M0 6H5M0 15H5M0 24H5M10 6H21M10 15H18M10 24H21M24 0Q29 0 29 4V26Q29 30 24 30M34 0Q29 0 29 4M29 26Q29 30 34 30"/>
+  </g>
+  <text x="80" y="110" class="node">Selection</text>
+  <g class="glyph" transform="translate(30 184)">
+    <path d="M0 9V1H9M22 1H30V9M30 21V29H22M9 29H0V21"/>
+    <path d="M6 9H24M6 15H24M6 21H16"/>
+  </g>
+  <text x="80" y="206" class="node">Screenshot</text>
+  <g class="glyph" transform="translate(32 280)">
+    <path d="M1 0H18L26 8V32H1ZM18 0V8H26M6 12H21M6 17H11M16 17H21M6 21H11M16 21H21M6 25H11M16 25H21"/>
+  </g>
+  <text x="80" y="303" class="node">PDF</text>
+  <!-- Document routes. Arrowheads and junctions remain distinct in grayscale. -->
+  <path class="edge" d="M204 103H721"/>
+  <text class="small" x="446" y="94" text-anchor="middle">Control × 2</text>
+  <path class="edge" d="M204 199H448"/>
+  <path class="edge" d="M142 296H215"/>
+  <rect class="box" x="217" y="258" width="184" height="76" rx="5"/>
+  <text class="node" x="309" y="289" text-anchor="middle">Layout</text>
+  <text class="small" x="309" y="314" text-anchor="middle">PP-DocLayoutV4</text>
+  <path class="edge" d="M401 275H424V220H448"/>
+  <path class="blue" d="M401 310H448"/>
+  <rect class="box" x="450" y="161" width="206" height="76" rx="5"/>
+  <text class="node" x="553" y="192" text-anchor="middle">OCR</text>
+  <text class="small" x="553" y="217" text-anchor="middle">PaddleOCR-VL</text>
+  <rect class="accent" x="450" y="272" width="206" height="76" rx="5"/>
+  <text class="node" x="553" y="303" text-anchor="middle">PDF text layer</text>
+  <text class="note" x="553" y="328" text-anchor="middle">Fast mode</text>
+  <path class="edge" d="M656 199H721"/>
+  <path class="blue" d="M656 310H721"/>
+  <!-- One selected MT model for every input path. -->
+  <rect class="accent" x="723" y="83" width="209" height="267" rx="6"/>
+  <g text-anchor="middle">
+    <text class="node" x="827" y="137">One translator</text>
+    <text class="small" x="827" y="163">llama.cpp · Metal</text>
+    <path d="M745 180H910" stroke="#aec7e4"/>
+    <text x="827" y="214">Hy-MT3</text>
+    <text x="827" y="246">Index-Translate</text>
+    <text x="827" y="278">LMT-60</text>
+    <text x="827" y="310">TranslateGemma</text>
+  </g>
+  <path class="edge" d="M932 142H987"/>
+  <path class="edge" d="M932 293H987"/>
+  <g class="glyph" transform="translate(995 118)">
+    <rect width="57" height="46" rx="5"/>
+    <path d="M0 12H57M9 6H10M16 6H17M9 21H39"/>
+    <path d="M9 30H47M9 37H29" stroke="#185db1"/>
+  </g>
+  <text class="node" x="1067" y="137">Popup</text>
+  <text class="small" x="1067" y="160">Streaming</text>
+  <g class="glyph" transform="translate(998 258)">
+    <path d="M0 0H37L50 13V69H0ZM37 0V13H50M8 14H26M8 21H40M8 28H30M8 41H40M8 48H32"/>
+    <path d="M8 34H37M8 55H41M8 61H29" stroke="#185db1"/>
+  </g>
+  <text class="node" x="1062" y="289">Bilingual</text>
+  <text class="small" x="1062" y="312">Markdown</text>
+  <path class="edge" stroke-dasharray="6 5" d="M309 334V383H1023V332"/>
+  <rect x="540" y="370" width="240" height="26" fill="#fff"/>
+  <text x="660" y="389" text-anchor="middle" class="small">Figures in reading order</text>
+  <!-- Residency of the translation model, separate from document analysis. -->
+  <text class="letter" x="28" y="440">(b)</text>
+  <text class="part" x="72" y="440">Translation model lifetime</text>
+  <path class="rule" d="M28 457H1172"/>
+  <g text-anchor="middle">
+    <rect x="29" y="492" width="164" height="54" rx="27" class="box"/>
+    <text x="111" y="526" class="node">Unloaded</text>
+    <path class="edge" d="M193 519H417"/>
+    <text class="small" x="305" y="508">Load on request</text>
+    <rect x="419" y="492" width="146" height="54" rx="27" class="accent"/>
+    <text x="492" y="526" class="node">Running</text>
+    <path class="edge" d="M565 519H722"/>
+    <text class="small" x="644" y="508">Done</text>
+    <rect class="box" x="724" y="492" width="112" height="54" rx="27"/>
+    <text class="node" x="780" y="526">Idle</text>
+    <path class="blue" d="M780 546V577H492V548"/>
+    <rect fill="#fff" x="567" y="563" width="141" height="28"/>
+    <text x="637" y="583" class="note">Next request</text>
+    <path class="edge" d="M836 519H1005"/>
+    <text class="small" x="920" y="493">Timeout or</text>
+    <text class="small" x="920" y="512">pressure</text>
+    <rect class="box" x="1007" y="492" width="164" height="54" rx="27"/>
+    <text x="1089" y="526" class="node">Unloaded</text>
+  </g>
+</svg>

@@ -1,143 +1,34 @@
-> **啾译 Chiri · Apple 芯片 Mac，macOS 14 及以上**
->
-> 这个分支集成了 Hy-MT3 本地翻译、PaddleOCR-VL 和论文双语阅读。选中文字后连按两次 Control 即可翻译。模型会在空闲时自动卸载。
->
-> [使用说明](docs/user-docs/zh/LOCAL.md) · [构建与测试](docs/local-build.md) · [上游项目](https://github.com/tisfeng/Easydict)
->
-> 下方介绍的是原版 Easydict。请用本分支的打包脚本生成本地版，上游下载链接提供的是原版。
+<img align="right" width="98" alt="" src="Easydict/App/Icons/Chiri.icon/Assets/Chiri.png">
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/icon_512x512@2x.png" height="256">
-  <h1 align="center">Easydict</h1>
-  <h4 align="center"> Easy to look up words or translate text</h4>
-<p align="center"> 
-<a href="https://github.com/tisfeng/easydict/blob/main/LICENSE">
-<img src="https://img.shields.io/github/license/tisfeng/easydict"
-            alt="License"></a>
-<a href="https://github.com/tisfeng/Easydict/releases">
-<img src="https://img.shields.io/github/downloads/tisfeng/easydict/total.svg"
-            alt="Downloads"></a>
-<a href="https://img.shields.io/badge/-macOS-black?&logo=apple&logoColor=white">
-<img src="https://img.shields.io/badge/-macOS-black?&logo=apple&logoColor=white"
-            alt="macOS"></a>  
-</p>
+# 啾译 · Chiri
 
-<div align="center">
-<a href="./README_ZH.md">中文</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="./README.md">English</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://easydict.app/zh/">官网</a>
-</div>
+在 Mac 上选中一段文字，**连按两次 Control**，译文就会出现在选区旁边。读论文时，把 PDF 拖进啾译，每段原文下面都会附上中文译文。
 
-## Easydict
+[下载 Apple 芯片版](https://github.com/KOP2020/Chiri/releases/latest) · [使用说明](docs/user-docs/zh/LOCAL.md) · [从源码构建](docs/local-build.md) · [English](README.md)
 
-Easydict 是一款简洁优雅、免费开源的 macOS 词典与翻译应用，让查词和翻译变得轻松自然。
+## 第一次使用
 
-开箱即用，自动识别输入语言，支持输入翻译、划词翻译和 OCR 截图翻译。你可以在同一个窗口里对比词典释义、不同服务的译文和 AI 的详细解释。
+需要 Apple 芯片和 macOS 14 或更高版本。把啾译拖进「应用程序」，从菜单栏打开「本地 AI」，下载混元 Hy-MT3 1.8B Q4（1.35 GB）。划词需要辅助功能权限，截图才需要录屏权限。安装包使用本机临时签名，未经 Apple 公证。
 
-Easydict 支持 **20 多种词典与翻译服务**，包括 Apple 系统词典、MDict、有道词典、Apple 翻译、DeepL、Google、Bing，以及 OpenAI、Gemini、Claude、DeepSeek 等 AI 服务。你还可以通过 Ollama 使用本地模型，或接入 Codex、Claude Code 等命令行工具。
-
-[查看全部服务](./docs/user-docs/zh/SERVICES.md) · [使用指南](./docs/user-docs/zh/GUIDE.md) · [官方网站](https://easydict.app/zh/)
-
-![Log](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/Log-1688378715.png)
-
-> [!NOTE]
-> **🙋 招募项目维护者**
->
-> Easydict 的 Issue 和 PR 越来越多，目前活跃维护者比较少，有些忙不过来了。欢迎开发者、产品经理、UI/UX 设计师和热心用户一起跟进反馈，讨论哪些功能值得做、哪些改动适合合并。
->
-> 项目的日常维护中广泛使用 AI Agent，熟悉相关工作流程会很有帮助。积极参与维护还有机会获得 GitHub Copilot Pro、ChatGPT Pro（含 Codex）等开源项目权益。
->
-> [了解详情，加入我们](https://github.com/tisfeng/Easydict/issues/1475)
-
-<table>
-    <td> <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-05-28_16.32.18-1685262784.png">
-    <td> <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-05-28_16.32.26-1685262803.png">
-</table>
-
-## 功能特性
-
-- 🚀 开箱即用，自动识别输入语言，支持 52 种可选翻译语言
-- 🖱️ 选中文字后，悬停在查询图标上或按快捷键即可翻译
-- 📸 截图翻译，或用静默 OCR 将文字直接复制到剪贴板
-- 🔊 支持多种语音朗读服务
-- 🌐 支持 20 多种服务，包括系统词典、在线翻译和本地 AI 模型
-
-**如果觉得这个应用还不错，给个 [Star](https://github.com/tisfeng/Easydict) ⭐️ 支持一下吧 (^-^)**
-
-## 安装
-
-支持 macOS 13 及以上版本。macOS 11 和 12 用户请下载 [2.7.2](https://github.com/tisfeng/Easydict/releases/tag/2.7.2)。
-
-### Homebrew 安装（推荐）
-
-```bash
-brew install --cask easydict
-```
-
-### 手动下载安装
-
-[下载](https://github.com/tisfeng/Easydict/releases) 最新版本的 Easydict。
-
----
-
-## 使用方式
-
-| 使用方式 | 操作 | 预览 |
+| 翻译内容 | 操作 | 结果 |
 | --- | --- | --- |
-| 输入翻译 | 按 `⌥ + A`，输入文字后按回车 | ![输入翻译](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-01-20_11.28.46-1674185354.gif) |
-| 鼠标划词 | 选中文字，将鼠标悬停在查询图标上 | ![鼠标划词](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-01-20_11.01.35-1674183779.gif) |
-| 快捷键划词 | 选中文字后按 `⌥ + D` | ![快捷键划词](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-01-20_11.24.37-1674185125.gif) |
-| 截图翻译 | 按 `⌥ + S`，框选要翻译的区域 | ![截图翻译](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-01-20_11.26.25-1674185209.gif) |
-| 静默截图 OCR | 按 `⌥ + ⇧ + S`，框选区域后文字会自动复制到剪贴板 | ![静默截图 OCR](https://github.com/Jerry23011/Easydict/assets/89069957/c16f3c20-1748-411e-be04-11d8fe0e61af) |
+| 选中的文字 | 连按两次 Control | 弹窗逐步显示译文 |
+| 手动输入 | ⌥A | 可编辑的查询窗口 |
+| 屏幕上的一块区域 | ⌥S | 识别文字并翻译 |
+| 整篇论文 | 菜单栏 → 论文翻译 | 段落双语 Markdown 和插图 |
 
----
+## 工作原理
 
-## 文档
+![划词直接翻译，PDF 分区后读取文字或执行 OCR。翻译模型可复用，空闲后自动卸载。](docs/figures/chiri.png)
 
-- 📖 [完整使用指南](./docs/user-docs/zh/GUIDE.md) - 详细功能说明和配置方法
-- 🌐 [服务总览](./docs/user-docs/zh/SERVICES.md) - 完整服务清单和配置条件
-- 🍎 [如何使用 macOS 系统词典](./docs/user-docs/zh/How-to-use-macOS-system-dictionary-in-Easydict.md)
-- 📚 [如何使用 MDict](./docs/user-docs/zh/How-to-use-MDict-in-Easydict.md)
-- 🍎 [如何使用 macOS 系统翻译](./docs/user-docs/zh/How-to-use-macOS-system-translation-in-Easydict.md)
+论文快速模式按区域读取 PDF 文字层，读不准的部分再用 OCR。暂停后，选择相同的 PDF、输出目录和解析方式即可续译。跨页句子可能断开，公式和表格建议对照原文核实。
 
-## 问题反馈与参与贡献
+啾译用 llama.cpp 和 Metal 在本机推理。翻译时只加载所选的一个翻译模型，默认空闲十分钟后释放内存，模型文件保留在磁盘上。在「本地 AI」中还可以选择 B 站 Index-Translate、小牛 LMT-60 和 Google TranslateGemma。
 
-请先搜索[已有 Issue](https://github.com/tisfeng/Easydict/issues)。反馈问题时请附上复现步骤和运行日志，上传前请检查并移除隐私信息。提出建议时请描述使用场景和期望效果。
+模型从 Hugging Face 下载，装好后可以断网使用。主动启用在线服务时，相应内容会发送给服务商。
 
-即使 Issue 或 PR 是别人提交的，只要你的建议被采纳，你也可以成为相关提交的共同作者。
+## 来源与许可
 
-[贡献指南与署名规则](./CONTRIBUTING.md) · [从源码构建](./CONTRIBUTING.md#开始开发) · [参与本地化](./docs/user-docs/zh/How-to-translate-Easydict.md)
+啾译基于 tisfeng 和其他贡献者开发的 [Easydict](https://github.com/tisfeng/Easydict)，源码按 [GNU GPL v3](LICENSE) 发布。[模型权重](docs/user-docs/zh/LOCAL.md#模型和内存)单独下载，适用各自的许可条款。
 
----
-
-## 致谢
-
-- 这个项目的灵感来自 [saladict](https://github.com/crimx/ext-saladict) 和 [Bob](https://github.com/ripperhe/Bob)，且初始版本是以 [Bob (GPL-3.0)](https://github.com/1xiaocainiao/Bob) 为基础开发。Easydict 在原项目上进行了许多改进和优化，很多功能和 UI 都参考了 Bob。
-- 截图功能是基于 [isee15](https://github.com/isee15) 的 [Capture-Screen-For-Multi-Screens-On-Mac](https://github.com/isee15/Capture-Screen-For-Multi-Screens-On-Mac)，并在此基础上进行了优化。
-- 鼠标划词功能参考了 [PopClip](https://pilotmoon.com/popclip/)。
-
-## 声明
-
-Easydict 为 [GPL-3.0](https://github.com/tisfeng/Easydict/blob/main/LICENSE) 开源协议，仅供学习交流，任何人都可以免费获取该产品和源代码。如果你认为您的合法权益受到侵犯，请立即联系[作者](https://github.com/tisfeng)。你可以自由使用源代码，但必须附上相应的许可证和版权声明。
-
-## 赞助支持
-
-Easydict 是一个免费开源的非营利项目。如果你喜欢这个项目，觉得它对你有帮助，可以考虑赞助支持一下这个项目，让它能够走得更远。
-
-感谢 [@CanglongCl](https://github.com/CanglongCl) 提供的苹果开发者账号，解决了应用 [签名问题](https://github.com/tisfeng/Easydict/issues/2)，让更多人能够方便地使用 Easydict。
-
-<div>
-  <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/IMG_4739-1684680971.JPG" width="30%">
-</div>
-
-感谢所有支持者的赞助，详情请查看 [赞助列表](./docs/user-docs/zh/SPONSOR_LIST.md)。
-
----
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=tisfeng%2Feasydict&amp;type=date&amp;legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=tisfeng%2Feasydict&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=tisfeng%2Feasydict&amp;type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=tisfeng%2Feasydict&amp;type=Date" />
-  </picture>
-</a>
+[架构图源文件](docs/figures/chiri.svg) · [参与开发](CONTRIBUTING.md) · [报告问题](https://github.com/KOP2020/Chiri/issues)

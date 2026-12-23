@@ -29,7 +29,7 @@ public final class CaiyunService: QueryService {
     }
 
     public override func apiKeyRequirement() -> ServiceAPIKeyRequirement {
-        .builtIn
+        .userProvided
     }
 
     /// Returns configuration items for the Caiyun service settings view.
@@ -118,14 +118,7 @@ public final class CaiyunService: QueryService {
 
     private var apiEndPoint = "https://api.interpreter.caiyunai.com/v1/translator"
 
-    private var token: String {
-        let token = Defaults[.caiyunToken]
-        if !token.isEmpty {
-            return token
-        } else {
-            return caiyunToken
-        }
-    }
+    private var token: String { Defaults[.caiyunToken] }
 }
 
 // MARK: - QueryServiceError
