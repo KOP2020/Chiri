@@ -190,7 +190,7 @@ struct PaperWindowView: View {
                 Button(job.phase == .paused ? "paper.resume" : "paper.start") {
                     job.start(fast: fast, quote: quote)
                 }
-                .disabled(!models.ready)
+                .disabled(!models.ready || models.operation != nil)
                 .keyboardShortcut(.defaultAction)
             }
         }

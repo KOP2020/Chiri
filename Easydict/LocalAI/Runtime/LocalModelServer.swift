@@ -6,34 +6,41 @@ import os
 final class LocalModelServer: Sendable {
     // MARK: Lifecycle
 
-    init(model: LocalInference.Model, slots: Int) async throws {
+    init(model: LocalInference.Model, file: LocalModelFiles.File, slots: Int) async throws {
         self.slots = slots
+        self.file = file
         let executable = ProcessInfo.processInfo.environment["EASYDICT_LLAMA_SERVER"].map(URL.init(fileURLWithPath:))
             ?? Bundle.main.url(forAuxiliaryExecutable: "llama-server")
         guard let executable, FileManager.default.isExecutableFile(atPath: executable.path) else {
             throw LocalInference.Failure.missingServer
         }
-        let weights = model == .translation ? LocalModelFiles.translationURL : LocalModelFiles.ocrURL
+        let weights = file.url
         let projector = model == .ocr ? LocalModelFiles.projectorURL : nil
         guard FileManager.default.isReadableFile(atPath: weights.path),
               projector.map({ FileManager.default.isReadableFile(atPath: $0.path) }) ?? true else {
             throw LocalInference.Failure.missingModel
         }
         self.files = try await LocalModelManager.shared.prepareForUse(
-            model == .translation ? [.translation] : [.ocr, .projector]
+            model == .translation ? [file] : [file, .projector]
         )
         try Task.checkCancellation()
 
         let port = try Self.ephemeralPort()
         let key = UUID().uuidString
-        self.client = LocalInferenceClient(port: port, key: key, alias: identifier.uuidString)
+        self.client = LocalInferenceClient(port: port, key: key, alias: identifier.uuidString, file: file)
         var arguments = [
             "--model", weights.path, "--host", "127.0.0.1", "--port", String(port),
             "--alias", identifier.uuidString, "--offline", "--no-webui", "--no-slots",
             // llama.cpp divides the context evenly between independent slots.
             "--parallel", String(slots), "--ctx-size", String(8192 * slots), "--no-context-shift",
-            "--cache-ram", "0", "--poll", "0", "--jinja", "--gpu-layers", "99",
+            "--cache-ram", "0", "--poll", "0", "--gpu-layers", "99",
         ]
+        if file == .gemma {
+            // TranslateGemma receives a preformatted turn through the completion endpoint.
+            arguments += ["--no-jinja", "--chat-template", "chatml"]
+        } else {
+            arguments.append("--jinja")
+        }
         if let projector {
             arguments += ["--mmproj", projector.path]
         }
@@ -73,6 +80,7 @@ final class LocalModelServer: Sendable {
 
     // MARK: Internal
 
+    let file: LocalModelFiles.File
     let slots: Int
     let client: LocalInferenceClient
 

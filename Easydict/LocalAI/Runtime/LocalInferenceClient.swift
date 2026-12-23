@@ -4,7 +4,8 @@ import Foundation
 struct LocalInferenceClient: Sendable {
     // MARK: Lifecycle
 
-    init(port: UInt16, key: String, alias: String) {
+    init(port: UInt16, key: String, alias: String, file: LocalModelFiles.File) {
+        self.file = file
         self.baseURL = URL(string: "http://127.0.0.1:\(port)/v1/")!
         self.key = key
         self.alias = alias
@@ -30,7 +31,7 @@ struct LocalInferenceClient: Sendable {
     typealias Failure = LocalInference.Failure
 
     enum Input: Sendable {
-        case translation(text: String, target: String)
+        case translation(text: String, source: TranslationLanguage, target: TranslationLanguage)
         case ocr(png: Data, prompt: String)
 
         // MARK: Internal
@@ -42,25 +43,73 @@ struct LocalInferenceClient: Sendable {
             }
         }
 
-        func encoded() throws -> Data {
-            let content: Any
-            switch self {
-            case let .translation(text, target):
-                content = "将以下文本翻译为\(target)，注意只需要输出翻译后的结果，不要额外解释：\n\n\(text)"
-            case let .ocr(png, prompt):
-                let image = "data:image/png;base64," + png.base64EncodedString()
-                content = [
-                    ["type": "image_url", "image_url": ["url": image]],
-                    ["type": "text", "text": prompt],
-                ] as [[String: Any]]
-            }
-            return try JSONSerialization.data(withJSONObject: [
-                "messages": [["role": "user", "content": content]],
+        func encoded(for file: LocalModelFiles.File) throws -> Data {
+            var payload: [String: Any] = [
                 "stream": true,
                 "cache_prompt": false,
                 "temperature": 0,
                 "max_tokens": 4096,
-            ])
+            ]
+            switch self {
+            case let .translation(text, source, target):
+                let prompt = try Self.prompt(for: file, text: text, source: source, target: target)
+                if file == .gemma {
+                    payload["prompt"] = prompt
+                    payload["stop"] = ["<end_of_turn>"]
+                } else {
+                    payload["messages"] = [["role": "user", "content": prompt]]
+                    if file == .indexQ4 || file == .indexQ8 {
+                        payload["chat_template_kwargs"] = ["enable_thinking": false]
+                    }
+                }
+            case let .ocr(png, prompt):
+                guard file == .ocr else { throw Failure.rejected }
+                let image = "data:image/png;base64," + png.base64EncodedString()
+                let content: [[String: Any]] = [
+                    ["type": "image_url", "image_url": ["url": image]],
+                    ["type": "text", "text": prompt],
+                ]
+                payload["messages"] = [["role": "user", "content": content]]
+            }
+            return try JSONSerialization.data(withJSONObject: payload)
+        }
+
+        // MARK: Private
+
+        private static func prompt(
+            for file: LocalModelFiles.File, text: String, source: TranslationLanguage, target: TranslationLanguage
+        ) throws
+            -> String {
+            switch file {
+            case .translationQ4, .translationQ8:
+                return "将以下文本翻译为\(target.localTranslationName)，注意只需要输出翻译后的结果，不要额外解释：\n\n\(text)"
+            case .indexQ4, .indexQ8:
+                let language = target == .english ? "英文" : target.localTranslationName
+                return "请将以下文本翻译为\(language)，直接输出翻译结果，不要进行任何解释。\n\n\(text)"
+            case .gemma, .niu:
+                let detected = source == .auto ? AppleLanguageDetector().detectLanguage(text: text) : source
+                let from = languageName(detected)
+                let to = languageName(target)
+                if file == .niu {
+                    return "Translate the following text from \(from) into \(to):\n\(from): \(text)\n\(to):"
+                }
+                let src = "\(from) (\(languageCode(detected)))"
+                let dst = "\(to) (\(languageCode(target)))"
+                return "<start_of_turn>user\nYou are a professional \(src) to \(dst) translator. " +
+                    "Your goal is to accurately convey the meaning and nuances of the original \(src) text " +
+                    "while adhering to \(dst) grammar, vocabulary, and cultural sensitivities.\n" +
+                    "Produce only the \(to) translation, without any additional explanations or commentary. " +
+                    "Please translate the following \(from) text into \(to):\n\n\n\(text)<end_of_turn>\n<start_of_turn>model\n"
+            case .layout, .ocr, .projector: throw Failure.rejected
+            }
+        }
+
+        private static func languageName(_ language: TranslationLanguage) -> String {
+            language == .simplifiedChinese ? "Chinese" : language.rawValue.replacingOccurrences(of: "-", with: " ")
+        }
+
+        private static func languageCode(_ language: TranslationLanguage) -> String {
+            language == .simplifiedChinese ? "zh" : language.code
         }
     }
 
@@ -93,8 +142,8 @@ struct LocalInferenceClient: Sendable {
                 guard reason == "stop" else { throw Failure.interrupted }
                 didFinish = true
             }
-            if let delta = choice["delta"] as? [String: Any],
-               let content = delta["content"] as? String, !content.isEmpty {
+            let delta = choice["delta"] as? [String: Any]
+            if let content = (delta?["content"] ?? choice["text"]) as? String, !content.isEmpty {
                 text.append(content)
                 onUpdate?(text)
             }
@@ -128,11 +177,12 @@ struct LocalInferenceClient: Sendable {
     }
 
     func generate(_ input: Input, onUpdate: (@Sendable (String) -> ())?) async throws -> String {
-        var request = URLRequest(url: baseURL.appendingPathComponent("chat/completions"))
+        let endpoint = file == .gemma ? "completions" : "chat/completions"
+        var request = URLRequest(url: baseURL.appendingPathComponent(endpoint))
         request.httpMethod = "POST"
         request.setValue("Bearer " + key, forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try input.encoded()
+        request.httpBody = try input.encoded(for: file)
         try Task.checkCancellation()
         let (bytes, response) = try await session.bytes(for: request)
         let task = bytes.task
@@ -173,6 +223,7 @@ struct LocalInferenceClient: Sendable {
         }
     }
 
+    private let file: LocalModelFiles.File
     private let baseURL: URL
     private let key: String
     private let alias: String

@@ -9,7 +9,10 @@ struct LocalModelFilesTests {
     @Test("Published model metadata is pinned to an HTTPS revision and distinct locations")
     func catalog() {
         let all = LocalModelFiles.File.allCases
-        #expect(Set(all.map(\.url)).count == 4)
+        let translators = LocalModelFiles.Translation.allCases.map(\.file)
+        #expect(Set(translators).count == translators.count)
+        #expect(Set(all) == Set(translators + [.ocr, .projector, .layout]))
+        #expect(Set(all.map(\.url)).count == all.count)
         for model in all {
             #expect(model.url.deletingLastPathComponent() == LocalModelFiles.directory)
             #expect(model.remote.scheme == "https")
@@ -21,20 +24,52 @@ struct LocalModelFilesTests {
         }
     }
 
+    @Test("A fresh install needs Q4 only and an offline Q8 upgrade remains ready")
+    @MainActor
+    func requiredModels() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let manager = LocalModelManager(installer: ModelInstaller(directory: folder), defaults: defaults)
+        #expect(manager.translation == .q4)
+        #expect(manager.required == [.translationQ4, .ocr, .projector, .layout])
+        #expect(!manager.ready)
+        let files: [LocalModelFiles.File] = [.translationQ8, .ocr, .projector, .layout]
+        for file in files {
+            try emptyModel(file, at: folder.appendingPathComponent(file.rawValue))
+        }
+        manager.refresh()
+        #expect(manager.required == files)
+        #expect(manager.ready)
+        let q4 = LocalModelFiles.File.translationQ4
+        try emptyModel(q4, at: folder.appendingPathComponent(q4.rawValue))
+        manager.refresh()
+        #expect(manager.translation == .q4)
+        #expect(manager.ready)
+        #expect(!manager.required.contains(.translationQ8))
+        try FileManager.default.removeItem(at: folder.appendingPathComponent(q4.rawValue))
+        manager.refresh()
+        #expect(manager.translation == .q8)
+        #expect(manager.ready)
+    }
+
     @Test("Invalid imports leave existing weights and neighboring files untouched")
     func rejectImport() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let installer = ModelInstaller(directory: folder)
-        let destination = folder.appendingPathComponent(LocalModelFiles.File.translation.rawValue)
+        let destination = folder.appendingPathComponent(LocalModelFiles.File.translationQ4.rawValue)
         let source = folder.appendingPathComponent("short")
         try Data("prior".utf8).write(to: destination)
         try Data("abc".utf8).write(to: source)
         let digest = try await ModelInstaller.digest(source) { _ in }
         #expect(digest == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
         await #expect(throws: ModelInstaller.Failure.self) {
-            try await installer.install(.translation, from: source) { _ in }
+            try await installer.install(.translationQ4, from: source) { _ in }
         }
         #expect(try Data(contentsOf: destination) == Data("prior".utf8))
         #expect(try Data(contentsOf: source) == Data("abc".utf8))

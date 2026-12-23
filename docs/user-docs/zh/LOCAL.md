@@ -4,7 +4,7 @@
 
 ## 第一次用
 
-1. 进入「本地 AI」。已有模型显示「未加载」或「按需加载」时可以直接用。缺少文件时，可以单独下载翻译模型，也可以一次下载全部模型，合计约 3.86 GB。网络中断后重新点「下载」，会从上次写完的分段继续。下载完成后应用会校验完整文件。
+1. 进入「本地 AI」。已有模型显示「未加载」或「按需加载」时可以直接用。缺少文件时，可以单独下载翻译模型，也可以一次下载论文所需的模型，使用默认 Q4 时合计约 3.30 GB。网络中断后重新点「下载」，会从上次写完的分段继续。下载完成后应用会校验完整文件。
 2. 需要跨应用划词时，点「打开辅助功能」，在 macOS 的「隐私与安全性 → 辅助功能」里允许「啾译」（Chiri）。如果还运行着使用同一手势的翻译软件，先退出其中一个，或在快捷键设置里换键。
 3. 选中一行英文，轻按两次 Control，每次都松开。弹窗会自动判断语言并逐步显示译文。按 Escape 收起窗口。
 
@@ -19,9 +19,9 @@
 
 ## 读论文
 
-默认选「标准」。应用先在本机分析版面和阅读顺序，再用 PaddleOCR-VL 识别各区域，最后用 Hy-MT3 翻成中文。扫描件、双栏论文、公式较多的文档适合用这种模式。对于单独识别出来的参考文献条目，若文字层可用、带有年份且以句点结尾，啾译会优先读取原文。
+默认选「标准」。应用先在本机分析版面和阅读顺序，再用 PaddleOCR-VL 识别各区域，最后用选定的翻译模型翻成中文。扫描件、双栏论文、公式较多的文档适合用这种模式。对于单独识别出来的参考文献条目，若文字层可用、带有年份且以句点结尾，啾译会优先读取原文。
 
-文字本来就能正确选中的论文，可以试「快速」。它优先读取 PDF 文字层，仍会识别扫描区域、表格和公式。两种模式都需要安装全部模型。复制受限或加密的 PDF 可能无法处理。
+文字本来就能正确选中的论文，可以试「快速」。它优先读取 PDF 文字层，仍会识别扫描区域、表格和公式。两种模式都需要一个翻译模型、OCR 和版面分析模型。复制受限或加密的 PDF 可能无法处理。
 
 - 同一页最多同时识别两个区域或翻译两个段落，译文按原文顺序排列。中途划词时，啾译会等正在处理的请求完成，优先翻译选区，再继续论文任务。
 - 默认在 PDF 旁建立以 ` - Bilingual` 结尾的文件夹。可用「保存到」旁的「更改」选择另一个父目录。
@@ -32,11 +32,22 @@
 
 ## 模型和内存
 
-翻译使用 Hy-MT3-1.8B Q8，OCR 使用 PaddleOCR-VL 1.8，版面分析使用 PP-DocLayoutV4。应用自带推理程序，按需启动，模型下载完成后可断网使用。首次加载和空闲卸载后的第一次翻译需要重新读入模型。
+打开「本地 AI」，点「文本翻译」上方的模型名称即可选择版本。默认使用 Hy-MT3 1.8B Q4。如果只装了混元 Q8，升级后会继续使用它。菜单中标有「下载」的版本会在下载并校验成功后启用。切换时保留原文件，下一次翻译会加载所选版本。论文翻译期间请先暂停任务再切换。
 
-默认从每次请求结束时开始计时，翻译模型空闲 10 分钟、OCR 模型空闲 1 分钟后卸载。版面分析空闲约 45 秒后退出。暂停或结束论文任务、退出啾译都会释放模型。
+| 翻译模型 | 可选版本与下载大小 | GGUF 来源 |
+| --- | --- | --- |
+| 腾讯 Hy-MT3 1.8B | Q4 约 1.35 GB，Q8 约 1.91 GB | 腾讯 |
+| 哔哩哔哩 Index-Translate 2B | Q4 约 1.31 GB，Q8 约 2.08 GB | IndexTeam |
+| 小牛 LMT-60 4B | Q4 约 2.72 GB | mradermacher 社区量化 |
+| Google TranslateGemma 4B | Q4 约 2.49 GB | Menterium 社区量化 |
 
-macOS 发出内存警告时，啾译会释放闲置的 OCR 和版面分析模型，并把翻译模型的空闲时间限制在 2 分钟以内。若你设的时间更短，仍按你的设置执行。警告解除后，仍在内存中的翻译模型恢复原有时限，已经空闲的时间照常计算。内存压力严重时，所有闲置模型都会立即释放。正在处理的请求会先完成。
+只需下载一种翻译模型。每次只加载当前选择的翻译权重。下载、校验和修复整组模型时只处理当前翻译版本和识别所需的三个文件。各模型支持的语种不同。使用 TranslateGemma 前请查看 [Gemma 使用条款](https://ai.google.dev/gemma/terms)。
+
+OCR 使用 PaddleOCR-VL 1.8，版面分析使用 PP-DocLayoutV4。应用自带推理程序，按需启动，模型下载完成后可断网使用。首次加载和空闲卸载后的第一次翻译需要重新读入模型。
+
+默认从每次请求结束时开始计时，翻译模型空闲 10 分钟、OCR 模型空闲 1 分钟后卸载。版面分析空闲约 45 秒后退出。暂停或结束论文任务会释放 OCR 和版面分析模型，翻译模型从上次翻译结束时起继续计时，可供划词复用。退出啾译会释放所有模型。
+
+macOS 发出内存警告时，啾译立即释放闲置的 OCR 和版面分析模型。只有警告持续至少 1 分钟且翻译模型已空闲至少 5 分钟时，啾译才会提前释放翻译模型。你设置的空闲时间如果先到，仍按原定时间释放。警告解除后，仍在内存中的翻译模型恢复原有时限，已经空闲的时间照常计算。内存压力严重时，所有闲置模型都会立即释放。正在处理的请求会先完成。
 
 如需排查，请在 macOS「控制台」中按类别 `LocalInference` 筛选。日志只记录卸载的模型类型和原因，例如 `idleTimeout`（空闲到期）、`memoryWarning`（内存警告）和 `memoryCritical`（内存压力严重）。
 
@@ -44,7 +55,10 @@ macOS 发出内存警告时，啾译会释放闲置的 OCR 和版面分析模型
 
 模型保存在 `~/Library/Application Support/com.kop2020.EasydictLocal/models/`。导入时请保留以下文件名，版本与校验值须匹配。
 
-- [腾讯 Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/tree/02969629feae5b30a9c084179517a5de188f8862) 的 `Hy-MT3-1.8B-Q8_0.gguf`
+- [腾讯 Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/tree/02969629feae5b30a9c084179517a5de188f8862) 的 `Hy-MT3-1.8B-Q4_K_M.gguf` 或 `Hy-MT3-1.8B-Q8_0.gguf`
+- [Index-Translate](https://huggingface.co/IndexTeam/Index-Translate-2B-GGUF/tree/3a0eca6ce931d88d00614d427ab3ed8ff0743902) 的 `Index-Translate-2B.Q4_K_M.gguf` 或 `Index-Translate-2B.Q8_0.gguf`
+- [LMT-60](https://huggingface.co/mradermacher/LMT-60-4B-GGUF/tree/fd76914adb08e4aa076ef7044e0f3b54d5987a5d) 的 `LMT-60-4B.Q4_K_M.gguf`
+- [TranslateGemma](https://huggingface.co/Menterium/translategemma-4b-it-GGUF/tree/d1709f49e90452b9189e0144cc6826d199616921) 的 `translategemma-4b-it-Q4_K_M.gguf`
 - [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8-GGUF/tree/160d75aebaf1c56c6bd3b8b195e14d2a2b9b52a2) 的 `PaddleOCR-VL-1.8-GGUF.gguf` 和 `PaddleOCR-VL-1.8-GGUF-mmproj.gguf`
 - [PP-DocLayoutV4](https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_onnx/tree/beb3488e0d7f3a3610d5dc9c2277de8fbdf40d1c) 的 `inference.onnx`
 

@@ -28,7 +28,7 @@ struct PaperTranslator: Sendable {
     }
 
     var translate: @Sendable (String) async throws -> String = {
-        try await LocalInference.shared.translate($0, target: "中文", priority: false)
+        try await LocalInference.shared.translate($0, target: .simplifiedChinese, priority: false)
     }
 
     /// Keep the GPU fed without enqueuing a whole document. Only the parent touches the output cache.

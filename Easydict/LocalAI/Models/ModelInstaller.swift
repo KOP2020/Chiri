@@ -6,7 +6,7 @@ import os
 // MARK: - ModelInstaller
 
 /// Verifies a staged copy before making it visible to a running translator.
-/// Only the four pinned files can be written, even for a user-selected import.
+/// Only pinned files can be written, even for a user-selected import.
 struct ModelInstaller: Sendable {
     // MARK: Lifecycle
 

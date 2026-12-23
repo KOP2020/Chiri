@@ -99,7 +99,7 @@ final class LocalAIService: QueryService {
                     do {
                         try Task.checkCancellation()
                         var lastUpdate: ContinuousClock.Instant?
-                        for try await update in Self.updates(for: text, target: target) {
+                        for try await update in Self.updates(for: text, source: source, target: target) {
                             try Task.checkCancellation()
                             if !update.finished, let lastUpdate, lastUpdate.duration(to: .now) < .milliseconds(75) {
                                 continue
@@ -174,14 +174,14 @@ final class LocalAIService: QueryService {
     private var translationTask: Task<(), Never>?
 
     /// Only the latest cumulative output is needed if the window falls behind the decoder.
-    private static func updates(for text: String, target: TranslationLanguage)
+    private static func updates(for text: String, source: TranslationLanguage, target: TranslationLanguage)
         -> AsyncThrowingStream<TranslationUpdate, Error> {
         AsyncThrowingStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let task = Task {
                 do {
                     try Task.checkCancellation()
                     let translated = try await LocalInference.shared.translate(
-                        text, target: target.localTranslationName, priority: true
+                        text, source: source, target: target, priority: true
                     ) { partial in
                         if !partial.isEmpty { continuation.yield((partial, false)) }
                     }

@@ -6,7 +6,13 @@ import Foundation
 final class LocalModelManager: ObservableObject {
     // MARK: Lifecycle
 
-    init(installer: ModelInstaller = ModelInstaller()) {
+    init(
+        installer: ModelInstaller = ModelInstaller(),
+        defaults: UserDefaults = .standard,
+        translationChanged: @escaping () -> () = {}
+    ) {
+        self.defaults = defaults
+        self.translationChanged = translationChanged
         self.installer = installer
         refresh()
     }
@@ -14,6 +20,8 @@ final class LocalModelManager: ObservableObject {
     // MARK: Internal
 
     typealias Model = LocalModelFiles.File
+
+    typealias Translation = LocalModelFiles.Translation
 
     struct Operation {
         let model: Model
@@ -26,29 +34,53 @@ final class LocalModelManager: ObservableObject {
         case download, verify, open(URL)
     }
 
-    static let shared = LocalModelManager()
+    static let translationKey = "localAI.translationVariant"
+
+    static let shared = LocalModelManager {
+        Task { await LocalInference.shared.translationChanged() }
+    }
+
+    @Published private(set) var translation = Translation.q4
 
     @Published private(set) var installed = Set<Model>()
     @Published private(set) var operation: Operation?
     @Published private(set) var failure: String?
     @Published private(set) var verified = false
 
-    var ready: Bool { installed.count == Model.allCases.count }
+    var translationReady: Bool { installed.contains(translation.file) }
+    var required: [Model] { [translation.file, .ocr, .projector, .layout] }
+    var ready: Bool { required.allSatisfy(installed.contains) }
+
+    /// Keep the working translator until its replacement has passed verification.
+    func selectTranslation(_ choice: Translation) {
+        guard task == nil, choice != translation else { return }
+        if installer.state(of: choice.file) == .verified {
+            activate(choice)
+        } else {
+            run([(choice.file, installed.contains(choice.file) ? .verify : .download)], selecting: choice)
+        }
+    }
 
     func refresh() {
         var available = Set<Model>()
-        var verifiedCount = 0
+        var checked = Set<Model>()
         for model in Model.allCases {
             switch installer.state(of: model) {
             case .verified:
-                verifiedCount += 1
+                checked.insert(model)
                 available.insert(model)
             case .unchecked: available.insert(model)
             case .invalid, .missing: continue
             }
         }
         if installed != available { installed = available }
-        let allVerified = verifiedCount == Model.allCases.count
+        let preferred = defaults.string(forKey: Self.translationKey).flatMap(Translation.init(rawValue:)) ?? .q4
+        let selected = preferred.resolved(in: available)
+        if selected != translation {
+            translation = selected
+            translationChanged()
+        }
+        let allVerified = required.allSatisfy(checked.contains)
         if verified != allVerified { verified = allVerified }
     }
 
@@ -64,13 +96,13 @@ final class LocalModelManager: ObservableObject {
         }
     }
 
-    func download(_ files: [Model] = Model.allCases, replace: Bool = false) {
+    func download(_ files: [Model]? = nil, replace: Bool = false) {
         refresh()
-        run(files.filter { replace || !installed.contains($0) }.map { ($0, .download) })
+        run((files ?? required).filter { replace || !installed.contains($0) }.map { ($0, .download) })
     }
 
     func verify() {
-        run(Model.allCases.map { ($0, .verify) })
+        run(required.map { ($0, .verify) })
     }
 
     func chooseFiles() {
@@ -106,11 +138,19 @@ final class LocalModelManager: ObservableObject {
 
     // MARK: Private
 
+    private let defaults: UserDefaults
+    private let translationChanged: () -> ()
     private let installer: ModelInstaller
     private var task: Task<(), Never>?
     private var taskID = UUID()
 
-    private func run(_ items: [(Model, Action)]) {
+    private func activate(_ choice: Translation) {
+        defaults.set(choice.rawValue, forKey: Self.translationKey)
+        failure = nil
+        refresh()
+    }
+
+    private func run(_ items: [(Model, Action)], selecting choice: Translation? = nil) {
         guard task == nil, !items.isEmpty else { return }
         failure = nil
         let id = UUID()
@@ -146,7 +186,7 @@ final class LocalModelManager: ObservableObject {
                     case let .open(url): try await installer.install(model, from: url, progress: progress)
                     case .verify: try await installer.verify(model, progress: progress)
                     }
-                    refresh()
+                    if let choice { activate(choice) } else { refresh() }
                 }
             } catch {
                 if !Task.isCancelled {

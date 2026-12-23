@@ -75,7 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } else if !flag {
             if LocalWindows.shared.paper.busy {
                 LocalWindows.shared.showPaper()
-            } else if !LocalModelManager.shared.installed.contains(.translation) {
+            } else if !LocalModelManager.shared.translationReady {
                 LocalWindows.shared.showModels()
             } else {
                 QueryWindowManager.shared.inputTranslate()

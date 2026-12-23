@@ -55,11 +55,11 @@ struct LocalModelsView: View {
                 }
                 Section {
                     row(
-                        "Hy-MT3 · 1.8B Q8",
+                        manager.translation.name,
                         key: "local_models.translation",
                         symbol: .characterBookClosed,
-                        files: [.translation],
-                        state: status.translation
+                        files: [manager.translation.file],
+                        state: translationStatus
                     )
                     row(
                         "PaddleOCR-VL · 1.8",
@@ -93,12 +93,12 @@ struct LocalModelsView: View {
                         IdlePicker(title: "local_models.translation_idle", seconds: $textIdle)
                         IdlePicker(title: "local_models.ocr_idle", seconds: $ocrIdle)
                         HStack {
-                            Button("local_models.import") { manager.chooseFiles() }
+                            Button("local_models.import") { manager.chooseFiles() }.disabled(paper.busy)
                             Button("local_models.verify") { manager.verify() }.disabled(!manager.ready)
                             Button("local_models.folder") { manager.showFolder() }
                             Spacer()
                             if manager.failure != nil, manager.ready {
-                                Button("local_models.repair") { manager.download(replace: true) }
+                                Button("local_models.repair") { manager.download(replace: true) }.disabled(paper.busy)
                             }
                         }
                         .disabled(manager.operation != nil)
@@ -117,7 +117,7 @@ struct LocalModelsView: View {
                 }
                 .disabled(status.ocr == .unloaded && status.translation == .unloaded && !layoutLoaded)
                 Spacer()
-                if manager.installed.contains(.translation) {
+                if manager.translationReady {
                     Button("menu_input_translate") { QueryWindowManager.shared.inputTranslate() }
                 }
                 if !manager.ready {
@@ -152,6 +152,7 @@ struct LocalModelsView: View {
 
     // MARK: Private
 
+    @ObservedObject private var paper = LocalWindows.shared.paper
     @ObservedObject private var manager = LocalModelManager.shared
     @State private var status = LocalInference.Status(translation: .unloaded, ocr: .unloaded)
     @State private var layoutLoaded = false
@@ -162,6 +163,36 @@ struct LocalModelsView: View {
     @AppStorage(LocalInference.ocrIdleKey) private var ocrIdle = LocalInference.Model.ocr.defaultIdleSeconds
 
     @Default(.selectionShortcut) private var shortcut
+
+    private var translationStatus: LocalInference.State {
+        guard let file = status.translationFile else { return status.translation }
+        return file == manager.translation.file ? status.translation : .unloaded
+    }
+
+    private var translationMenu: some View {
+        Menu {
+            ForEach(LocalModelFiles.Translation.allCases, id: \.self) { choice in
+                let size = ByteCountFormatter.string(fromByteCount: choice.file.bytes, countStyle: .file)
+                let title = Text(verbatim: "\(choice.name) · \(size)")
+                Button {
+                    manager.selectTranslation(choice)
+                } label: {
+                    if choice == manager.translation {
+                        Label { title } icon: { Image(systemSymbol: .checkmark) }
+                    } else if manager.installed.contains(choice.file) {
+                        title
+                    } else {
+                        Text("local_models.download") + Text(verbatim: " ") + title
+                    }
+                }
+            }
+        } label: {
+            Text(verbatim: manager.translation.name).fontWeight(.medium)
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .disabled(manager.operation != nil || paper.busy)
+    }
 
     private func progress(_ operation: LocalModelManager.Operation) -> some View {
         VStack(alignment: .leading) {
@@ -187,7 +218,11 @@ struct LocalModelsView: View {
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: name).fontWeight(.medium)
+                if files.first == manager.translation.file {
+                    translationMenu
+                } else {
+                    Text(verbatim: name).fontWeight(.medium)
+                }
                 HStack(spacing: 5) {
                     Text(key)
                     Text(verbatim: "· \(size)")

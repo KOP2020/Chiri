@@ -12418,85 +12418,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle die Modelldateien für Hy-MT3 Q8, PaddleOCR-VL 1.8 oder PP-DocLayoutV4 mit ihren ursprünglichen Dateinamen aus."
+            "value" : "Wähle die Modelldateien für Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 oder PP-DocLayoutV4 mit ihren ursprünglichen Dateinamen aus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select the original Hy-MT3 Q8, PaddleOCR-VL 1.8 or PP-DocLayoutV4 model files."
+            "value" : "Select the original Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 or PP-DocLayoutV4 model files."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecciona los archivos de los modelos Hy-MT3 Q8, PaddleOCR-VL 1.8 o PP-DocLayoutV4 con sus nombres originales."
+            "value" : "Selecciona los archivos de los modelos Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 o PP-DocLayoutV4 con sus nombres originales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélectionnez les fichiers des modèles Hy-MT3 Q8, PaddleOCR-VL 1.8 ou PP-DocLayoutV4 en conservant leur nom d’origine."
+            "value" : "Sélectionnez les fichiers des modèles Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 ou PP-DocLayoutV4 en conservant leur nom d’origine."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleziona i file dei modelli Hy-MT3 Q8, PaddleOCR-VL 1.8 o PP-DocLayoutV4 con i nomi originali."
+            "value" : "Seleziona i file dei modelli Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 o PP-DocLayoutV4 con i nomi originali."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 Q8、PaddleOCR-VL 1.8、またはPP-DocLayoutV4のモデルファイルを、元のファイル名のまま選択してください。"
+            "value" : "Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma、PaddleOCR-VL 1.8、またはPP-DocLayoutV4のモデルファイルを、元のファイル名のまま選択してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "원래 파일 이름을 유지한 Hy-MT3 Q8, PaddleOCR-VL 1.8 또는 PP-DocLayoutV4 모델 파일을 선택하세요."
+            "value" : "원래 파일 이름을 유지한 Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 또는 PP-DocLayoutV4 모델 파일을 선택하세요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecione os arquivos dos modelos Hy-MT3 Q8, PaddleOCR-VL 1.8 ou PP-DocLayoutV4 com os nomes originais."
+            "value" : "Selecione os arquivos dos modelos Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 ou PP-DocLayoutV4 com os nomes originais."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите файлы моделей Hy-MT3 Q8, PaddleOCR-VL 1.8 или PP-DocLayoutV4 с исходными именами."
+            "value" : "Выберите файлы моделей Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 или PP-DocLayoutV4 с исходными именами."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyberte súbory modelov Hy-MT3 Q8, PaddleOCR-VL 1.8 alebo PP-DocLayoutV4 s pôvodnými názvami."
+            "value" : "Vyberte súbory modelov Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 alebo PP-DocLayoutV4 s pôvodnými názvami."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 Q8, PaddleOCR-VL 1.8 veya PP-DocLayoutV4 model dosyalarını özgün adlarıyla seçin."
+            "value" : "Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma, PaddleOCR-VL 1.8 veya PP-DocLayoutV4 model dosyalarını özgün adlarıyla seçin."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hy-MT3 Q8، PaddleOCR-VL 1.8 یا PP-DocLayoutV4 ماڈل کی فائلیں ان کے اصل ناموں کے ساتھ منتخب کریں۔"
+            "value" : "Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma، PaddleOCR-VL 1.8 یا PP-DocLayoutV4 ماڈل کی فائلیں ان کے اصل ناموں کے ساتھ منتخب کریں۔"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请选择原始命名的 Hy-MT3 Q8、PaddleOCR-VL 1.8 或 PP-DocLayoutV4 模型文件。"
+            "value" : "请选择原始命名的 Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma、PaddleOCR-VL 1.8 或 PP-DocLayoutV4 模型文件。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請選擇使用原始名稱的 Hy-MT3 Q8、PaddleOCR-VL 1.8 或 PP-DocLayoutV4 模型檔案。"
+            "value" : "請選擇使用原始名稱的 Hy-MT3 / Index-Translate / LMT-60 / TranslateGemma、PaddleOCR-VL 1.8 或 PP-DocLayoutV4 模型檔案。"
           }
         }
       }

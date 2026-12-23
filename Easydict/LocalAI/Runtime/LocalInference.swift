@@ -17,11 +17,31 @@ actor LocalInference {
     struct Status: Equatable, Sendable {
         let translation: State
         let ocr: State
+        var translationFile: LocalModelFiles.File?
     }
 
     enum ReleaseReason: String, Sendable {
         case idleTimeout, memoryWarning, memoryCritical, manual, paperStarted, paperEnded
         case filesChanged, cancelled, requestFailed, appExit, workerExited
+    }
+
+    enum Pressure: Equatable {
+        case normal
+        case warning(since: ContinuousClock.Instant)
+        case critical
+
+        // MARK: Internal
+
+        mutating func update(_ event: DispatchSource.MemoryPressureEvent, at now: ContinuousClock.Instant) {
+            if event.contains(.critical) {
+                self = .critical
+            } else if event.contains(.warning) {
+                if case .warning = self { return }
+                self = .warning(since: now)
+            } else {
+                self = .normal
+            }
+        }
     }
 
     enum Model: String, CaseIterable, Sendable {
@@ -41,15 +61,19 @@ actor LocalInference {
         func idleDeadline(
             since: ContinuousClock.Instant,
             seconds: Int,
-            pressure: DispatchSource.MemoryPressureEvent
+            pressure: Pressure
         )
             -> (instant: ContinuousClock.Instant, reason: ReleaseReason) {
-            if pressure.contains(.critical) { return (since, .memoryCritical) }
-            if pressure.contains(.warning) {
-                let limit = self == .translation ? 120 : 0
-                if limit < seconds { return (since + .seconds(limit), .memoryWarning) }
+            let normal = since + .seconds(seconds)
+            switch pressure {
+            case .critical: return (since, .memoryCritical)
+            case let .warning(warningStart):
+                if self == .ocr { return (since, .memoryWarning) }
+                let early = max(since + .seconds(300), warningStart + .seconds(60))
+                if early < normal { return (early, .memoryWarning) }
+            case .normal: break
             }
-            return (since + .seconds(seconds), .idleTimeout)
+            return (normal, .idleTimeout)
         }
     }
 
@@ -84,14 +108,19 @@ actor LocalInference {
     /// Delivers the entire translated prefix on each update. Document jobs use lower priority.
     func translate(
         _ text: String,
-        target: String,
+        source: TranslationLanguage = .auto,
+        target: TranslationLanguage,
         priority: Bool = true,
         onUpdate: (@Sendable (String) -> ())? = nil
     ) async throws
         -> String {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return "" }
-        return try await perform(.translation(text: text, target: target), priority: priority, onUpdate: onUpdate)
+        return try await perform(
+            .translation(text: text, source: source, target: target),
+            priority: priority,
+            onUpdate: onUpdate
+        )
     }
 
     func recognize(_ png: Data, prompt: String = "OCR:", priority: Bool = true) async throws -> String {
@@ -100,12 +129,18 @@ actor LocalInference {
     }
 
     func status() -> Status {
-        Status(translation: state(for: .translation), ocr: state(for: .ocr))
+        Status(
+            translation: state(for: .translation),
+            ocr: state(for: .ocr),
+            translationFile: workers[.translation]?.file
+        )
     }
 
     /// Frees idle workers immediately. A running job can finish its current paragraph safely.
     func release(reason: ReleaseReason = .manual) {
         for model in Model.allCases {
+            // Paper translation and selection share a worker and its original idle timer.
+            if reason == .paperEnded, model == .translation { continue }
             if model == active {
                 releaseAfterUse = reason
             } else {
@@ -114,8 +149,19 @@ actor LocalInference {
         }
     }
 
+    /// Switching weights must not interrupt a request that has already started.
+    func translationChanged() async {
+        let selected = await LocalModelManager.shared.translation.file
+        guard let worker = workers[.translation], worker.file != selected else { return }
+        if active == .translation {
+            if releaseAfterUse == nil { releaseAfterUse = .filesChanged }
+        } else {
+            unload(.translation, reason: .filesChanged)
+        }
+    }
+
     func memoryPressureChanged(_ event: DispatchSource.MemoryPressureEvent) {
-        pressure = event
+        pressure.update(event, at: .now)
         if let active, releaseAfterUse == nil {
             if event.contains(.critical) {
                 releaseAfterUse = .memoryCritical
@@ -174,7 +220,7 @@ actor LocalInference {
     private var inFlight = 0
     private var paperWorkerReady = false
     private var loading = false
-    private var pressure: DispatchSource.MemoryPressureEvent = .normal
+    private var pressure = Pressure.normal
     private var releaseAfterUse: ReleaseReason?
 
     // MARK: - Worker lifecycle
@@ -199,18 +245,22 @@ actor LocalInference {
             defer { finish(model) }
             try Task.checkCancellation()
             do {
+                let file: LocalModelFiles.File = model == .translation
+                    ? await LocalModelManager.shared.translation.file : .ocr
                 let slots = priority ? 1 : Self.paperSlots
                 let needsSlots = (workers[model]?.slots ?? 0) < slots
-                if workers[model]?.canReuse != true || needsSlots {
+                if workers[model]?.canReuse != true || workers[model]?.file != file || needsSlots {
                     guard inFlight == 1 else { throw Failure.interrupted }
                     paperWorkerReady = false
                     unload(model, reason: needsSlots ? .paperStarted : .filesChanged)
+                    if releaseAfterUse == .filesChanged { releaseAfterUse = nil }
                     loading = true
-                    let worker = try await LocalModelServer(model: model, slots: slots)
+                    let worker = try await LocalModelServer(model: model, file: file, slots: slots)
                     workers[model] = worker
                     try await worker.waitUntilReady()
                     guard worker.canReuse else { throw Failure.interrupted }
                     loading = false
+                    if model == .translation { await translationChanged() }
                 }
                 guard let worker = workers[model], worker.isRunning else { throw Failure.interrupted }
                 if !priority {
@@ -222,9 +272,8 @@ actor LocalInference {
                 if model == .translation, answer.isEmpty { throw Failure.rejected }
                 return answer
             } catch {
-                // A new selection cancels the previous HTTP stream. Keep its already loaded
-                // translator warm so a rapid series of selections does not repeatedly load the GGUF.
-                let reusable = priority && model == .translation && !loading && workers[model]?.isRunning == true
+                // Cancelling a selection or pausing a paper only closes its HTTP stream.
+                let reusable = model == .translation && !loading && workers[model]?.isRunning == true
                 loading = false
                 if Task.isCancelled || error is CancellationError {
                     if !reusable { releaseAfterUse = .cancelled }
@@ -320,7 +369,7 @@ actor LocalInference {
         if let active {
             guard paperWorkerReady, !next.priority, active == next.model,
                   inFlight < Self.paperSlots, releaseAfterUse == nil,
-                  !pressure.contains(.critical), workers[active]?.canReuse == true else { return }
+                  pressure != .critical, workers[active]?.canReuse == true else { return }
             inFlight += 1
         } else {
             activate(next.model)
