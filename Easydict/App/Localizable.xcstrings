@@ -37398,85 +37398,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Markierten Text übersetzen und Fachartikel zweisprachig lesen. Lokal auf deinem Mac."
+            "value" : "Eine quelloffene Übersetzungsapp für macOS mit lokalen Modellen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Translate selected text and read papers in two languages, all on your Mac."
+            "value" : "An open-source macOS translation app powered by local models."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traduce texto seleccionado y lee artículos en dos idiomas en tu Mac."
+            "value" : "Una aplicación de traducción de código abierto para macOS que usa modelos locales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traduisez le texte sélectionné et lisez des articles en deux langues sur votre Mac."
+            "value" : "Une application de traduction open source pour macOS qui utilise des modèles locaux."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traduci il testo selezionato e leggi articoli in due lingue direttamente sul Mac."
+            "value" : "Un’app di traduzione open source per macOS che usa modelli locali."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したテキストの翻訳も、原文と訳文を見比べながらの論文閲覧も、Mac 上で。"
+            "value" : "ローカルモデルを使うオープンソースの macOS 翻訳アプリ。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac에서 선택한 텍스트를 번역하고 논문 원문과 번역문을 함께 읽으세요."
+            "value" : "로컬 모델을 사용하는 macOS용 오픈 소스 번역 앱입니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traduza o texto selecionado e leia artigos em dois idiomas no Mac."
+            "value" : "Um aplicativo de tradução de código aberto para macOS que usa modelos locais."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Переводите выделенный текст и читайте статьи на двух языках прямо на Mac."
+            "value" : "Переводчик для macOS с открытым исходным кодом и локальными моделями."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prekladajte označený text a čítajte články v dvoch jazykoch priamo na Macu."
+            "value" : "Prekladová aplikácia s otvoreným zdrojovým kódom pre macOS, ktorá používa lokálne modely."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçili metni çevirin ve makaleleri iki dilde doğrudan Mac’inizde okuyun."
+            "value" : "Yerel modeller kullanan açık kaynaklı bir macOS çeviri uygulaması."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اپنے Mac پر منتخب متن کا ترجمہ کریں اور تحقیقی مقالے دو زبانوں میں پڑھیں۔"
+            "value" : "macOS کے لیے ایک اوپن سورس ترجمہ ایپ جو مقامی ماڈل استعمال کرتی ہے۔"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 Mac 上划词翻译，逐段对照读论文。"
+            "value" : "一款基于本地模型的开源 macOS 翻译应用。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 Mac 上翻譯選取的文字，逐段對照閱讀論文。"
+            "value" : "一款使用本機模型的開源 macOS 翻譯應用程式。"
           }
         }
       }
