@@ -122,8 +122,80 @@ struct PaperTranslatorTests {
         #expect(text.contains("Left column.\n\n> 译 Left column.\n\nRight column.\n\n> 译 Right column."))
         #expect(!PaperPage.usable("garbled\u{fffd}", area: 0))
         #expect(!PaperPage.usable("\u{e013}", area: 0))
+        #expect(!PaperPage.usable("Doll´ ar, P.", area: 0))
+        #expect(PaperPage.usable("Dollár, P.", area: 0))
         #expect(!PaperPage.usable("x[n] can be recovered.", area: 10_000))
         #expect(!PaperPage.usable("one", area: 100_000))
+    }
+
+    @Test(
+        "Independent paragraphs finish out of order, translate once and publish in reading order",
+        .timeLimit(.minutes(1))
+    )
+    func parallelParagraphs() async throws {
+        let directory = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = try samplePDF(in: directory, pages: 1)
+        let (ready, signal) = AsyncStream<()>.makeStream()
+        defer { signal.finish() }
+        let calls = OSAllocatedUnfairLock(initialState: [String]())
+        let engine = PaperTranslator(
+            detect: { image in
+                let half = CGFloat(image.width) / 2
+                return [0, 1, 0].map { column in
+                    PaperRegion(label: "text", rect: CGRect(x: CGFloat(column) * half, y: 383, width: half, height: 90))
+                }
+            },
+            recognize: { _, _ in throw PaperFailure.failedPage },
+            translate: { text in
+                if text == "Left column." {
+                    for await _ in ready { break }
+                }
+                calls.withLock { $0.append(text) }
+                if text == "Right column." { signal.yield(()) }
+                return "译 " + text
+            }
+        )
+        let output = directory.appendingPathComponent("export")
+        let url = try await engine.run(pdf: file, outputDirectory: output, fast: true, quoteTranslation: true) { _ in }
+        #expect(calls.withLock { $0 } == ["Right column.", "Left column."])
+        let markdown = try String(contentsOf: url, encoding: .utf8)
+        #expect(markdown.components(separatedBy: "\n").filter { $0.hasPrefix(">") } == [
+            "> 译 Left column.", "> 译 Right column.", "> 译 Left column.",
+        ])
+        _ = try await engine.run(pdf: file, outputDirectory: output, fast: true, quoteTranslation: false) { _ in }
+        #expect(calls.withLock { $0.count } == 2)
+    }
+
+    @Test("Standard mode reads complete reference entries and still recognizes partial entries")
+    func nativeReferences() async throws {
+        let entry = "A. Reader, B. Writer. Learning from documents. In Transactions, 2026."
+        #expect(PaperPage.isCompleteReference(entry))
+        #expect(!PaperPage.isCompleteReference("A. Reader, 2026."))
+        #expect(!PaperPage.isCompleteReference(String(entry.dropLast())))
+        #expect(!PaperPage.isCompleteReference(entry.replacingOccurrences(of: "2026", with: "missing")))
+        let directory = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = try samplePDF(in: directory, pages: 1, lines: [entry, "B. Writer"])
+        let calls = OSAllocatedUnfairLock(initialState: 0)
+        let engine = PaperTranslator(
+            detect: { image in
+                let width = CGFloat(image.width)
+                return [383, 480].map { y in
+                    PaperRegion(label: "reference_content", rect: CGRect(x: 0, y: CGFloat(y), width: width, height: 88))
+                }
+            },
+            recognize: { _, _ in
+                calls.withLock { $0 += 1 }
+                return "Entry from scan."
+            },
+            translate: { _ in throw PaperFailure.emptyTranslation }
+        )
+        let output = directory.appendingPathComponent("export")
+        let url = try await engine.run(pdf: file, outputDirectory: output, fast: false, quoteTranslation: true) { _ in }
+        #expect(calls.withLock { $0 } == 1)
+        let markdown = try String(contentsOf: url, encoding: .utf8)
+        #expect(markdown.contains(entry + "\n\nEntry from scan."))
     }
 
     @Test("Overlapping formula and reference boxes yield one copy of each item")
@@ -331,17 +403,19 @@ struct PaperTranslatorTests {
         return url
     }
 
-    private func samplePDF(in directory: URL, pages: Int) throws -> URL {
+    private func samplePDF(in directory: URL, pages: Int, lines: [String]? = nil) throws -> URL {
         let file = directory.appendingPathComponent("sample.pdf")
         var frame = CGRect(x: 0, y: 0, width: 600, height: 800)
         let context = try #require(CGContext(file as CFURL, mediaBox: &frame, nil))
         let font = CTFontCreateWithName("Helvetica" as CFString, 14, nil)
         for _ in 0 ..< pages {
             context.beginPDFPage(nil)
-            for (offset, text) in ["Left column.", "Right column."].enumerated() {
+            for (offset, text) in (lines ?? ["Left column.", "Right column."]).enumerated() {
                 let attributes = [NSAttributedString.Key(kCTFontAttributeName as String): font]
                 let string = NSAttributedString(string: text, attributes: attributes)
-                context.textPosition = CGPoint(x: offset * 300 + 40, y: 640)
+                context.textPosition = lines == nil
+                    ? CGPoint(x: offset * 300 + 40, y: 640)
+                    : CGPoint(x: 40, y: 640 - 35 * offset)
                 CTLineDraw(CTLineCreateWithAttributedString(string), context)
             }
             context.endPDFPage()

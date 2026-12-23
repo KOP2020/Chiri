@@ -6,7 +6,8 @@ import os
 final class LocalModelServer: Sendable {
     // MARK: Lifecycle
 
-    init(model: LocalInference.Model) async throws {
+    init(model: LocalInference.Model, slots: Int) async throws {
+        self.slots = slots
         let executable = ProcessInfo.processInfo.environment["EASYDICT_LLAMA_SERVER"].map(URL.init(fileURLWithPath:))
             ?? Bundle.main.url(forAuxiliaryExecutable: "llama-server")
         guard let executable, FileManager.default.isExecutableFile(atPath: executable.path) else {
@@ -29,7 +30,8 @@ final class LocalModelServer: Sendable {
         var arguments = [
             "--model", weights.path, "--host", "127.0.0.1", "--port", String(port),
             "--alias", identifier.uuidString, "--offline", "--no-webui", "--no-slots",
-            "--parallel", "1", "--ctx-size", "8192", "--no-context-shift",
+            // llama.cpp divides the context evenly between independent slots.
+            "--parallel", String(slots), "--ctx-size", String(8192 * slots), "--no-context-shift",
             "--cache-ram", "0", "--poll", "0", "--jinja", "--gpu-layers", "99",
         ]
         if let projector {
@@ -71,6 +73,7 @@ final class LocalModelServer: Sendable {
 
     // MARK: Internal
 
+    let slots: Int
     let client: LocalInferenceClient
 
     var isRunning: Bool {

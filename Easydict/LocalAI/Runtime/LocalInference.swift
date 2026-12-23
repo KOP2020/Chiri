@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - LocalInference
 
-/// Coordinates one GPU request at a time across translation and OCR. Both workers start on demand.
+/// Runs one model at a time. Only paper requests for the same ready worker can share it.
 actor LocalInference {
     // MARK: Lifecycle
 
@@ -20,7 +20,7 @@ actor LocalInference {
     }
 
     enum ReleaseReason: String, Sendable {
-        case idleTimeout, memoryWarning, memoryCritical, manual, paperEnded
+        case idleTimeout, memoryWarning, memoryCritical, manual, paperStarted, paperEnded
         case filesChanged, cancelled, requestFailed, appExit, workerExited
     }
 
@@ -54,6 +54,7 @@ actor LocalInference {
     }
 
     static let shared = LocalInference()
+    static let paperSlots = 2
     static let translationIdleKey = "localAI.translationIdleSeconds"
     static let ocrIdleKey = "localAI.ocrIdleSeconds"
 
@@ -170,6 +171,8 @@ actor LocalInference {
     private var idle: [Model: Idle] = [:]
     private var waiting: [Waiting] = []
     private var active: Model?
+    private var inFlight = 0
+    private var paperWorkerReady = false
     private var loading = false
     private var pressure: DispatchSource.MemoryPressureEvent = .normal
     private var releaseAfterUse: ReleaseReason?
@@ -190,23 +193,30 @@ actor LocalInference {
     ) async throws
         -> String {
         let model = input.model
-        try await reserve(model, priority: priority)
-        defer { finish(model) }
-
-        // One retry recovers from a crashed worker or a port that was taken between bind and launch.
+        // Reacquire on retry so a failed worker is replaced only after its other request finishes.
         for attempt in 0 ... 1 {
+            try await reserve(model, priority: priority)
+            defer { finish(model) }
             try Task.checkCancellation()
             do {
-                if workers[model]?.canReuse != true {
-                    unload(model, reason: .filesChanged)
+                let slots = priority ? 1 : Self.paperSlots
+                let needsSlots = (workers[model]?.slots ?? 0) < slots
+                if workers[model]?.canReuse != true || needsSlots {
+                    guard inFlight == 1 else { throw Failure.interrupted }
+                    paperWorkerReady = false
+                    unload(model, reason: needsSlots ? .paperStarted : .filesChanged)
                     loading = true
-                    let worker = try await LocalModelServer(model: model)
+                    let worker = try await LocalModelServer(model: model, slots: slots)
                     workers[model] = worker
                     try await worker.waitUntilReady()
                     guard worker.canReuse else { throw Failure.interrupted }
                     loading = false
                 }
                 guard let worker = workers[model], worker.isRunning else { throw Failure.interrupted }
+                if !priority {
+                    paperWorkerReady = true
+                    admitNext()
+                }
                 let answer = try await worker.client.generate(input, onUpdate: onUpdate)
                 try Task.checkCancellation()
                 if model == .translation, answer.isEmpty { throw Failure.rejected }
@@ -217,14 +227,14 @@ actor LocalInference {
                 let reusable = priority && model == .translation && !loading && workers[model]?.isRunning == true
                 loading = false
                 if Task.isCancelled || error is CancellationError {
-                    if !reusable { unload(model, reason: .cancelled) }
+                    if !reusable { releaseAfterUse = .cancelled }
                     throw CancellationError()
                 }
                 if error is ModelInstaller.Failure { throw error }
                 if let failure = error as? Failure, [.contextLengthExceeded, .rejected].contains(failure) {
                     throw failure
                 }
-                unload(model, reason: .requestFailed)
+                releaseAfterUse = .requestFailed
                 if let failure = error as? Failure, [.missingServer, .missingModel, .timedOut].contains(failure) {
                     throw failure
                 }
@@ -268,6 +278,7 @@ actor LocalInference {
         try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 waiting.append(Waiting(id: id, model: model, priority: priority, continuation: continuation))
+                admitNext()
             }
         } onCancel: {
             Task { await self.cancelWaiting(id) }
@@ -277,25 +288,44 @@ actor LocalInference {
     private func cancelWaiting(_ id: UUID) {
         guard let index = waiting.firstIndex(where: { $0.id == id }) else { return }
         waiting.remove(at: index).continuation.resume(throwing: CancellationError())
+        admitNext()
     }
 
     private func activate(_ model: Model) {
         idle.removeValue(forKey: model)?.timer.cancel()
         active = model
+        inFlight = 1
+        paperWorkerReady = false
     }
 
     private func finish(_ model: Model) {
-        active = nil
-        if let reason = releaseAfterUse {
-            unload(model, reason: reason)
-            releaseAfterUse = nil
-        } else if workers[model] != nil {
-            schedule(model, since: .now)
+        inFlight -= 1
+        if inFlight == 0 {
+            active = nil
+            if let reason = releaseAfterUse {
+                unload(model, reason: reason)
+                releaseAfterUse = nil
+            } else if workers[model] != nil {
+                schedule(model, since: .now)
+            }
         }
+        admitNext()
+    }
+
+    /// Stop filling paper slots as soon as an interactive request is waiting.
+    private func admitNext() {
         guard !waiting.isEmpty else { return }
-        let next = waiting.remove(at: waiting.firstIndex(where: \.priority) ?? waiting.startIndex)
-        activate(next.model)
-        next.continuation.resume()
+        let index = waiting.firstIndex(where: \.priority) ?? waiting.startIndex
+        let next = waiting[index]
+        if let active {
+            guard paperWorkerReady, !next.priority, active == next.model,
+                  inFlight < Self.paperSlots, releaseAfterUse == nil,
+                  !pressure.contains(.critical), workers[active]?.canReuse == true else { return }
+            inFlight += 1
+        } else {
+            activate(next.model)
+        }
+        waiting.remove(at: index).continuation.resume()
     }
 }
 

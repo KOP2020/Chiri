@@ -146,6 +146,25 @@ struct LocalInferenceTests {
         #expect(text == result)
     }
 
+    @Test(
+        "A warm selection worker can run two paper requests without mixing outputs",
+        .tags(.integration, .requiresLocalEnvironment), .timeLimit(.minutes(1))
+    )
+    func paperSlots() async throws {
+        let engine = LocalInference.shared
+        await engine.release()
+        _ = try await engine.translate("Sunlight.", target: "中文")
+        async let first = engine.translate("The Moon orbits Earth.", target: "中文", priority: false)
+        async let second = engine.translate("An apple is a fruit.", target: "中文", priority: false)
+        let (moon, apple) = try await (first, second)
+        #expect(moon.contains("月") && !moon.contains("苹果"))
+        #expect(apple.contains("苹果") && !apple.contains("月"))
+        let selection = try await engine.translate("The ocean.", target: "中文")
+        #expect(selection.contains("海"))
+        await engine.release(reason: .paperEnded)
+        #expect(await engine.status().translation == .unloaded)
+    }
+
     @MainActor
     @Test(
         "Memory pressure retains recent translations and releases OCR",

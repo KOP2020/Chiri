@@ -72,6 +72,8 @@ struct PaperPage {
     static func usable(_ text: String, area: CGFloat) -> Bool {
         guard !text.isEmpty, CGFloat(text.count) * 8000 > area else { return false }
         guard !text.contains("\u{fffd}"), !text.contains("(cid:"), !text.contains("\u{fffc}") else { return false }
+        // Some TeX PDFs extract a detached accent and a space inside a name.
+        if text.contains(/[´¨ˆˇ˜˙˚˘˝¸˛]\s+\p{L}/) { return false }
         // A small expression at the edge of a paragraph can fall below the layout detector's threshold.
         if text.range(of: #"\b[A-Za-z]\[[A-Za-z0-9+\- ]{1,12}\]|[∑∫≤≥≈±→↔]"#, options: .regularExpression) != nil {
             return false
@@ -86,6 +88,11 @@ struct PaperPage {
                 false
             }
         }
+    }
+
+    /// Only trust individual bibliography entries with a year and a complete ending in standard mode.
+    static func isCompleteReference(_ text: String) -> Bool {
+        text.count >= 40 && text.hasSuffix(".") && text.contains(/\b(?:18|19|20)\d{2}[a-z]?\b/)
     }
 
     static func png(_ image: CGImage) throws -> Data {
@@ -110,28 +117,45 @@ struct PaperPage {
         let math = regions.filter { $0.label == "inline_formula" }
         let ordered = Self.readingRegions(regions, bounds: bounds)
 
-        var blocks: [PaperBlock] = []
-        for (offset, region) in ordered.enumerated() {
+        // PDFKit selections stay on the parent task. Only immutable image crops go to OCR workers.
+        let slices = try ordered.map { region -> Slice in
             try Task.checkCancellation()
-            await progress(offset + 1, ordered.count)
             let kind = Self.kind(for: region.label)
             let padding: CGFloat = kind == .image ? 12 : 4
             let rect = region.rect.insetBy(dx: -padding, dy: -padding).integral.intersection(bounds)
             guard let crop = image.cropping(to: rect) else { throw PaperFailure.failedPage }
+            let hasFormula = math.contains { $0.rect.intersects(region.rect) }
+            let allowNative = fast || region.label == "reference_content"
+            if allowNative, !hasFormula, kind != .table, kind != .formula, kind != .image,
+               let text = selectedText(in: region.rect), Self.usable(text, area: rect.width * rect.height),
+               fast || Self.isCompleteReference(text) {
+                return Slice(kind: kind, crop: crop, text: text)
+            }
+            return Slice(kind: kind, crop: crop, text: nil)
+        }
+        let requests = slices.indices.filter { slices[$0].kind != .image && slices[$0].text == nil }
+        var recognized = slices.map(\.text)
+        let available = slices.count - requests.count
+        if !requests.isEmpty { await progress(available + 1, slices.count) }
+        try await PaperTranslator.process(requests, operation: { index in
+            let slice = slices[index]
+            return try await Self.recognize(slice.crop, kind: slice.kind, using: engine)
+        }) { index, text, done in
+            recognized[index] = text
+            if done < requests.count { await progress(available + done + 1, slices.count) }
+        }
+
+        var blocks: [PaperBlock] = []
+        for (offset, slice) in slices.enumerated() {
+            try Task.checkCancellation()
+            let kind = slice.kind
+            let crop = slice.crop
             if kind == .image {
                 let asset = try output.saveImage(Self.png(crop))
                 blocks.append(PaperBlock(page: number, kind: .image, asset: asset))
                 continue
             }
-
-            let hasFormula = math.contains { $0.rect.intersects(region.rect) }
-            let native = fast && !hasFormula && kind != .formula && kind != .table ? selectedText(in: region.rect) : nil
-            let raw: String
-            if let native, Self.usable(native, area: rect.width * rect.height) {
-                raw = native
-            } else {
-                raw = try await recognize(crop, kind: kind, using: engine)
-            }
+            guard let raw = recognized[offset] else { throw PaperFailure.failedPage }
             let cleaned = raw.trimmingCharacters(in: .whitespacesAndNewlines)
             if kind == .table {
                 let asset = try output.saveImage(Self.png(crop))
@@ -158,6 +182,12 @@ struct PaperPage {
     }
 
     // MARK: Private
+
+    private struct Slice: Sendable {
+        let kind: PaperBlock.Kind
+        let crop: CGImage
+        let text: String?
+    }
 
     private let page: PDFPage
     private let drawingTransform: CGAffineTransform
@@ -220,7 +250,7 @@ struct PaperPage {
 
     /// A large paragraph is split on blank rows. If the model still reaches its
     /// context limit, preserve the source crop instead of saving a partial result.
-    private func recognize(
+    private static func recognize(
         _ crop: CGImage,
         kind: PaperBlock.Kind,
         using engine: PaperTranslator

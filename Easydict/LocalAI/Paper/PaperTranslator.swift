@@ -31,6 +31,34 @@ struct PaperTranslator: Sendable {
         try await LocalInference.shared.translate($0, target: "中文", priority: false)
     }
 
+    /// Keep the GPU fed without enqueuing a whole document. Only the parent touches the output cache.
+    static func process<Input: Sendable>(
+        _ items: [Input],
+        operation: @escaping @Sendable (Input) async throws -> String,
+        consume: (Input, String, Int) async -> ()
+    ) async throws {
+        try Task.checkCancellation()
+        guard items.count > 1 else {
+            if let item = items.first { try await consume(item, operation(item), 1) }
+            return
+        }
+        try await withThrowingTaskGroup(of: (Int, String).self) { group in
+            var next = 0
+            var completed = 0
+            while completed < items.count {
+                try Task.checkCancellation()
+                while next < min(items.count, completed + LocalInference.paperSlots) {
+                    let index = next
+                    group.addTask { try await (index, operation(items[index])) }
+                    next += 1
+                }
+                guard let (index, result) = try await group.next() else { break }
+                completed += 1
+                await consume(items[index], result, completed)
+            }
+        }
+    }
+
     /// The caller supplies a dedicated output folder and keeps security-scoped URLs open until return.
     func run(
         pdf: URL,
@@ -71,26 +99,27 @@ struct PaperTranslator: Sendable {
                 }
                 let final = index + 1 == total
                 let paragraphs = markdown.paragraphs(blocks, last: final)
-                let count = paragraphs.filter(\.shouldTranslate).count
-                var current = 0
+                var seen = Set<String>()
+                let pending = paragraphs.compactMap { paragraph -> String? in
+                    guard paragraph.shouldTranslate, output.cachedTranslation(for: paragraph.text) == nil,
+                          seen.insert(paragraph.text).inserted else { return nil }
+                    return paragraph.text
+                }
+                let step = String(localized: "paper.translating", defaultValue: "Translating paragraphs")
+                func report(_ done: Int) async {
+                    guard done < pending.count else { return }
+                    await progress(Update(
+                        completed: index, total: total, message: "\(step) · \(done + 1)/\(pending.count)",
+                        pageFraction: 0.5 + 0.5 * Double(done) / Double(pending.count)
+                    ))
+                }
+                await report(0)
+                try await Self.process(pending, operation: { try await translateParagraph($0) }) { text, result, done in
+                    output.cache(translation: result, for: text)
+                    await report(done)
+                }
                 for paragraph in paragraphs {
-                    try Task.checkCancellation()
-                    var translation: String?
-                    if paragraph.shouldTranslate {
-                        current += 1
-                        let step = String(localized: "paper.translating", defaultValue: "Translating paragraphs")
-                        await progress(Update(
-                            completed: index, total: total, message: "\(step) · \(current)/\(count)",
-                            pageFraction: 0.5 + 0.5 * Double(current - 1) / Double(count)
-                        ))
-                        if let saved = output.cachedTranslation(for: paragraph.text) {
-                            translation = saved
-                        } else {
-                            let translated = try await translateParagraph(paragraph.text)
-                            output.cache(translation: translated, for: paragraph.text)
-                            translation = translated
-                        }
-                    }
+                    let translation = paragraph.shouldTranslate ? output.cachedTranslation(for: paragraph.text) : nil
                     markdown.append(paragraph, translation: translation)
                 }
                 try Task.checkCancellation()
