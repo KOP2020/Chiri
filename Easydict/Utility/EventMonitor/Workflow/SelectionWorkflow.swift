@@ -23,6 +23,7 @@ final class SelectionWorkflow {
     var onStartMonitoringKeyboard: (@MainActor () -> ())?
 
     func getSelectedTextSnapshot(
+        isShortcut: Bool = false,
         onStartMonitoringKeyboard: (@MainActor () -> ())? = nil,
         completion: @escaping (SelectedTextSnapshot?) -> ()
     ) {
@@ -46,50 +47,40 @@ final class SelectionWorkflow {
                 let text = try await systemUtility.getSelectedText(strategy: .accessibility)?.trim() ?? ""
                 let editable = systemUtility.isFocusedTextField()
                 isSelectedTextEditable = editable
-                let isBrowser = AppleScriptTask.isBrowserSupportingAppleScript(frontmostBundleID)
-                let preferAppleScript = MyConfiguration.shared.preferAppleScriptAPI
+                if !text.isEmpty, MyConfiguration.shared.autoSelectText {
+                    let startMonitoring = onStartMonitoringKeyboard ?? self.onStartMonitoringKeyboard
+                    await startMonitoring?()
+                }
+
+                if text.isEmpty, contextProvider?.useAccessibilityForFirstTime() == true,
+                   !AXIsProcessTrustedWithOptions([
+                       kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true,
+                   ] as CFDictionary) {
+                    completion(nil)
+                    return
+                }
+
+                if let frontmostApp, let request = BrowserSelectionRequest(
+                    bundleID: frontmostBundleID, pid: frontmostApp.processIdentifier,
+                    preferAppleScript: MyConfiguration.shared.preferAppleScriptAPI, isShortcut: isShortcut
+                ) {
+                    guard request.isCurrent else { completion(nil); return }
+                    let browserText = try? await AppleScriptTask.getSelectedTextFromBrowser(request)
+                    // A permission dialog can outlive the original selection. Never copy from another app.
+                    guard request.isCurrent else { completion(nil); return }
+                    if let selected = browserText?.trim(), !selected.isEmpty {
+                        completion(.init(text: selected, selectTextType: .appleScript, isEditable: editable))
+                        return
+                    }
+                }
 
                 if !text.isEmpty {
-                    if MyConfiguration.shared.autoSelectText {
-                        let startMonitoring = onStartMonitoringKeyboard ?? self.onStartMonitoringKeyboard
-                        await startMonitoring?()
-                    }
-                    if !isBrowser || !preferAppleScript {
-                        completion(
-                            .init(
-                                text: text,
-                                selectTextType: .accessibility,
-                                isEditable: editable
-                            )
-                        )
-                        return
-                    }
-                }
-
-                if contextProvider?.useAccessibilityForFirstTime() == true {
-                    if AXIsProcessTrustedWithOptions([
-                        kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true,
-                    ] as CFDictionary) == false {
-                        completion(nil)
-                        return
-                    }
-                }
-
-                if isBrowser {
-                    await getSelectedTextFromBrowser(
-                        bundleID: frontmostBundleID,
-                        accessibilityFallback: text,
-                        completion: completion
-                    )
-                    return
-                }
-
-                if text.isEmpty {
+                    completion(.init(text: text, selectTextType: .accessibility, isEditable: editable))
+                } else if AppleScriptTask.isBrowserSupportingAppleScript(frontmostBundleID) {
+                    tryForceGetSelectedText(completion)
+                } else {
                     handleForceGetSelectedTextOnAXError(axError: .success, completion: completion)
-                    return
                 }
-
-                completion(.init(text: text, selectTextType: .accessibility, isEditable: editable))
             } catch let error as NSError {
                 let axError = AXError(rawValue: Int32(error.code)) ?? .failure
                 handleForceGetSelectedTextOnAXError(axError: axError, completion: completion)
@@ -115,39 +106,6 @@ final class SelectionWorkflow {
 
     private func updateEndPoint() {
         EventMonitor.shared.endPoint = NSEvent.mouseLocation
-    }
-
-    private func getSelectedTextFromBrowser(
-        bundleID: String,
-        accessibilityFallback: String,
-        completion: @escaping (SelectedTextSnapshot?) -> ()
-    ) async {
-        do {
-            let selectedText = try await AppleScriptTask.getSelectedTextFromBrowser(bundleID)
-            let trimmed = selectedText?.trim() ?? ""
-            if !trimmed.isEmpty {
-                let isEditable = systemUtility?.isFocusedTextField() ?? false
-                isSelectedTextEditable = isEditable
-                completion(.init(text: trimmed, selectTextType: .appleScript, isEditable: isEditable))
-                return
-            }
-            logInfo("AppleScript get selected text is empty, try to use force get selected text for browser")
-            tryForceGetSelectedText(completion)
-        } catch {
-            logError("Browser selection failed (\((error as NSError).code))")
-            if !accessibilityFallback.isEmpty {
-                logInfo("Using the Accessibility selection")
-                let isEditable = systemUtility?.isFocusedTextField() ?? false
-                isSelectedTextEditable = isEditable
-                completion(.init(
-                    text: accessibilityFallback,
-                    selectTextType: .accessibility,
-                    isEditable: isEditable
-                ))
-                return
-            }
-            tryForceGetSelectedText(completion)
-        }
     }
 
     private func handleForceGetSelectedTextOnAXError(

@@ -6,7 +6,7 @@
 //  Copyright © 2024 izual. All rights reserved.
 //
 
-import Foundation
+import AppKit
 
 extension AppleScriptTask {
     // MARK: Internal
@@ -21,8 +21,16 @@ extension AppleScriptTask {
         browsersSupportingAppleScript.contains(bundleID)
     }
 
-    static func getSelectedTextFromBrowser(_ bundleID: String) async throws -> String? {
-        try await executeBrowserAction(.getSelectedText, bundleID: bundleID)
+    /// Keep a user's decision outside the script queue and its short execution deadline.
+    static func getSelectedTextFromBrowser(_ request: BrowserSelectionRequest) async throws -> String? {
+        let allowed = await Task.detached(priority: .userInitiated) {
+            let target = NSAppleEventDescriptor(bundleIdentifier: request.bundleID)
+            return AEDeterminePermissionToAutomateTarget(
+                target.aeDesc, typeWildCard, typeWildCard, request.askUserIfNeeded
+            ) == noErr
+        }.value
+        guard allowed, !Task.isCancelled, request.isCurrent else { return nil }
+        return try await executeBrowserAction(.getSelectedText, bundleID: request.bundleID)
     }
 
     static func insertTextInBrowser(_ text: String, bundleID: String) async throws -> Bool {
@@ -221,5 +229,29 @@ extension AppleScriptTask {
             }
         }
         return escaped
+    }
+}
+
+// MARK: - BrowserSelectionRequest
+
+/// Passive selection may use existing access but must never prompt for Automation.
+struct BrowserSelectionRequest: Sendable {
+    // MARK: Lifecycle
+
+    init?(bundleID: String, pid: pid_t, preferAppleScript: Bool, isShortcut: Bool) {
+        guard preferAppleScript, AppleScriptTask.isBrowserSupportingAppleScript(bundleID) else { return nil }
+        self.bundleID = bundleID
+        self.pid = pid
+        self.askUserIfNeeded = isShortcut
+    }
+
+    // MARK: Internal
+
+    let bundleID: String
+    let pid: pid_t
+    let askUserIfNeeded: Bool
+
+    var isCurrent: Bool {
+        NSWorkspace.shared.frontmostApplication?.processIdentifier == pid
     }
 }

@@ -44,12 +44,14 @@ final class QuerySelection {
         let type = MyConfiguration.shared.shortcutSelectTranslateWindowType
         let request = UUID()
         latestRequest = request
+        let sourcePID = NSWorkspace.shared.frontmostApplication?.processIdentifier
         let location = captureLocation(for: type)
         monitor.actionType = .shortcutQuery
         monitor.getSelectedTextWithCompletion { [weak self] text in
             Task { @MainActor [weak self] in
                 let rect = await location?.value
-                guard self?.latestRequest == request else { return }
+                guard self?.latestRequest == request,
+                      NSWorkspace.shared.frontmostApplication?.processIdentifier == sourcePID else { return }
                 self?.onQuery?(type, text, .shortcutQuery, rect)
             }
         }

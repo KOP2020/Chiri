@@ -77,7 +77,7 @@ final class EventMonitor {
     /// - Important: Completion is not guaranteed to be called on main thread.
     func getSelectedTextWithCompletion(_ completion: @escaping (String?) -> ()) {
         invalidateAutoSelection()
-        selectionWorkflow.getSelectedTextSnapshot { [weak self] snapshot in
+        selectionWorkflow.getSelectedTextSnapshot(isShortcut: true) { [weak self] snapshot in
             guard let self else {
                 completion(snapshot?.text)
                 return

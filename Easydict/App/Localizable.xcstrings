@@ -43206,85 +43206,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwendet im Browser bevorzugt die AppleScript-API, um ausgewählten Text genauer und zuverlässiger abzurufen und zu ersetzen."
+            "value" : "AppleScript zum Lesen und Ersetzen von Text in Safari, Chrome und Edge verwenden. macOS kann um Erlaubnis bitten, den Browser zu steuern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In browsers, prioritize AppleScript API for text selection and replacement. Enabling this option improves accuracy and success rate."
+            "value" : "Use AppleScript to read selections and replace text in Safari, Chrome and Edge. macOS may ask for permission to control the browser."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En navegadores, priorizar la API de AppleScript para la selección y reemplazo de texto. Habilitar esta opción mejora la precisión y la tasa de éxito."
+            "value" : "Usa AppleScript para leer la selección y reemplazar texto en Safari, Chrome y Edge. macOS puede pedir permiso para controlar el navegador."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dans les navigateurs, utilise en priorité l’API AppleScript pour récupérer et remplacer le texte sélectionné avec plus de précision et de fiabilité."
+            "value" : "Utiliser AppleScript pour lire la sélection et remplacer du texte dans Safari, Chrome et Edge. macOS peut demander l’autorisation de contrôler le navigateur."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nei browser dà priorità all’API AppleScript per acquisire e sostituire il testo selezionato in modo più preciso e affidabile."
+            "value" : "Usa AppleScript per leggere la selezione e sostituire il testo in Safari, Chrome ed Edge. macOS può chiedere il permesso di controllare il browser."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ブラウザでは、テキストの選択と置換に AppleScript API を優先します。このオプションを有効にすると精度と成功率が向上します。"
+            "value" : "Safari、Chrome、Edge で選択したテキストの取得と置換に AppleScript を使用します。macOS からブラウザの制御を許可するよう求められることがあります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "브라우저에서 텍스트를 가져오거나 대치할 때 AppleScript API를 우선 사용하여 정확도와 성공률을 높입니다."
+            "value" : "Safari, Chrome, Edge에서 선택한 텍스트를 읽고 바꿀 때 AppleScript를 사용합니다. macOS에서 브라우저 제어 권한을 요청할 수 있습니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nos navegadores, prioriza a API AppleScript para capturar e substituir o texto selecionado com mais precisão e confiabilidade."
+            "value" : "Usar AppleScript para ler a seleção e substituir texto no Safari, Chrome e Edge. O macOS pode pedir permissão para controlar o navegador."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В браузерах сначала используется API AppleScript. Это повышает точность и надёжность получения и замены выделенного текста."
+            "value" : "Использовать AppleScript для чтения выделенного текста и замены текста в Safari, Chrome и Edge. macOS может запросить разрешение на управление браузером."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V prehliadačoch uprednostniť používanie AppleScript API pre výber a nahradenie textu. Povolenie tejto možnosti zlepšuje presnosť a úspešnosť."
+            "value" : "Použiť AppleScript na čítanie výberu a nahrádzanie textu v Safari, Chrome a Edge. macOS môže požiadať o povolenie ovládať prehliadač."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarayıcılarda seçili metni alırken ve değiştirirken AppleScript API’sine öncelik verir. Böylece seçili metin daha doğru ve güvenilir bir şekilde alınır."
+            "value" : "Safari, Chrome ve Edge’de seçili metni okumak ve metni değiştirmek için AppleScript kullanılır. macOS tarayıcıyı denetlemek için izin isteyebilir."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "براؤزرز میں متن منتخب کرنے اور بدلنے کے لیے AppleScript API کو ترجیح دیں۔ اس اختیار سے درستگی اور کامیابی کی شرح بہتر ہوتی ہے۔"
+            "value" : "Safari، Chrome اور Edge میں منتخب متن پڑھنے اور متن بدلنے کے لیے AppleScript استعمال کریں۔ macOS براؤزر کو کنٹرول کرنے کی اجازت مانگ سکتا ہے۔"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在浏览器中，优先使用 AppleScript API 进行取词和文本替换。开启该选项，可提升取词的准确性和成功率。"
+            "value" : "在 Safari、Chrome 和 Edge 中使用 AppleScript 取词和替换文本。开启后，macOS 可能会请求控制浏览器的权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在瀏覽器中，優先使用 AppleScript API 進行取詞和文本替換。開啟該選項，可提升取詞的準確性和成功率。"
+            "value" : "在 Safari、Chrome 和 Edge 中使用 AppleScript 取詞和取代文字。開啟後，macOS 可能會要求控制瀏覽器的權限。"
           }
         }
       }
