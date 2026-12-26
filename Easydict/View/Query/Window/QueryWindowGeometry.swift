@@ -59,18 +59,19 @@ enum QueryWindowGeometry {
 struct SelectionPlacement {
     // MARK: Lifecycle
 
-    init(selection: CGRect, windowWidth: CGFloat, visible: CGRect) {
+    init(selection: CGRect, windowWidth: CGFloat, visible: CGRect, inputHeight: CGFloat) {
         let gap: CGFloat = 10
         let below = max(0, selection.minY - gap - visible.minY)
         let above = max(0, visible.maxY - selection.maxY - gap)
-        // Reserve space for the input and a short translation before results arrive.
-        let preferred = min(320, visible.height * 0.4)
+        // Allow for the language bar and the first lines of translation when choosing a side.
+        let minimum = min(visible.height * 0.6, max(240, inputHeight + 140))
+        let preferred = max(minimum, min(320, visible.height * 0.4))
         let width = min(windowWidth, visible.width)
         let x = min(max(selection.minX, visible.minX), visible.maxX - width)
-        if below >= preferred || (above < preferred && below >= above && below >= 240) {
+        if below >= preferred || (above < preferred && below >= above && below >= minimum) {
             self.region = CGRect(x: x, y: visible.minY, width: width, height: below)
             self.growsUp = false
-        } else if above >= preferred || (above > below && above >= 240) {
+        } else if above >= preferred || (above > below && above >= minimum) {
             self.region = CGRect(x: x, y: visible.maxY - above, width: width, height: above)
             self.growsUp = true
         } else if selection.maxX + gap + width <= visible.maxX || selection.minX - gap - width >= visible.minX {
@@ -91,6 +92,11 @@ struct SelectionPlacement {
 
     let region: CGRect
     let growsUp: Bool
+
+    /// Use the stable space around the selection, not the panel height that changes with every result.
+    func inputHeightLimit(maximumWindowHeight: CGFloat) -> CGFloat {
+        floor(min(region.height, maximumWindowHeight) / 3)
+    }
 
     func frame(height: CGFloat, in visible: CGRect) -> CGRect {
         let fittedHeight = min(height, region.height, visible.height)

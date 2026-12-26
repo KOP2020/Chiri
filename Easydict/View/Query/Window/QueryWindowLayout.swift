@@ -65,6 +65,9 @@ final class QueryWindowLayout {
         dirty = false
         let growth = pendingGrowth
         pendingGrowth = .none
+        table.inputHeightLimit = window.selectionPlacement?.inputHeightLimit(
+            maximumWindowHeight: metrics.maximum(on: window.screen).height
+        )
         table.layoutSubtreeIfNeeded()
         table.updateHeights()
         let measured = table.measuredHeight

@@ -54,6 +54,10 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
     let language: LanguageBarView
     var onResize: ((ResultGrowth) -> ())?
 
+    var inputHeightLimit: CGFloat?
+
+    var sourceHeight: CGFloat { hasInput ? inputHeight : 0 }
+
     var measuredHeight: CGFloat {
         entries.reduce(0) { $0 + height(of: $1) + table.intercellSpacing.height }
     }
@@ -189,7 +193,8 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
         switch entry {
         case .input:
             let minimum = QueryWindowMetrics.shared.inputViewMinHeight(windowType) + QueryInputView.toolbarHeight
-            return inputHeight.isFinite ? max(inputHeight, minimum) : minimum
+            let height = min(inputHeight, inputHeightLimit ?? inputHeight)
+            return height.isFinite ? max(height, minimum) : minimum
         case .language: return 35
         case let .result(row):
             return row.isExpanded ? max(row.height, ResultCardView.headerHeight) : ResultCardView.headerHeight

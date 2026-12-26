@@ -87,7 +87,10 @@ final class QueryWindowPlacement {
         let frame = window.frame
         let proposed: CGRect
         if let selection {
-            let placement = SelectionPlacement(selection: selection, windowWidth: frame.width, visible: visibleFrame)
+            let placement = SelectionPlacement(
+                selection: selection, windowWidth: frame.width, visible: visibleFrame,
+                inputHeight: window.controller.table.sourceHeight
+            )
             window.selectionPlacement = placement
             proposed = placement.frame(height: frame.height, in: visibleFrame)
         } else {

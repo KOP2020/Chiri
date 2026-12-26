@@ -50,7 +50,7 @@ struct SelectionPlacementTests {
     @Test("Short and streamed results stay on the same side of the selection", arguments: [120, 650])
     func streamedContent(bottom: Int) {
         let source = CGRect(x: 100, y: bottom, width: 290, height: 35)
-        let placement = SelectionPlacement(selection: source, windowWidth: 380, visible: visible)
+        let placement = SelectionPlacement(selection: source, windowWidth: 380, visible: visible, inputHeight: 97)
         for height: CGFloat in [180, 260, 550, 1200, 300] {
             let frame = placement.frame(height: height, in: visible)
             #expect(visible.contains(frame))
@@ -67,7 +67,7 @@ struct SelectionPlacementTests {
     @Test("Prefer below when both fit and clamp at the right edge")
     func rightEdge() {
         let source = CGRect(x: 1150, y: 445, width: 60, height: 20)
-        let placement = SelectionPlacement(selection: source, windowWidth: 380, visible: visible)
+        let placement = SelectionPlacement(selection: source, windowWidth: 380, visible: visible, inputHeight: 97)
         let frame = placement.frame(height: 340, in: visible)
         #expect(frame.maxX == visible.maxX)
         #expect(frame.maxY == source.minY - 10)
@@ -76,11 +76,34 @@ struct SelectionPlacementTests {
     @Test("A tall selection leaves room to the side", arguments: [100, 840])
     func sidePlacement(left: Int) {
         let source = CGRect(x: left, y: 100, width: 315, height: 680)
-        let placement = SelectionPlacement(selection: source, windowWidth: 380, visible: visible)
+        let placement = SelectionPlacement(selection: source, windowWidth: 380, visible: visible, inputHeight: 97)
         let frame = placement.frame(height: 830, in: visible)
         #expect(visible.contains(frame))
         #expect(!source.intersects(frame))
         #expect(frame.height >= 500)
+    }
+
+    @Test("Long selections move beside the text when a short query would fit above it")
+    func roomForParagraph() {
+        let source = CGRect(x: 260, y: 280, width: 200, height: 270)
+        let short = SelectionPlacement(selection: source, windowWidth: 380, visible: visible, inputHeight: 97)
+        let long = SelectionPlacement(selection: source, windowWidth: 380, visible: visible, inputHeight: 350)
+        #expect(short.frame(height: 280, in: visible).minY == source.maxY + 10)
+        let frame = long.frame(height: 640, in: visible)
+        #expect(frame.minX == source.maxX + 10)
+        #expect(frame.height > short.region.height)
+        #expect(visible.contains(frame))
+        #expect(long.inputHeightLimit(maximumWindowHeight: 360) <= 120)
+    }
+
+    @Test("A wide selection leaves the first translation visible in a shallow panel")
+    func limitedHeight() {
+        let source = CGRect(x: 100, y: 280, width: 1000, height: 270)
+        let placement = SelectionPlacement(selection: source, windowWidth: 380, visible: visible, inputHeight: 350)
+        let frame = placement.frame(height: 700, in: visible)
+        #expect(!source.intersects(frame))
+        #expect(frame.height == 290)
+        #expect(placement.inputHeightLimit(maximumWindowHeight: 700) <= frame.height / 3)
     }
 
     // MARK: Private
