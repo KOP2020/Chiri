@@ -52,7 +52,13 @@ final class QueryWindow: NSPanel, NSWindowDelegate {
     let windowType: QueryWindowType
     let controller: QueryViewController
     let titleBar: QueryTitleBar
-    var resultGrowthAnchor: CGPoint?
+    var selectionPlacement: SelectionPlacement?
+
+    var resultGrowthAnchor: CGPoint? {
+        didSet {
+            if resultGrowthAnchor == nil { selectionPlacement = nil }
+        }
+    }
 
     var isPinned = false {
         didSet {
@@ -79,12 +85,19 @@ final class QueryWindow: NSPanel, NSWindowDelegate {
         controller.session.dismissLocalQuery()
     }
 
+    func windowWillStartLiveResize(_ notification: Notification) {
+        if selectionPlacement != nil { resultGrowthAnchor = nil }
+    }
+
     func windowDidResize(_ notification: Notification) {
         QueryWindowMetrics.shared.save(self)
         controller.windowDidResize()
     }
 
     func windowDidMove(_ notification: Notification) {
+        if selectionPlacement != nil, NSApp.currentEvent?.type == .leftMouseDragged {
+            resultGrowthAnchor = nil
+        }
         QueryWindowMetrics.shared.save(self)
     }
 

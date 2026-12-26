@@ -1,4 +1,4 @@
-# Building Chiri / 构建啾译
+# Building Chiri / 构建 Chiri
 
 Chiri runs local translation on Apple silicon. The desktop client builds on [Easydict](https://github.com/tisfeng/Easydict). The app runs on macOS 14 or later. These commands were tested on an M4 Mac with Xcode 27.3. Run them from the checkout root. Use a full Xcode installation with its first-launch components, plus CMake and Ninja or `uv`.
 
@@ -10,7 +10,7 @@ Chiri runs local translation on Apple silicon. The desktop client builds on [Eas
 BuildTools/LocalAI/package.sh
 ```
 
-The script builds the workers, resolves the versions from `Package.resolved`, builds the Release app, signs it locally and verifies the disk image. The result is `build/distribution/啾译 Chiri - Apple Silicon.dmg`. To keep an earlier image, supply a derived data directory and a new output directory.
+The script builds the workers, resolves the versions from `Package.resolved`, builds the Release app, signs it locally and verifies the disk image. The result is `build/distribution/Chiri - Apple Silicon.dmg`. To keep an earlier image, supply a derived data directory and a new output directory.
 
 ```sh
 BuildTools/LocalAI/package.sh build/release build/distribution-next

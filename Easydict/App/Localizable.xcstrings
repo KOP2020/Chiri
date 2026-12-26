@@ -6597,13 +6597,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾译"
+            "value" : "Chiri"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾譯"
+            "value" : "Chiri"
           }
         }
       }
@@ -6679,13 +6679,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾译 🍃"
+            "value" : "Chiri 🍃"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾譯 🍃"
+            "value" : "Chiri 🍃"
           }
         }
       }
@@ -8440,6 +8440,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "螢幕右側"
+          }
+        }
+      }
+    },
+    "fixed_window_position_selection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei der Textauswahl"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Near selected text"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Junto al texto seleccionado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Près du texte sélectionné"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vicino al testo selezionato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したテキストの近く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 텍스트 근처"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perto do texto selecionado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядом с выделенным текстом"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pri vybranom texte"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçili metnin yanında"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منتخب متن کے قریب"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "靠近选区"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "靠近選取範圍"
           }
         }
       }
@@ -12312,13 +12400,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模型空闲后会自动卸载。内存紧张时，啾译可能会提前释放模型。"
+            "value" : "模型空闲后会自动卸载。内存紧张时，Chiri 可能会提前释放模型。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模型閒置後會自動卸載。記憶體不足時，啾譯可能會提早釋放模型。"
+            "value" : "模型閒置後會自動卸載。記憶體不足時，Chiri 可能會提早釋放模型。"
           }
         }
       }
@@ -15945,13 +16033,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关于啾译"
+            "value" : "关于 Chiri"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "關於啾譯"
+            "value" : "關於 Chiri"
           }
         }
       }
@@ -22851,13 +22939,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "检测到当前未设置输入翻译快捷键或划词翻译快捷键！\n\n请先设置快捷键确保可以触发啾译再隐藏菜单栏图标。"
+            "value" : "检测到当前未设置输入翻译快捷键或划词翻译快捷键！\n\n请先设置快捷键确保可以触发 Chiri 再隐藏菜单栏图标。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在偵測到未設定輸入翻譯快速鍵或選取翻譯快速鍵！\n\n請設定快速鍵以確保您可以前往啾譯並隱藏選單列圖示。"
+            "value" : "現在偵測到未設定輸入翻譯快速鍵或選取翻譯快速鍵！\n\n請設定快速鍵以確保您可以前往 Chiri 並隱藏選單列圖示。"
           }
         }
       }
@@ -23205,13 +23293,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请前往 \"系统设置-隐私和安全-录屏与系统录音\" 页面，为啾译启用权限。"
+            "value" : "请前往 \"系统设置-隐私和安全-录屏与系统录音\" 页面，为 Chiri 启用权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請前往系統設定 - 隱私權與安全性 - 螢幕錄製與系統音訊頁面，為啾譯啟用權限。"
+            "value" : "請前往系統設定 - 隱私權與安全性 - 螢幕錄製與系統音訊頁面，為 Chiri 啟用權限。"
           }
         }
       }
@@ -23557,13 +23645,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法隔离键盘输入。请勿打字；拖动鼠标截图，或右键取消。请在系统设置中检查啾译的辅助功能权限。"
+            "value" : "无法隔离键盘输入。请勿打字；拖动鼠标截图，或右键取消。请在系统设置中检查 Chiri 的辅助功能权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法隔離鍵盤輸入。請勿打字；拖動滑鼠截圖，或右鍵取消。請在系統設定中檢查啾譯的輔助使用權限。"
+            "value" : "無法隔離鍵盤輸入。請勿打字；拖動滑鼠截圖，或右鍵取消。請在系統設定中檢查 Chiri 的輔助使用權限。"
           }
         }
       }
@@ -38350,13 +38438,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用 {Word} 等啾译变量组合每个 Anki 字段"
+            "value" : "使用 {Word} 等 Chiri 变量组合每个 Anki 字段"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用 {Word} 等啾譯變數組合每個 Anki 欄位"
+            "value" : "使用 {Word} 等 Chiri 變數組合每個 Anki 欄位"
           }
         }
       }
@@ -38438,13 +38526,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "插入啾译变量"
+            "value" : "插入 Chiri 变量"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "插入啾譯變數"
+            "value" : "插入 Chiri 變數"
           }
         }
       }
@@ -39054,13 +39142,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾译变量"
+            "value" : "Chiri 变量"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾譯變數"
+            "value" : "Chiri 變數"
           }
         }
       }

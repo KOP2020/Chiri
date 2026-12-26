@@ -90,7 +90,7 @@ struct DiagnosticSettings: Encodable {
         // MARK: Private
 
         private static let positions: [WindowPosition: String] = [
-            .right: "right", .mouse: "mouse", .former: "former", .center: "center",
+            .right: "right", .mouse: "mouse", .former: "former", .center: "center", .selection: "selection",
         ]
         private static let types: [QueryWindowType: String] = [
             .fixed: "fixed", .mini: "mini", .main: "main", .none: "none",

@@ -1,6 +1,6 @@
 <img align="right" width="98" alt="" src="Easydict/App/Icons/Chiri.icon/Assets/Chiri.png">
 
-# Chiri · 啾译
+# Chiri
 
 An open-source macOS translation app powered by local models.
 
@@ -24,6 +24,8 @@ Chiri requires an Apple silicon Mac running macOS 14 or later. Drag Chiri to App
 | Type or paste text | ⌥A |
 | Translate a screenshot | ⌥S |
 | Translate a paper | Open **Translate PDF** from the menu bar and drop in a PDF |
+
+By default, the translation opens next to the selected text, even if you move the pointer before pressing Control.
 
 Translating selections in other apps requires Accessibility access. Screenshots require Screen Recording access. You can translate typed text and PDFs without either permission. The app is ad hoc signed and has not been notarized by Apple.
 

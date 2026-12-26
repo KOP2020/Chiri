@@ -77,7 +77,7 @@ final class QueryWindowLayout {
             return
         }
         limit(window, from: min(old.height, frame.height), to: max(old.height, frame.height))
-        let animate = animated && window.isVisible && !window.inLiveResize
+        let animate = animated && window.occlusionState.contains(.visible) && !window.inLiveResize
             && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         lastWidth = table.contentSize.width
         if window.resultGrowthAnchor != nil {
@@ -122,6 +122,12 @@ final class QueryWindowLayout {
         let maximum = metrics.maximum(on: screen).height
         let insets = table.contentInsets
         var height = min(max(contentHeight, metrics.minimum.height) + insets.top + insets.bottom + titleHeight, maximum)
+        if let placement = window.selectionPlacement {
+            // Stage Manager can shift a panel horizontally when it first appears.
+            var frame = placement.frame(height: height, in: visible)
+            frame.origin.x = window.frame.minX
+            return QueryWindowGeometry.fitting(frame, in: visible)
+        }
         var top = QueryWindowGeometry.topLeft(window.frame)
         if let anchor = window.resultGrowthAnchor,
            abs(top.x - anchor.x) > 0.5 || abs(top.y - anchor.y) > 0.5 {

@@ -10,7 +10,7 @@ mkdir -p "$derived" "$output"
 derived="$(cd "$derived" && pwd)"
 output="$(cd "$output" && pwd)"
 name="Chiri"
-disk="$output/啾译 Chiri - Apple Silicon.dmg"
+disk="$output/Chiri - Apple Silicon.dmg"
 if [[ -e "$disk" ]]; then
     echo "An image already exists at $disk. Choose another output folder." >&2
     exit 1

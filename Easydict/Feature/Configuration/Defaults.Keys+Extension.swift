@@ -92,11 +92,11 @@ extension Defaults.Keys {
     static let hideMenuBarIcon = Key<Bool>("EZConfiguration_kHideMenuBarIconKey", default: false)
     static let fixedWindowPosition = Key<WindowPosition>(
         "EZConfiguration_kShowFixedWindowPositionKey",
-        default: .right
+        default: .selection
     )
     static let miniWindowPosition = Key<WindowPosition>(
         "EZConfiguration_kShowMiniWindowPositionKey",
-        default: .mouse
+        default: .selection
     )
     static let mouseSelectTranslateWindowType = Key<QueryWindowType>(
         "EZConfiguration_kMouseSelectTranslateWindowTypeKey",

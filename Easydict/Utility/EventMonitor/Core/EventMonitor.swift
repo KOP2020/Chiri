@@ -60,6 +60,7 @@ final class EventMonitor {
     var frontmostApplication: NSRunningApplication?
     var startPoint: CGPoint = .zero
     var endPoint: CGPoint = .zero
+    private(set) var selectionRelease: SelectionRelease?
 
     var isSelectedTextEditable: Bool = false
 
@@ -135,6 +136,7 @@ final class EventMonitor {
             .keyUp,
             .flagsChanged,
             .leftMouseDragged,
+            .scrollWheel,
         ]
 
         eventMonitorEngine.monitor(type: .both, mask: eventMask) { [weak self] event, scope in
@@ -273,17 +275,33 @@ extension EventMonitor {
             }
         }
 
+        if event.type == .scrollWheel {
+            selectionRelease = nil
+            return
+        }
         popButtonController.trackCopyShortcut(event)
 
         frontmostApplication = appContextProvider.frontmostApplication
-        let mouseLocation = NSEvent.mouseLocation
+        let mouseLocation: CGPoint
+        if event.type == .leftMouseDown || event.type == .leftMouseUp {
+            mouseLocation = event.window?.convertPoint(toScreen: event.locationInWindow) ?? event.locationInWindow
+        } else {
+            mouseLocation = NSEvent.mouseLocation
+        }
 
         switch event.type {
         case .leftMouseUp:
             defer { dragStartWindowOwnerPID = nil }
             onPointerLocation?(mouseLocation)
             endPoint = mouseLocation
-            if triggerEvaluator.checkIfLeftMouseDragged() {
+            // Capture the release before the shortcut or simulated copy updates endPoint.
+            let dragged = triggerEvaluator.checkIfLeftMouseDragged()
+            if let pid = frontmostApplication?.processIdentifier,
+               dragged || event.clickCount >= 2 || event.modifierFlags.contains(.shift)
+               || hypot(mouseLocation.x - startPoint.x, mouseLocation.y - startPoint.y) > 3 {
+                selectionRelease = SelectionRelease(point: mouseLocation, pid: pid, time: event.timestamp)
+            }
+            if dragged {
                 // System overlays can receive the drag without becoming the AX selection target.
                 if let dragStartWindowOwnerPID,
                    dragStartWindowOwnerPID != frontmostApplication?.processIdentifier {
@@ -298,6 +316,7 @@ extension EventMonitor {
                 }
             }
         case .leftMouseDown:
+            selectionRelease = nil
             invalidateAutoSelection()
             selectionEventScope = scope
             dragStartWindowOwnerPID = scope == .global && isAutoSelectTextMonitoringEnabled
@@ -309,6 +328,7 @@ extension EventMonitor {
             triggerEvaluator.updateRecordedEvents(event)
             endPoint = mouseLocation
         case .rightMouseDown:
+            selectionRelease = nil
             invalidateAutoSelection()
             selectionEventScope = nil
             onPointerLocation?(mouseLocation)
@@ -317,6 +337,7 @@ extension EventMonitor {
 //            log("keyCode: \(event.keyCode)")
 
             onPointerLocation?(mouseLocation)
+            selectionRelease = nil
             // Cmd+A only requests a selection change in the frontmost app.
             // Handle it before the generic key-down dismissal path and read
             // the selection later.

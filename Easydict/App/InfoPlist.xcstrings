@@ -80,13 +80,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾译"
+            "value" : "Chiri"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾譯"
+            "value" : "Chiri"
           }
         }
       }
@@ -260,13 +260,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾译需要权限来执行 AppleScript。"
+            "value" : "Chiri 需要权限来执行 AppleScript。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啾譯需要權限來執行 AppleScript。"
+            "value" : "Chiri 需要權限來執行 AppleScript。"
           }
         }
       }

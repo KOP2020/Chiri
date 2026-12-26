@@ -20,8 +20,8 @@ final class QueryWindowManager {
             guard let self else { return }
             for window in windows.values { dismissIfUnpinned(window) }
         }
-        selection.onQuery = { [weak self] type, text, action in
-            self?.showFloating(type, queryText: text, actionType: action)
+        selection.onQuery = { [weak self] type, text, action, rect in
+            self?.showFloating(type, queryText: text, actionType: action, selectionRect: rect)
         }
         selection.start()
         // A Space switch can activate another app without passing through the mouse monitor.
@@ -96,7 +96,7 @@ final class QueryWindowManager {
 
     func showFloating(
         _ type: QueryWindowType, queryText text: String?, autoQuery: Bool? = nil, actionType action: ActionType,
-        atTopLeftOf sourceScreen: NSScreen? = nil
+        atTopLeftOf sourceScreen: NSScreen? = nil, selectionRect: CGRect? = nil
     ) {
         guard let window = window(with: type) else { return }
         let location: CGPoint
@@ -127,15 +127,20 @@ final class QueryWindowManager {
             focus(window)
         } else {
             controller.reset()
-            let followsMouse = isSelection && !query.isEmpty && placement.followsMouse(type)
-            if followsMouse, let screen = QueryWindowGeometry.mouseScreen {
-                placement.use(screen)
+            let selected = isSelection && !query.isEmpty
+            let nearText = selected && placement.position(for: type) == .selection
+            let followsMouse = selected && placement.followsMouse(type)
+            let rect = nearText ? selectionRect : nil
+            let anchor = rect.flatMap { QueryWindowGeometry.screen(for: $0) }
+            if nearText || followsMouse {
+                if let screen = anchor ?? QueryWindowGeometry.mouseScreen { placement.use(screen) }
                 controller.updateQueryTextAndParagraphStyle(query, actionType: action)
+                present(window, at: location, allowingGrowth: true, selection: rect)
             } else {
                 controller.session.model.actionType = action
+                present(window, at: location, allowingGrowth: false)
+                controller.updateQueryTextAndParagraphStyle(query, actionType: action)
             }
-            present(window, at: location, allowingGrowth: followsMouse)
-            if !followsMouse { controller.updateQueryTextAndParagraphStyle(query, actionType: action) }
         }
         if autoQuery ?? config.autoQuerySelectedText {
             controller.startQueryText(query, actionType: action)
@@ -277,12 +282,14 @@ final class QueryWindowManager {
         )
     }
 
-    private func present(_ window: QueryWindow, at top: CGPoint, allowingGrowth: Bool) {
+    private func present(
+        _ window: QueryWindow, at top: CGPoint, allowingGrowth: Bool, selection rect: CGRect? = nil
+    ) {
         selection.dismissIcon()
         rememberApplication()
         guard !Screenshot.shared.isTakingScreenshot else { return }
         settingsWindow?.close()
-        placement.place(window, at: top, allowingGrowth: allowingGrowth)
+        placement.place(window, at: top, allowingGrowth: allowingGrowth, selection: rect)
         window.level = .modalPanel
         if let main = windows[.main], main !== window {
             main.controller.cancelAutoQuery()

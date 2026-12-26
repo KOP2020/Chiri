@@ -24,12 +24,13 @@ final class QueryWindowPlacement {
         visibleFrame = display.visibleFrame
     }
 
+    func position(for type: QueryWindowType) -> WindowPosition {
+        type == .fixed ? config.fixedWindowPosition : config.miniWindowPosition
+    }
+
     func followsMouse(_ type: QueryWindowType) -> Bool {
-        switch type {
-        case .fixed: config.fixedWindowPosition == .mouse
-        case .mini: config.miniWindowPosition == .mouse
-        default: false
-        }
+        let position = position(for: type)
+        return position == .mouse || (position == .selection && type == .mini)
     }
 
     func selectionIconOrigin(_ size: CGSize) -> CGPoint {
@@ -47,10 +48,11 @@ final class QueryWindowPlacement {
     func topLeft(for window: QueryWindow, avoidingSelectionIcon: Bool) -> CGPoint {
         let type = window.windowType
         guard type == .fixed || type == .mini else { return CGPoint(x: 100, y: 500) }
-        let position = type == .fixed ? config.fixedWindowPosition : config.miniWindowPosition
+        let position = position(for: type)
         visibleFrame = screen?.visibleFrame ?? visibleFrame
         switch position {
-        case .right:
+        case .right, .selection:
+            if followsMouse(type) { return NSEvent.mouseLocation }
             return CGPoint(x: visibleFrame.maxX - window.frame.width, y: visibleFrame.maxY)
         case .center:
             return CGPoint(
@@ -81,11 +83,18 @@ final class QueryWindowPlacement {
         }
     }
 
-    func place(_ window: QueryWindow, at top: CGPoint, allowingGrowth: Bool) {
+    func place(_ window: QueryWindow, at top: CGPoint, allowingGrowth: Bool, selection: CGRect?) {
         let frame = window.frame
-        let bottom = CGPoint(x: top.x, y: top.y - frame.height)
-        let proposed = CGRect(origin: bottom, size: frame.size)
-        window.setFrame(QueryWindowGeometry.fitting(proposed, in: visibleFrame), display: true)
+        let proposed: CGRect
+        if let selection {
+            let placement = SelectionPlacement(selection: selection, windowWidth: frame.width, visible: visibleFrame)
+            window.selectionPlacement = placement
+            proposed = placement.frame(height: frame.height, in: visibleFrame)
+        } else {
+            let bottom = CGPoint(x: top.x, y: top.y - frame.height)
+            proposed = QueryWindowGeometry.fitting(CGRect(origin: bottom, size: frame.size), in: visibleFrame)
+        }
+        window.setFrame(proposed, display: true)
         window.resultGrowthAnchor = allowingGrowth && !window.isPinned ? QueryWindowGeometry.topLeft(window.frame) : nil
     }
 

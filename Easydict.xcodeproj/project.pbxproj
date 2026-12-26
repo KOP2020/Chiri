@@ -581,6 +581,7 @@
 		F4EA2B1BA3344C2E4BB90329 /* LocalModelFilesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63704DB5FFD6EF76B30A3BC9 /* LocalModelFilesTests.swift */; };
 		8C1A45C4FCC2703686DF8DE0 /* PaperLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7389FEE55278A5AA66016EE6 /* PaperLayoutTests.swift */; };
 		B33C6E6E0438E71A7F279158 /* PaperPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D64D5FFF947A1A0D83114D89 /* PaperPreview.swift */; };
+		3F92BE82E87A431BB9185450 /* SelectionPlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B67441CABFA485A924A89B2 /* SelectionPlacementTests.swift */; };
 		AC64CE9CEEB3DFB8AACCCC4E /* SelectionShortcutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7852FCDA45F3DC68A28CEA1B /* SelectionShortcutTests.swift */; };
 		45A0011F0C937DEB3FA953F0 /* PasteboardImageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881D6F92C441F926098EFC4F /* PasteboardImageTests.swift */; };
 		AF9AC3F28B67ED54D80BC42F /* PaperMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 771A54FF1CA4F10AF3176FE8 /* PaperMathTests.swift */; };
@@ -1175,6 +1176,7 @@
 		63704DB5FFD6EF76B30A3BC9 /* LocalModelFilesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelFilesTests.swift; sourceTree = "<group>"; };
 		7389FEE55278A5AA66016EE6 /* PaperLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperLayoutTests.swift; sourceTree = "<group>"; };
 		D64D5FFF947A1A0D83114D89 /* PaperPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperPreview.swift; sourceTree = "<group>"; };
+		4B67441CABFA485A924A89B2 /* SelectionPlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionPlacementTests.swift; sourceTree = "<group>"; };
 		7852FCDA45F3DC68A28CEA1B /* SelectionShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionShortcutTests.swift; sourceTree = "<group>"; };
 		881D6F92C441F926098EFC4F /* PasteboardImageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardImageTests.swift; sourceTree = "<group>"; };
 		771A54FF1CA4F10AF3176FE8 /* PaperMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperMathTests.swift; sourceTree = "<group>"; };
@@ -3202,6 +3204,7 @@
 			children = (
 				CE7AF7433E0C61D4991A88BA /* ReplacementTargetTests.swift */,
 				881D6F92C441F926098EFC4F /* PasteboardImageTests.swift */,
+				4B67441CABFA485A924A89B2 /* SelectionPlacementTests.swift */,
 				7852FCDA45F3DC68A28CEA1B /* SelectionShortcutTests.swift */,
 			);
 			path = Selection;
@@ -3526,6 +3529,7 @@
 				E08FB433583C87E89A8D3D61 /* ReplacementTargetTests.swift in Sources */,
 				AF9AC3F28B67ED54D80BC42F /* PaperMathTests.swift in Sources */,
 				45A0011F0C937DEB3FA953F0 /* PasteboardImageTests.swift in Sources */,
+				3F92BE82E87A431BB9185450 /* SelectionPlacementTests.swift in Sources */,
 				AC64CE9CEEB3DFB8AACCCC4E /* SelectionShortcutTests.swift in Sources */,
 				8C1A45C4FCC2703686DF8DE0 /* PaperLayoutTests.swift in Sources */,
 				F4EA2B1BA3344C2E4BB90329 /* LocalModelFilesTests.swift in Sources */,
@@ -4205,7 +4209,7 @@
 				CODE_SIGN_STYLE = $CODE_SIGN_STYLE;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 76;
+				CURRENT_PROJECT_VERSION = 77;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "$(DEVELOPMENT_TEAM)";
@@ -4223,7 +4227,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 2.30.0;
+				MARKETING_VERSION = 2.30.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.kop2020.EasydictLocal-debug";
 				PRODUCT_MODULE_NAME = Easydict;
 				PRODUCT_NAME = "Easydict-debug";
@@ -4250,7 +4254,7 @@
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 76;
+				CURRENT_PROJECT_VERSION = 77;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
@@ -4268,7 +4272,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 2.30.0;
+				MARKETING_VERSION = 2.30.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kop2020.EasydictLocal;
 				PRODUCT_MODULE_NAME = Easydict;
 				PRODUCT_NAME = "$(TARGET_NAME)";

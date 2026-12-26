@@ -16,3 +16,16 @@ struct SelectedTextSnapshot {
     let selectTextType: SelectionMethod
     let isEditable: Bool
 }
+
+// MARK: - SelectionRelease
+
+/// A pointer-only fallback expires independently of the copied selection text.
+struct SelectionRelease {
+    let point: CGPoint
+    let pid: pid_t
+    let time: TimeInterval
+
+    func location(in process: pid_t, at now: TimeInterval) -> CGPoint? {
+        pid == process && (0 ... 30).contains(now - time) ? point : nil
+    }
+}
